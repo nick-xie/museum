@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import type { Artwork, Connection } from "../types"
 
-type MuseumData = {
+export type MuseumData = {
   artworks: Artwork[]
   byId: Map<string, Artwork>
   connections: Connection[]

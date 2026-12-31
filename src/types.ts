@@ -3,7 +3,15 @@ export type Artwork = {
   title: string
   artist: string
   year?: number
-  imageUrl: string
+  image?: {
+    src: string
+    thumb?: string
+    credit: string
+    sourceUrl: string
+    rights: string
+    caption?: string
+  }
+  museumUrl?: string
   museum?: string
   locationSeen?: string
   dateSeen?: string

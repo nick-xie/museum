@@ -1,7 +1,26 @@
-.root {
+.library > header { position: sticky; top: 0; }
+.collection { margin: 0 var(--gutter); }
+.collection[data-split="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(380px, 1fr);
+  gap: var(--gutter);
+  margin-right: 0;
+}
+.sky { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+.sky > header { flex: none; }
+.modal { width: min(1380px, 95vw); height: 93dvh; max-width: none; max-height: none; border-radius: 20px; }
+.modal::backdrop { background: rgb(0 0 0 / 70%); backdrop-filter: blur(8px); }
+.center { display: grid; min-height: 100dvh; place-items: center; text-align: center; }
+.center p { color: var(--muted); margin: 12px; }
+.center button { color: var(--blue); }
+@media (max-width: 850px) {
+  .modal { width: 100%; height: 100dvh; border-radius: 0; }
+}
+.galaxy {
   position: relative;
-  width: 100vw;
-  height: 100svh;
+  flex: 1;
+  color-scheme: dark;
+  min-height: 0;
   background:
     radial-gradient(1200px 700px at 20% 10%, rgba(195, 147, 255, 0.12), transparent 60%),
     radial-gradient(900px 600px at 90% 70%, rgba(90, 180, 255, 0.09), transparent 55%),
@@ -20,53 +39,3 @@
   pointer-events: none;
   transform: rotate(7deg);
 }
-
-.topLeft {
-  position: absolute;
-  left: 18px;
-  top: 16px;
-  z-index: 20;
-  user-select: none;
-}
-
-.brand {
-  font: 700 12px/1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(235, 238, 255, 0.72);
-}
-
-.sub {
-  margin-top: 8px;
-  font: 520 12px/1.1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-  color: rgba(200, 205, 225, 0.55);
-}
-
-.center {
-  width: 100vw;
-  height: 100svh;
-  display: grid;
-  place-items: center;
-  background: #07070a;
-  color: rgba(240, 243, 255, 0.86);
-}
-
-.card {
-  width: min(540px, calc(100vw - 40px));
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  padding: 18px 16px;
-  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
-}
-
-.h1 {
-  font: 700 18px/1.1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-}
-
-.p {
-  margin-top: 10px;
-  font: 520 13px/1.45 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-  color: rgba(200, 205, 225, 0.72);
-}
-

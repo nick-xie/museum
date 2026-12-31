@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: clip;
   touch-action: none;
   cursor: grab;
 }
@@ -102,7 +102,8 @@
   border: 0;
   /* Invisible hit slop so 3D picking gaps are easier to target */
   padding: 22px;
-  margin: -22px;
+  width: max-content;
+  margin: 0;
   cursor: pointer;
   display: grid;
   gap: 10px;
@@ -156,7 +157,7 @@
   display: grid;
   gap: 2px;
   text-align: center;
-  max-width: 180px;
+  max-width: 135px;
   opacity: 0.82;
   transition: opacity 220ms ease, transform 220ms ease;
   transform: translateY(-2px);
@@ -225,3 +226,24 @@
   }
 }
 
+
+
+.stage:active { cursor: grabbing; }
+.node { color: white; }
+.reset { white-space: nowrap; }
+@media (max-width: 700px) {
+  .hint { left: 50%; transform: translateX(-50%); bottom: 14px; line-height: 1.35; }
+  .instructions { display: none; }
+  .perspective { perspective: 1120px; }
+  .hint .touch { display: flex; gap: 10px; }
+  .reset { height: 36px; font-size: 13px; }
+  .touch button { width: 36px; text-align: center; font-size: 21px; line-height: .9; }
+  .thumb { width: 102px; height: 102px; }
+  .title { font-size: 22px; }
+  .meta { font-size: 19px; }
+  .label { max-width: 176px; }
+  .node { padding: 8px; }
+}
+
+.touch { display: none; }
+.thumb > span[role="img"] { background: #282936; color: #bdc3db; }

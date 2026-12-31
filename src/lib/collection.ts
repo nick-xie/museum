@@ -1,0 +1,88 @@
+import type { Artwork } from "../types"
+
+export const facets = ["artist", "museum", "movement", "themes", "colors"] as const
+export type Facet = typeof facets[number]
+export const labels: Record<Facet, string> = {
+  artist: "Artist", museum: "Museum", movement: "Movement", themes: "Theme", colors: "Colour",
+}
+
+export type Filters = Partial<Record<Facet, string>> & { q?: string; notes?: boolean }
+export type Sort = "title" | "oldest" | "newest"
+export type Route = Filters & {
+  view: "explore" | "works" | "galaxy"
+  group?: Facet
+  sort?: Sort
+  work?: string
+}
+
+export function countLabel(n: number, label: string) {
+  return `${n} ${label.toLowerCase()}${n === 1 ? "" : "s"}`
+}
+
+export function values(work: Artwork, key: Facet) {
+  const raw = work[key]
+  const entries = Array.isArray(raw) ? raw : [raw]
+  return [...new Set(entries.map(v => v?.trim()).filter((v): v is string => !!v))]
+}
+
+export function groups(works: Artwork[], key: Facet) {
+  const counts = new Map<string, number>()
+  for (const work of works) {
+    for (const value of values(work, key)) counts.set(value, (counts.get(value) ?? 0) + 1)
+  }
+  return [...counts.entries()].sort(([a, n], [b, m]) => m - n || a.localeCompare(b))
+}
+
+function normalize(text: string) {
+  return text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[’]/g, "'")
+}
+
+export function matches(works: Artwork[], filters: Filters, except?: Facet) {
+  const query = normalize(filters.q?.trim() ?? "")
+  return works.filter(work =>
+    (!filters.notes || work.personalNote?.trim()) &&
+    (!query || [work.title, work.artist, work.museum].some(v => v && normalize(v).includes(query))) &&
+    facets.every(key => key === except || !filters[key] || values(work, key).includes(filters[key]!))
+  )
+}
+
+export function results(works: Artwork[], route: Route) {
+  const list = matches(works, route)
+  switch (route.sort) {
+    case "title": return list.sort((a, b) => a.title.localeCompare(b.title))
+    case "newest": return list.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))
+    case "oldest": return list.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity))
+    default: return list
+  }
+}
+
+// Only choose the first group on entry. Search and filters subsequently stay explicit.
+export function browse(works: Artwork[], key: Facet, filters: Filters = {}): Route {
+  const first = groups(matches(works, filters, key), key)[0]
+  return { ...filters, view: "works", group: key, [key]: filters[key] || first?.[0] }
+}
+
+export function hashFor(route: Route) {
+  const { view, ...params } = route
+  const search = new URLSearchParams()
+  for (const [name, value] of Object.entries(params)) {
+    if (value) search.set(name, String(value))
+  }
+  return "#" + view + (search.size ? "?" + search : "")
+}
+
+export function readRoute(hash: string): Route {
+  const [view, query] = hash.slice(1).split("?")
+  const params = new URLSearchParams(query)
+  const route: Route = { view: view === "galaxy" || view === "works" ? view : "explore" }
+  if (params.get("work")) route.work = params.get("work")!
+  if (route.view === "works") {
+    route.q = params.get("q") || undefined
+    route.notes = params.get("notes") === "true"
+    const sort = params.get("sort")
+    if (sort === "title" || sort === "oldest" || sort === "newest") route.sort = sort
+    route.group = facets.find(key => key === params.get("group"))
+    for (const key of facets) if (params.get(key)) route[key] = params.get(key)!
+  }
+  return route
+}

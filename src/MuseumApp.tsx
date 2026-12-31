@@ -1,68 +1,100 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { FloatingGallery } from "./components/FloatingGallery"
 import { ArtworkDetail } from "./components/ArtworkDetail"
-import { useMuseumData } from "./lib/useMuseumData"
+import { Header } from "./components/Header"
+import { Explore } from "./components/Explore"
+import { Works } from "./components/Works"
+import { Modal } from "./components/Shared"
+import { results } from "./lib/collection"
+import { useMuseumData, type MuseumData } from "./lib/useMuseumData"
+import { useNavigation } from "./lib/useNavigation"
 import styles from "./MuseumApp.module.css"
 
-export default function MuseumApp() {
-  const { data, error } = useMuseumData()
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+const narrow = window.matchMedia("(max-width: 850px)")
 
+function Museum({ data }: { data: MuseumData }) {
+  const { route, navigate, openWork, closeWork, fromExplore } = useNavigation()
+  const [mobile, setMobile] = useState(narrow.matches)
   const seed = useMemo(() => {
     const d = new Date()
-    // A "slightly different each visit" seed that still feels stable within a day.
     return `${d.getUTCFullYear()}-${d.getUTCMonth() + 1}-${d.getUTCDate()}`
   }, [])
+  const galaxy = route.view === "galaxy"
+  const selected = route.work ? data.byId.get(route.work) : undefined
+  const list = results(data.artworks, route)
+  const modal = galaxy || mobile
 
-  if (error) {
-    return (
-      <div className={styles.center}>
-        <div className={styles.card}>
-          <div className={styles.h1}>Museum failed to load</div>
-          <div className={styles.p}>{error}</div>
-        </div>
-      </div>
-    )
-  }
+  useEffect(() => {
+    const resize = () => setMobile(narrow.matches)
+    narrow.addEventListener("change", resize)
+    return () => narrow.removeEventListener("change", resize)
+  }, [])
 
-  if (!data) {
-    return (
-      <div className={styles.center}>
-        <div className={styles.card}>
-          <div className={styles.h1}>Loading…</div>
-          <div className={styles.p}>Preparing the constellation.</div>
-        </div>
-      </div>
-    )
-  }
+  useEffect(() => {
+    if (!selected || modal) return
+    document.getElementById("row-" + selected.id)?.scrollIntoView({ block: "nearest" })
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) closeWork()
+    }
+    document.addEventListener("keydown", escape)
+    return () => document.removeEventListener("keydown", escape)
+  }, [selected, modal, closeWork])
 
-  const selected = selectedId ? data.byId.get(selectedId) : undefined
+  const groupName = route.group && route[route.group]
+  const backLabel = galaxy ? "Galaxy" : fromExplore ? "Explore" : groupName || (route.notes ? "My notes" : "All works")
+  const detail = selected && (
+    <ArtworkDetail
+      artwork={selected}
+      data={data}
+      list={list}
+      label={backLabel}
+      galaxy={galaxy}
+      onClose={closeWork}
+      onSelect={openWork}
+      onBrowse={(group, value) => navigate({ view: "works", group, [group]: value })}
+    />
+  )
 
   return (
-    <div className={styles.root}>
-      <div className={styles.grain} aria-hidden="true" />
-      <div className={styles.topLeft}>
-        <div className={styles.brand}>museum.nickxie.ca</div>
-        <div className={styles.sub}>Some artworks I've seen and wanted to remember.</div>
+    <div className={galaxy ? styles.sky : route.view === "works" ? styles.library : undefined}>
+      <Header works={data.artworks} list={list} route={route} navigate={navigate} openWork={openWork} />
+
+      <div hidden={route.view !== "explore"}>
+        <Explore data={data} navigate={navigate} openWork={openWork} />
       </div>
 
-      <FloatingGallery
-        artworks={data.artworks}
-        connections={data.connections}
-        seed={seed}
-        onSelect={(id) => setSelectedId(id)}
-      />
+      {route.view === "works" && (
+        <main className={styles.collection} data-split={!!selected && !modal}>
+          <Works works={data.artworks} list={list} route={route} navigate={navigate} openWork={openWork} />
+          {!modal && detail}
+        </main>
+      )}
 
-      {selected ? (
-        <ArtworkDetail
-          artwork={selected}
+      <main className={styles.galaxy} hidden={!galaxy} aria-label="Galaxy">
+        <div className={styles.grain} aria-hidden="true" />
+        <FloatingGallery
+          active={galaxy && !selected}
+          artworks={data.artworks}
           connections={data.connections}
-          getArtwork={(id) => data.byId.get(id)}
-          onClose={() => setSelectedId(null)}
-          onSelect={(id) => setSelectedId(id)}
+          seed={seed}
+          onSelect={openWork}
         />
-      ) : null}
+      </main>
+
+      {detail && modal && (
+        <Modal className={styles.modal} label={selected.title} onClose={closeWork}>{detail}</Modal>
+      )}
     </div>
   )
 }
 
+export default function MuseumApp() {
+  const { data, error } = useMuseumData()
+  if (!data || error) return (
+    <main className={styles.center}>
+      {error ? <div role="alert"><h2>Museum failed to load</h2><p>{error}</p>
+        <button onClick={() => location.reload()}>Try again</button></div> : <p role="status">Loading collection…</p>}
+    </main>
+  )
+  return <Museum data={data} />
+}

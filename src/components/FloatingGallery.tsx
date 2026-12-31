@@ -11,6 +11,7 @@ import type { Simulation, SimulationNodeDatum } from "d3-force"
 import type { Artwork, Connection } from "../types"
 import { createGraphSimulation, nudgeGraphSimulation, type GraphScoreLink } from "../lib/graphSimulation"
 import { createRng } from "../lib/seed"
+import { ArtImage } from "./Shared"
 import styles from "./FloatingGallery.module.css"
 
 type Node = {
@@ -30,6 +31,7 @@ type SimLink = GraphScoreLink<SimNode>
 type CSSVars = CSSProperties & Record<`--${string}`, string>
 
 type Props = {
+  active: boolean
   artworks: Artwork[]
   connections: Connection[]
   seed?: string
@@ -111,7 +113,7 @@ function pickArtworkIdAt(
   return best?.id ?? null
 }
 
-export function FloatingGallery({ artworks, connections, seed = "museum", onSelect }: Props) {
+export function FloatingGallery({ active, artworks, connections, seed = "museum", onSelect }: Props) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const initialViewRef = useRef<{
     pan: { x: number; y: number }
@@ -149,7 +151,7 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
     zoom: 1,
     tilt: { ...INITIAL_TILT },
   })
-  const [size, setSize] = useState({ w: 1000, h: 700 })
+  const [size, setSize] = useState({ w: 0, h: 0 })
   const [positions, setPositions] = useState<Map<string, { x: number; y: number }>>(() => new Map())
   const [hovered, setHovered] = useState<string | null>(null)
   const [pan, setPan] = useState({ x: 0, y: 0 })
@@ -171,8 +173,8 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
 
     const ro = new ResizeObserver((entries) => {
       const cr = entries[0]?.contentRect
-      if (!cr) return
-      setSize({ w: cr.width, h: cr.height })
+      if (!cr?.width || !cr.height) return
+      setSize(prev => prev.w === cr.width && prev.h === cr.height ? prev : { w: cr.width, h: cr.height })
     })
     ro.observe(el)
     return () => ro.disconnect()
@@ -200,7 +202,7 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
 
   useEffect(() => {
     if (!containerRef.current) return
-    if (!nodes.length) return
+    if (!nodes.length || !size.w || !size.h) return
 
     // Clone nodes so the simulation can mutate them.
     const simNodes: SimNode[] = nodes.map((n) => ({ ...n, x: n.x * size.w, y: n.y * size.h }))
@@ -208,24 +210,43 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
 
     const sim = createGraphSimulation(simNodes, simLinks, size)
 
+    // Fit after the initial high-energy ticks, before the first visible frame.
+    sim.tick(65)
+    let firstFrame = true
     simRef.current = sim
 
     let raf = 0
     const tick = () => {
       raf = requestAnimationFrame(() => {
+        if (firstFrame) {
+          initialViewRef.current = null
+          firstFrame = false
+        }
+        // A portrait viewport has extra vertical room between rows of works.
+        const stretch = Math.min(1.55, Math.max(1, size.h / size.w))
         const m = new Map<string, { x: number; y: number }>()
-        for (const n of simNodes) m.set(n.id, { x: n.x ?? 0, y: n.y ?? 0 })
+        for (const n of simNodes) m.set(n.id, { x: n.x ?? 0, y: (n.y - size.h / 2) * stretch + size.h / 2 })
         setPositions(m)
       })
     }
 
+    tick()
     sim.on("tick", tick)
     return () => {
       sim.stop()
       if (simRef.current === sim) simRef.current = null
       cancelAnimationFrame(raf)
     }
-  }, [nodes, links, size.w, size.h])
+  }, [nodes, links, size])
+
+  // Retain the camera and settled node positions while another view is open.
+  useEffect(() => {
+    const sim = simRef.current
+    if (!sim) return
+    if (active) sim.restart()
+    else sim.stop()
+    return () => { sim.stop() }
+  }, [active, size])
 
   const nudgeLayout = useCallback(() => {
     nudgeGraphSimulation(simRef.current)
@@ -237,7 +258,7 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
     return 0.08
   }
 
-  const clampZoom = (z: number) => Math.max(0.6, Math.min(2.4, z))
+  const clampZoom = (z: number) => Math.max(0.35, Math.min(2.4, z))
 
   const getFitView = useCallback(() => {
     if (!positions.size || size.w <= 0 || size.h <= 0) return null
@@ -250,10 +271,10 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
 
     const spanX = Math.max(1, maxX - minX)
     const spanY = Math.max(1, maxY - minY)
-    const padding = size.w >= 1024 ? 420 : 280
+    const padding = size.w <= 700 ? 86 : 225
 
     const nextZoom = clampZoom(
-      Math.min((size.w - padding) / spanX, (size.h - padding) / spanY),
+      Math.min((size.w - padding) / spanX, (size.h - 230) / spanY),
     )
 
     const centerX = (minX + maxX) / 2
@@ -263,7 +284,7 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
       zoom: nextZoom,
       pan: {
         x: size.w / 2 - centerX * nextZoom,
-        y: size.h / 2 - centerY * nextZoom,
+        y: size.h / 2 - centerY * nextZoom - 12,
       },
     }
   }, [positions, size.w, size.h])
@@ -327,7 +348,7 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
 
   useEffect(() => {
     if (initialViewRef.current) return
-    if (positions.size < Math.max(2, artworks.length)) return
+    if (positions.size < artworks.length) return
     const fit = getFitView()
     if (!fit) return
     initialViewRef.current = { ...fit, tilt: { ...INITIAL_TILT } }
@@ -335,24 +356,25 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
     setPan(fit.pan)
   }, [positions, artworks.length, size.w, size.h, getFitView])
 
-  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    e.preventDefault()
-    if (!containerRef.current) return
+  function zoomBy(delta: number, cx = size.w / 2, cy = size.h / 2) {
     cancelResetAnimation()
+    const nextZoom = clampZoom(zoom + delta)
+    const ratio = nextZoom / zoom
+    setPan(prev => ({
+      x: cx - (cx - prev.x) * ratio,
+      y: cy - (cy - prev.y) * ratio,
+    }))
+    setZoom(nextZoom)
+  }
+
+  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (!containerRef.current) return
 
     const rect = containerRef.current.getBoundingClientRect()
     const cx = e.clientX - rect.left
     const cy = e.clientY - rect.top
 
-    const delta = e.deltaY > 0 ? -0.1 : 0.1
-    const nextZoom = clampZoom(zoom + delta)
-    const ratio = nextZoom / zoom
-
-    setPan((prev) => ({
-      x: cx - (cx - prev.x) * ratio,
-      y: cy - (cy - prev.y) * ratio,
-    }))
-    setZoom(nextZoom)
+    zoomBy(e.deltaY > 0 ? -0.1 : 0.1, cx, cy)
   }
 
   const clampTiltX = (rx: number) => Math.max(-MAX_TILT_X, Math.min(MAX_TILT_X, rx))
@@ -478,6 +500,7 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
       const dx = e.clientX - pending.startX
       const dy = e.clientY - pending.startY
       if (Math.hypot(dx, dy) <= NODE_PICK_DRAG_THRESHOLD_PX && !suppressClickRef.current) {
+        document.getElementById("node-" + pending.id)?.focus({ preventScroll: true })
         onSelect(pending.id)
       }
       window.setTimeout(() => {
@@ -513,6 +536,19 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
     <div
       ref={containerRef}
       className={styles.stage}
+      onKeyDown={e => {
+        const dx = Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft")
+        const dy = Number(e.key === "ArrowDown") - Number(e.key === "ArrowUp")
+        if (dx || dy) {
+          cancelResetAnimation()
+          if (e.shiftKey) setTilt(t => ({ rx: clampTiltX(t.rx - 4 * dy), ry: t.ry + dx * 10 }))
+          else setPan(p => ({ x: p.x + dx * 40, y: p.y + dy * 40 }))
+        } else if (e.key === "+" || e.key === "=" || e.key === "-") {
+          zoomBy(e.key === "-" ? -0.1 : 0.1)
+        } else if (e.key === "Home") resetView()
+        else return
+        e.preventDefault()
+      }}
       onWheel={onWheel}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -594,6 +630,9 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
                       type="button"
                       data-node="true"
                       data-artwork-id={a.id}
+                      id={"node-" + a.id}
+                      onFocus={() => setHovered(a.id)}
+                      onBlur={() => setHovered(null)}
                       className={`${styles.node} ${hovered === a.id ? styles.nodeHover : ""}`}
                       style={{ "--phase": `${drift}s` } as CSSVars}
                       onClick={() => {
@@ -602,7 +641,7 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
                       onPointerEnter={() => setHovered(a.id)}
                     >
                       <span className={styles.thumb}>
-                        <img src={a.imageUrl} alt={`${a.title} by ${a.artist}`} draggable={false} />
+                        <ArtImage small work={a} />
                       </span>
                       <span className={styles.label}>
                         <span className={styles.title}>{a.title}</span>
@@ -619,9 +658,13 @@ export function FloatingGallery({ artworks, connections, seed = "museum", onSele
       </div>
 
       <div className={styles.hint} data-control="true">
-        <span>
+        <span className={styles.instructions}>
           Drag to pan · Shift+drag to orbit · Scroll to zoom · Works face you as you turn.
         </span>
+        <div className={styles.touch}>
+          <button className={styles.reset} onClick={() => zoomBy(-0.15)} aria-label="Zoom out">−</button>
+          <button className={styles.reset} onClick={() => zoomBy(0.15)} aria-label="Zoom in">+</button>
+        </div>
         <button type="button" data-control="true" className={styles.reset} onClick={resetView}>
           Reset View
         </button>
