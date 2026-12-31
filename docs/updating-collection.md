@@ -1,0 +1,54 @@
+# Updating Nick’s Museum
+
+Keep one workbook with one row per artwork. The [example workbook](../examples/Museum-Collection.xlsx) starts with the 12 sample works. Make a working copy outside the repository and keep it up to date. Filled cells in that copy take precedence over earlier imports. If you start from a different spreadsheet, use the headings below on its first sheet.
+
+## Add work to the collection
+
+1. Give each work a permanent ID. Add the title, artist and any information you know. A different edition gets a different ID.
+2. Review the descriptive fields. You can use the prompt below for suggestions. Keep the personal tags and notes in your own words.
+3. Save the first sheet as part of an Excel workbook (`.xlsx`). Run these commands in the repository with Node 24. Install dependencies with `npm ci` the first time. Substitute the path to your working copy.
+
+```sh
+npm run import:works -- ~/Downloads/Museum-Collection.xlsx --dry-run
+npm run import:works -- ~/Downloads/Museum-Collection.xlsx
+git diff -- data/artworks.json public/data
+npm test
+npm run dev
+```
+
+The dry run lists added and updated IDs, counts the connections and leaves files unchanged. Check those IDs, particularly when editing titles. The second command validates all rows, merges them into `data/artworks.json` by ID, copies the collection to `public/data/artworks.json` and rebuilds `public/data/connections.json` from **all** works. The import runs locally. Publishing is a separate step. Only include notes and visit information you intend to share.
+
+## Columns
+
+| Heading | What to enter |
+| --- | --- |
+| ID, Title, Artist | Required on every row. Use lowercase letters, digits and single hyphens for IDs, such as `great-wave`. Use `Unknown` for an unidentified artist. |
+| Year | A positive whole creation year. The tour orders works by this year, breaking ties by title. Undated works stay in the catalogue. |
+| Museum, Place seen, Date seen | For the visit, use a venue, city and date. Text like `2024-05` preserves month precision. You can also use a four-digit year or a full date like `2024-05-18`. An Excel date will be read as a full date. |
+| Medium, Museum URL | A description such as “woodblock print” and the museum’s object page, where available. |
+| Style, Themes, Colours, Mood | Separate multiple values with a vertical bar, as in `sea \| wind`. Reuse existing spellings for consistent filters. Style maps to the existing `movement` key for compatibility with the data and saved links. |
+| Personal tags, Personal note | Your own list of tags, separated by vertical bars, and your reflection in plain text. |
+| Historical context | A short passage for Through time. Check dates and claims against the relevant museum record, especially for works in a series. The example passages are drafts. |
+
+A blank optional cell leaves the saved value in place. Enter `[clear]` to remove that field. Omitted rows stay in the collection, so a sheet with only new works also works. To retire an entry, remove it from your workbook and `data/artworks.json` and run `npm run gen:connections`. An ID change creates another work.
+
+Existing image files, credits and rights stay attached to IDs. To add an image, place a permitted reproduction and thumbnail under `public/images/` and add the `image` object in `data/artworks.json` using an existing record as a guide. Run `npm run gen:connections` after direct JSON edits. A museum URL lets a visitor reach a work even if you cannot reproduce it.
+
+## Optional prompt for a batch of new works
+
+Use the public columns from the existing sheet as vocabulary, plus new rows and reference images or museum records. Leave private visit details and personal writing out of the input. Review the suggestions before pasting them into your workbook.
+
+> Use the existing collection as a reference for vocabulary. For each new ID, return a table with ID, Style, Themes, Colours, Mood and Historical context. Preserve any approved values. Suggest up to two styles, four specific themes, three dominant colours and three moods. Use the same spelling and capitalisation for shared ideas. Separate list items with a vertical bar. Flag new vocabulary below the table. Leave unsupported fields blank. Base colours on the supplied image of the correct edition. Mark interpretations as suggestions.
+>
+> Write 35–55 words of historical context for a visitor. Connect the work to its time and point out one detail the viewer can find. Give the museum record or other reliable source for each ID in a separate review list. Flag uncertainties, including approximate dates. Leave the artist, title, date, personal note, tags and visits untouched. Never invent a visit or a personal reaction. Let the import script calculate the connections.
+
+## How connections work
+
+The script compares each pair of works once. A shared artist earns 5 points, each shared theme or style 3, each shared mood or personal tag 2 and each shared colour family 1. Matching ignores case and surrounding spaces. Related shades such as navy and blue count once. A score of at least 3 creates a two-way link. Personal notes, historical text, creation years and visit dates do not affect the score.
+
+For example, *Girl with a Pearl Earring* and *American Gothic* share the theme “portrait” (3), the mood “quiet” (2) and yellow and black (1 each). Their score is 7. Adding another portrait can change which works appear in each work’s top ten while the score for this pair stays the same.
+
+- **Nearby works** shows up to ten connected works, strongest first, with shared terms.
+- **Galaxy** uses the same connections for its network.
+- **Side by side** shows connected works by different artists when both have images. The first five pairs have custom questions in `Explore.tsx`. Other pairs use a general viewing question and follow in score order.
+- **Through time** follows creation years independently of connection strength.

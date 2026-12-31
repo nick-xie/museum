@@ -1,115 +1,40 @@
-import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
-import path from "node:path";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises"
+import { isDeepStrictEqual } from "node:util"
+import { readSheet } from "read-excel-file/node"
+import { buildConnections } from "./connections.js"
+import { mergeRows } from "./importWorks.js"
 
-const ROOT = process.cwd();
-const DATA_DIR = path.join(ROOT, "data");
-const PUBLIC_DATA_DIR = path.join(ROOT, "public", "data");
+const source = "data/artworks.json"
 
-const normalize = (str) => String(str ?? "").toLowerCase().trim();
-
-const colorGroups = {
-  blue: ["blue", "navy", "indigo", "azure"],
-  red: ["red", "crimson", "scarlet", "maroon"],
-  yellow: ["yellow", "gold", "amber", "ochre"],
-  green: ["green", "emerald", "olive", "teal"],
-  black: ["black"],
-  white: ["white"],
-  gray: ["gray", "grey"],
-};
-
-function normalizeColor(color) {
-  const c = normalize(color);
-  for (const group of Object.keys(colorGroups)) {
-    if (colorGroups[group].includes(c)) return group;
+async function main(args) {
+  const dryRun = args.includes("--dry-run")
+  const options = args.filter(arg => arg !== "--dry-run")
+  if (options.length && (options.length !== 2 || options[0] !== "--import" || !/\.xlsx$/i.test(options[1]))) {
+    throw new Error("Usage: npm run import:works -- path/to/Works.xlsx [--dry-run]")
   }
-  return c;
+
+  const original = JSON.parse(await readFile(source, "utf8"))
+  const works = options.length ? mergeRows(original, await readSheet(options[1])) : original
+  const connections = buildConnections(works)
+  const added = works.slice(original.length)
+  const updated = original.filter((work, i) => !isDeepStrictEqual(work, works[i]))
+  for (const work of added) console.log("Added", work.id)
+  for (const work of updated) console.log("Updated", work.id)
+  console.log(works.length, "works,", added.length, "added,", updated.length, "updated,", connections.length, "connections")
+  if (dryRun) return console.log("Dry run. No files changed.")
+
+  await mkdir("public/data", { recursive: true })
+  if (added.length || updated.length) {
+    // Match the compact lists in the source so individual edits stay easy to review.
+    const json = JSON.stringify(works, null, 2).replace(/\[\n(?:\s+"(?:[^"\\]|\\.)*",?\n)+\s*\]/g,
+      list => "[" + JSON.parse(list).map(item => JSON.stringify(item)).join(", ") + "]")
+    await writeFile(source, json + "\n")
+  }
+  await copyFile(source, "public/data/artworks.json")
+  await writeFile("public/data/connections.json", JSON.stringify(connections, null, 2))
 }
 
-function intersection(a, b) {
-  const setB = new Set(b);
-  return a.filter((x) => setB.has(x));
-}
-
-function scoreConnection(a, b) {
-  let score = 0;
-  const reasons = [];
-
-  const sharedThemes = intersection(a.themes || [], b.themes || []);
-  if (sharedThemes.length) {
-    score += sharedThemes.length * 3;
-    reasons.push(...sharedThemes);
-  }
-
-  const sharedMood = intersection(a.mood || [], b.mood || []);
-  if (sharedMood.length) {
-    score += sharedMood.length * 2;
-    reasons.push(...sharedMood);
-  }
-
-  const colorsA = (a.colors || []).map(normalizeColor);
-  const colorsB = (b.colors || []).map(normalizeColor);
-  const sharedColors = intersection(colorsA, colorsB);
-  if (sharedColors.length) {
-    score += sharedColors.length * 1;
-    reasons.push(...sharedColors);
-  }
-
-  if (a.artist && b.artist && a.artist === b.artist) {
-    score += 5;
-    reasons.push("same artist");
-  }
-
-  const sharedMovement = intersection(a.movement || [], b.movement || []);
-  if (sharedMovement.length) {
-    score += sharedMovement.length * 3;
-    reasons.push(...sharedMovement);
-  }
-
-  const sharedPersonal = intersection(a.personalTags || [], b.personalTags || []);
-  if (sharedPersonal.length) {
-    score += sharedPersonal.length * 2;
-    reasons.push(...sharedPersonal);
-  }
-
-  return { score, reasons: [...new Set(reasons.map(normalize).filter(Boolean))] };
-}
-
-async function main() {
-  const artworksPath = path.join(DATA_DIR, "artworks.json");
-  const artworks = JSON.parse(await readFile(artworksPath, "utf-8"));
-
-  const connections = [];
-  for (let i = 0; i < artworks.length; i++) {
-    for (let j = i + 1; j < artworks.length; j++) {
-      const a = artworks[i];
-      const b = artworks[j];
-      const { score, reasons } = scoreConnection(a, b);
-      if (score > 2) {
-        connections.push({
-          source: a.id,
-          target: b.id,
-          score,
-          reasons,
-        });
-      }
-    }
-  }
-
-  await mkdir(PUBLIC_DATA_DIR, { recursive: true });
-  await writeFile(
-    path.join(PUBLIC_DATA_DIR, "connections.json"),
-    JSON.stringify(connections, null, 2),
-    "utf-8",
-  );
-
-  // Keep artworks.json available to the frontend too.
-  await copyFile(artworksPath, path.join(PUBLIC_DATA_DIR, "artworks.json"));
-
-  console.log(`Connections generated: ${connections.length}`);
-}
-
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
-});
-
+main(process.argv.slice(2)).catch(error => {
+  console.error(error.message)
+  process.exitCode = 1
+})

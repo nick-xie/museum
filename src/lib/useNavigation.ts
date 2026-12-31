@@ -45,6 +45,10 @@ export function useNavigation() {
   }
 
   function openWork(work: string) {
+    if (route.view === "timeline") {
+      navigate({ view: "works", work, sort: "oldest" })
+      return
+    }
     const view = route.view === "explore" ? "works" : route.view
     navigate({ ...route, view, work }, { replace: !!route.work, keepScroll: view === route.view })
   }
@@ -54,5 +58,10 @@ export function useNavigation() {
     else navigate({ ...route, work: undefined }, { replace: true, keepScroll: true })
   }
 
-  return { route, navigate, openWork, closeWork, fromExplore: history.state?.fromMuseum === "explore" }
+  function leaveTour() {
+    if (history.state?.fromMuseum === "explore") history.back()
+    else navigate({ view: "explore" }, { replace: true })
+  }
+
+  return { route, navigate, openWork, closeWork, leaveTour, from: history.state?.fromMuseum }
 }

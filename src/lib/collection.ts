@@ -3,13 +3,13 @@ import type { Artwork } from "../types"
 export const facets = ["artist", "museum", "movement", "themes", "colors"] as const
 export type Facet = typeof facets[number]
 export const labels: Record<Facet, string> = {
-  artist: "Artist", museum: "Museum", movement: "Movement", themes: "Theme", colors: "Colour",
+  artist: "Artist", museum: "Museum", movement: "Style", themes: "Theme", colors: "Colour",
 }
 
 export type Filters = Partial<Record<Facet, string>> & { q?: string; notes?: boolean }
 export type Sort = "title" | "oldest" | "newest"
 export type Route = Filters & {
-  view: "explore" | "works" | "galaxy"
+  view: "explore" | "works" | "galaxy" | "timeline"
   group?: Facet
   sort?: Sort
   work?: string
@@ -46,6 +46,10 @@ export function matches(works: Artwork[], filters: Filters, except?: Facet) {
   )
 }
 
+export function chronology(works: Artwork[]) {
+  return works.filter(w => w.year != null).sort((a, b) => a.year! - b.year! || a.title.localeCompare(b.title))
+}
+
 export function results(works: Artwork[], route: Route) {
   const list = matches(works, route)
   switch (route.sort) {
@@ -74,7 +78,7 @@ export function hashFor(route: Route) {
 export function readRoute(hash: string): Route {
   const [view, query] = hash.slice(1).split("?")
   const params = new URLSearchParams(query)
-  const route: Route = { view: view === "galaxy" || view === "works" ? view : "explore" }
+  const route: Route = { view: view === "galaxy" || view === "works" || view === "timeline" ? view : "explore" }
   if (params.get("work")) route.work = params.get("work")!
   if (route.view === "works") {
     route.q = params.get("q") || undefined

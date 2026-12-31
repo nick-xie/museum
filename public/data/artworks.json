@@ -20,6 +20,7 @@
     "colors": ["blue", "yellow", "black"],
     "medium": "painting",
     "personalTags": ["favourite", "saw alone", "cinematic"],
+    "context": "At the asylum in Saint-Rémy, Van Gogh drew on the view from his window and added an imagined village. The church spire and the cypress both reach into the sky. Trace the different ways those two dark shapes meet the moving blue.",
     "personalNote": "The sky felt alive in a way I didn’t expect."
   },
   {
@@ -44,6 +45,7 @@
     "colors": ["blue", "green", "yellow"],
     "medium": "painting",
     "personalTags": ["soft", "breathing room"],
+    "context": "At Giverny, Monet returned to his pond for decades. In the great panels he offered to France at the end of the First World War, he removed the horizon. The curved rooms at the Orangerie surround visitors with reflections, making it hard to tell where water ends and sky begins.",
     "personalNote": "Felt like standing inside a slow exhale."
   },
   {
@@ -67,6 +69,7 @@
     "colors": ["yellow", "black", "green"],
     "medium": "painting",
     "personalTags": ["glow", "ornate"],
+    "context": "Vienna’s Secession artists brought painting and decorative design into close conversation. Klimt uses gold leaf to flatten the space around the couple. The small patches of exposed skin make their embrace feel almost tangible.",
     "personalNote": "Gold that feels like weather, not decoration."
   },
   {
@@ -84,6 +87,7 @@
     "colors": ["black", "white", "gray"],
     "medium": "painting",
     "personalTags": ["heavy", "silence"],
+    "context": "In April 1937, German and Italian aircraft bombed the Basque town of Guernica during the Spanish Civil War. Picasso responded with a mural for the Spanish Republic’s pavilion in Paris. Its fractured figures and stark greys bring the violence of a news photograph to the scale of a public monument.",
     "personalNote": "A room that goes quiet around you."
   },
   {
@@ -107,6 +111,7 @@
     "colors": ["red", "blue", "black"],
     "medium": "painting",
     "personalTags": ["too loud", "iconic"],
+    "context": "As the nineteenth century drew to a close, Munch was exploring how a landscape could convey an inner state. The railing shoots back in a straight line. The shoreline, the sky and the figure’s head bend into the same unsettling curve.",
     "personalNote": "A face that turns the air into noise."
   },
   {
@@ -130,6 +135,7 @@
     "colors": ["blue", "yellow", "black"],
     "medium": "painting",
     "personalTags": ["eye contact", "stillness"],
+    "context": "In the Dutch Republic, a study of a face or costume was known as a tronie. Vermeer leaves the sitter’s identity open. Look closely at the pearl. A few touches of light give it shape, with no visible hook to hold it in place.",
     "personalNote": "It felt like being seen by someone from another century."
   },
   {
@@ -153,6 +159,7 @@
     "colors": ["black", "yellow", "red"],
     "medium": "painting",
     "personalTags": ["stage-like", "cinematic"],
+    "context": "In seventeenth-century Amsterdam, civic guards commissioned group portraits to hang in their meeting halls. Rembrandt catches this company just as it sets out. The captain’s hand casts a shadow across his lieutenant’s coat, drawing the two men into the same moment.",
     "personalNote": "Like walking into the middle of a scene already in motion."
   },
   {
@@ -176,6 +183,7 @@
     "colors": ["blue", "white", "black"],
     "medium": "woodblock print",
     "personalTags": ["iconic", "motion"],
+    "context": "In Edo Japan, publishers sold woodblock prints in series. Hokusai made Mount Fuji a recurring landmark that buyers could rediscover in different settings. Here the mountain almost disappears among the whitecaps. The smaller wave on the left echoes its peak.",
     "personalNote": "The curve of the wave feels impossibly alive."
   },
   {
@@ -199,6 +207,7 @@
     "colors": ["black", "green", "yellow"],
     "medium": "painting",
     "personalTags": ["awkward", "iconic"],
+    "context": "In 1930, as the Great Depression took hold, Grant Wood built this scene around a house he saw in Eldon, Iowa. He asked his sister and his dentist to pose. Notice how the pitchfork’s vertical lines recur in the overalls and the pointed window.",
     "personalNote": "Familiar and strange at the same time."
   },
   {
@@ -216,6 +225,7 @@
     "colors": ["yellow", "blue", "black"],
     "medium": "painting",
     "personalTags": ["small but intense", "cinematic"],
+    "context": "The Surrealists looked to dreams for new ways to picture ordinary life. Dalí sets soft watches against a sharply defined Catalan coastline. The distant rocks seem solid enough to touch, while the objects meant to measure time have lost their shape.",
     "personalNote": "The silence in this painting feels almost artificial."
   },
   {
@@ -239,6 +249,7 @@
     "colors": ["blue", "green", "yellow"],
     "medium": "painting",
     "personalTags": ["mythic", "soft"],
+    "context": "In Renaissance Florence, artists looked to ancient Greece and Rome for stories and poses. Botticelli borrows the stance of a classical statue, then sets everything around Venus in motion. Follow the wind from the puffed cheeks on the left to the billowing cloak on the right.",
     "personalNote": "It feels lighter and larger than expected in person."
   },
   {
@@ -262,6 +273,7 @@
     "colors": ["yellow", "green", "brown"],
     "medium": "painting",
     "personalTags": ["favourite", "textured"],
+    "context": "In Arles in 1888, Van Gogh painted sunflowers to decorate the Yellow House before Paul Gauguin arrived. Look at how he separates yellow petals from a yellow wall. The thickness and direction of the paint do much of the work.",
     "personalNote": "The yellow feels almost physical, not just visual."
   }
 ]

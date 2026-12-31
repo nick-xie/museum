@@ -1,13 +1,69 @@
-import { useRef, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { ArrowRight, ChevronLeft, ChevronRight, Feather, X } from "lucide-react"
 import type { MuseumData } from "../lib/useMuseumData"
 import { browse, countLabel, facets, groups, labels } from "../lib/collection"
 import type { Navigate } from "../lib/useNavigation"
+import { YearRail } from "./Timeline"
+import type { Artwork } from "../types"
 import { ArtImage, CopyLink, Modal } from "./Shared"
 import styles from "./Explore.module.css"
 
 const featuredIds = ["great-wave", "birth-of-venus", "water-lilies"]
 const covers = { movement: "night-watch", themes: "the-scream", colors: "sunflowers" }
+
+// Editorial questions only appear while the pair is linked in the current graph.
+const questions = new Map([
+  ["american-gothic/girl-with-pearl-earring", "Who meets your gaze, and who seems to be looking past you?"],
+  ["great-wave/the-scream", "Trace the crest of the wave and the bands of sky. Where does each curve take you?"],
+  ["birth-of-venus/water-lilies", "How far into the distance can you see in each painting?"],
+  ["night-watch/starry-night", "Where does the brightest patch of yellow lead your eye next?"],
+  ["girl-with-pearl-earring/sunflowers", "Look at the yellow fabric and the petals. How would each surface feel?"],
+])
+
+function Pairs({ data, openWork }: Pick<Props, "data" | "openWork">) {
+  const [index, setIndex] = useState(0)
+  const pairs = useMemo(() => {
+    const featured = [...questions.keys()]
+    return data.connections.flatMap(({ source, target, reasons, score }) => {
+      const a = data.byId.get(source)
+      const b = data.byId.get(target)
+      if (!a?.image || !b?.image || a.artist === b.artist || !reasons.length) return []
+      const key = [source, target].sort().join("/")
+      const rank = questions.has(key) ? featured.indexOf(key) : featured.length
+      const gap = a.year && b.year ? Math.abs(a.year - b.year) : undefined
+      const works = a.year && b.year && b.year < a.year ? [b, a] : [a, b]
+      return [{ works, gap, reasons, score, rank, question: questions.get(key) }]
+    }).sort((a, b) => a.rank - b.rank || b.score - a.score)
+  }, [data])
+  const pair = pairs[index]
+  if (!pair) return null
+  return (
+    <section className={styles.browse} aria-label="Side by side">
+      <div className={styles.heading}>
+        <h2>Side by side</h2>
+        {pairs.length > 1 && (
+          <button id="next-pair" onClick={() => setIndex((index + 1) % pairs.length)}>
+            Another pair <ArrowRight />
+          </button>
+        )}
+      </div>
+      <div className={styles.pair} aria-live="polite">
+        {pair.works.map(work => (
+          <button key={work.id} id={"compare-" + work.id} onClick={() => openWork(work.id)}>
+            <span className={styles.comparison}><ArtImage work={work} /></span>
+            <strong>{work.title}</strong>
+            <span className={styles.byline}>{work.artist}{work.year && <><i>·</i>{work.year}</>}</span>
+          </button>
+        ))}
+        <div className={styles.question}>
+          {pair.gap != null && <span>{pair.gap ? countLabel(pair.gap, "year") + " apart" : "The same year"}</span>}
+          <p>{pair.question ?? "What caught your eye first in each work?"}</p>
+          <span className={styles.byline}>Shared · {pair.reasons.join(", ")}</span>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function priority(id: string) {
   const i = featuredIds.indexOf(id)
@@ -15,12 +71,13 @@ function priority(id: string) {
 }
 
 type Props = {
+  dated: Artwork[]
   data: MuseumData
   navigate: Navigate
   openWork: (id: string) => void
 }
 
-export function Explore({ data, navigate, openWork }: Props) {
+export function Explore({ data, dated, navigate, openWork }: Props) {
   const [index, setIndex] = useState(0)
   const [credits, setCredits] = useState(false)
   const start = useRef<{ x: number; y: number } | null>(null)
@@ -28,6 +85,10 @@ export function Explore({ data, navigate, openWork }: Props) {
   const featured = [...notes]
     .sort((a, b) => priority(a.id) - priority(b.id))
     .slice(0, 3)
+
+  function tour(work: string) {
+    navigate({ view: "timeline", work })
+  }
 
   function step(direction: number) {
     setIndex(i => Math.max(0, Math.min(i + direction, featured.length - 1)))
@@ -62,6 +123,7 @@ export function Explore({ data, navigate, openWork }: Props) {
                   <span className={styles.wide}><ArtImage work={work} /></span>
                   <strong>{work.title}</strong>
                   <span className={styles.byline}>{work.artist}{work.year && <><i>·</i>{work.year}</>}</span>
+                  <span className={styles.quote}>“{work.personalNote}”</span>
                 </button>
                 <div className={styles.actions}>
                   <button id={"note-" + work.id} aria-label={"Read note on " + work.title}
@@ -77,6 +139,17 @@ export function Explore({ data, navigate, openWork }: Props) {
               </div>
             )}
           </div>
+        </section>
+      )}
+      {dated.length > 0 && (
+        <section className={styles.browse} aria-label="Through time">
+          <div className={styles.heading}>
+            <h2>Through time</h2>
+            <button id="start-tour" onClick={() => tour(dated[0].id)}>
+              Start the tour <ArrowRight />
+            </button>
+          </div>
+          <YearRail works={dated} onStep={tour} />
         </section>
       )}
       <section className={styles.browse}>
@@ -105,6 +178,7 @@ export function Explore({ data, navigate, openWork }: Props) {
           })}
         </div>
       </section>
+      <Pairs data={data} openWork={openWork} />
       <footer>
         <button onClick={() => setCredits(true)}>Image credits</button>
       </footer>

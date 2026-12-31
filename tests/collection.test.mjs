@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { readFileSync, existsSync } from "node:fs"
 import { test } from "node:test"
-import { groups, hashFor, matches, readRoute, results } from "../src/lib/collection.ts"
+import { chronology, groups, hashFor, matches, readRoute, results } from "../src/lib/collection.ts"
 
 const works = [
   { id: "a", title: "One", artist: "A", themes: ["sea", "sky", "sea"], year: 1900 },
@@ -52,4 +52,12 @@ test("public records, image credits, local media and graph endpoints agree", () 
   for (const { source, target } of read("public/data/connections.json")) {
     assert.ok(ids.has(source) && ids.has(target))
   }
+})
+
+test("the tour visits dated works by year then title and preserves a stop in the URL", () => {
+  const sameYear = { ...works[0], title: "Another", id: "d" }
+  assert.deepEqual(chronology([...works, sameYear]), [works[2], sameYear, works[0]])
+  assert.deepEqual(chronology([works[1]]), [])
+  const route = {view: "timeline", work: "a"}
+  assert.deepEqual(readRoute(hashFor(route)), route)
 })

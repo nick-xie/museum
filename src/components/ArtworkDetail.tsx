@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react"
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Feather, X } from "lucide-react"
 import type { Artwork } from "../types"
 import type { MuseumData } from "../lib/useMuseumData"
-import type { Facet } from "../lib/collection"
+import { labels, type Facet } from "../lib/collection"
 import { ArtImage, CopyLink } from "./Shared"
 import styles from "./ArtworkDetail.module.css"
 
@@ -109,7 +109,7 @@ export function ArtworkDetail({ artwork, data, list, label, galaxy, onClose, onS
           {locationSeen && <div><dt>Seen in</dt><dd>{locationSeen}</dd></div>}
           {dateSeen && <div><dt>Date seen</dt><dd>{formatDate(dateSeen)}</dd></div>}
           {medium && <div><dt>Medium</dt><dd>{medium}</dd></div>}
-          {artwork.movement?.length ? <div><dt>Movement</dt><dd>{artwork.movement.map(name => link("movement", name))}</dd></div> : null}
+          {artwork.movement?.length ? <div><dt>{labels.movement}</dt><dd>{artwork.movement.map(name => link("movement", name))}</dd></div> : null}
         </dl>
         <dl>
           {artwork.themes?.length ? <div><dt>Themes</dt><dd>{artwork.themes.map(name => link("themes", name))}</dd></div> : null}

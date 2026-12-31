@@ -68,6 +68,7 @@ export function Header({ works, list, route, navigate, openWork }: Props) {
   const search = useRef<HTMLInputElement>(null)
   const filtered = route.notes || facets.some(key => route[key])
   const inWorks = route.view === "works"
+  const current = route.view === "timeline" ? "explore" : route.view
   function changeSearch(q: string) {
     navigate({ ...route, view: "works", q, work: undefined }, { replace: inWorks && !route.work })
   }
@@ -88,9 +89,9 @@ export function Header({ works, list, route, navigate, openWork }: Props) {
           <span>Nick’s Museum<em>Some artworks I’ve seen and wanted to remember.</em></span>
         </button>
         <nav aria-label="Main">
-          {(Object.keys(navigation) as Route["view"][]).map(view => (
+          {(Object.keys(navigation) as (keyof typeof navigation)[]).map(view => (
             <button key={view} id={"nav-" + view} onClick={() => switchTo(view)}
-              aria-current={route.view === view ? "page" : undefined}>{navigation[view]}</button>
+              aria-current={current === view ? "page" : undefined}>{navigation[view]}</button>
           ))}
         </nav>
         <div className={styles.actions}>
