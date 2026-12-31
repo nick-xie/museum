@@ -23,7 +23,7 @@ The dry run lists added and updated IDs, counts the connections and leaves files
 | Heading | What to enter |
 | --- | --- |
 | ID, Title, Artist | Required on every row. Use lowercase letters, digits and single hyphens for IDs, such as `great-wave`. Use `Unknown` for an unidentified artist. |
-| Year | A positive whole creation year. The tour orders works by this year, breaking ties by title. Undated works stay in the catalogue. |
+| Year | A positive whole creation year. Within a style, the tour orders works by this year, breaking ties by title and showing undated works last. |
 | Museum, Place seen, Date seen | For the visit, use a venue, city and date. Text like `2024-05` preserves month precision. You can also use a four-digit year or a full date like `2024-05-18`. An Excel date will be read as a full date. |
 | Medium, Museum URL | A description such as “woodblock print” and the museum’s object page, where available. |
 | Style, Themes, Colours, Mood | Separate multiple values with a vertical bar, as in `sea \| wind`. Reuse existing spellings for consistent filters. Style maps to the existing `movement` key for compatibility with the data and saved links. |
@@ -51,4 +51,22 @@ For example, *Girl with a Pearl Earring* and *American Gothic* share the theme �
 - **Nearby works** shows up to ten connected works, strongest first, with shared terms.
 - **Galaxy** uses the same connections for its network.
 - **Side by side** shows connected works by different artists when both have images. The first five pairs have custom questions in `Explore.tsx`. Other pairs use a general viewing question and follow in score order.
-- **Through time** follows creation years independently of connection strength.
+- **Through time** groups works by style independently of connection strength. It shows a single stop for each style that appears in the collection.
+
+## Maintaining the timeline
+
+The Style column controls membership. A work can appear under more than one style, and a work without a style stays in All works. The tour opens on the oldest dated example of each style. The arrows beside the artwork move within that style. Select the work count to see the full group in All works.
+
+[The style reference](../data/styles.json) stores each style’s approximate period of peak activity and a short introduction. Use the same spelling as the workbook. Dates can overlap. They determine display order, and do not restrict membership. For example, Munch’s *The Scream* predates the main Expressionist period.
+
+New styles appear immediately after import. Until you add a reference entry, their dates are labelled “Collection” and reflect only the works in the museum. Their historical bar stays empty. Add the following fields once per style, then rebuild the site.
+
+```json
+{
+  "Post-Impressionism": {
+    "start": 1886,
+    "end": 1905,
+    "intro": "Artists took Impressionism in different directions. For Van Gogh, the colour and rhythm of each brushstroke could carry a feeling."
+  }
+}
+```

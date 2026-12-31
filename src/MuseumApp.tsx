@@ -6,7 +6,7 @@ import { Explore } from "./components/Explore"
 import { Works } from "./components/Works"
 import { Modal } from "./components/Shared"
 import { Timeline } from "./components/Timeline"
-import { chronology, results } from "./lib/collection"
+import { styleTimeline, results } from "./lib/collection"
 import { useMuseumData, type MuseumData } from "./lib/useMuseumData"
 import { useNavigation } from "./lib/useNavigation"
 import styles from "./MuseumApp.module.css"
@@ -22,9 +22,9 @@ function Museum({ data }: { data: MuseumData }) {
   }, [])
   const galaxy = route.view === "galaxy"
   const tour = route.view === "timeline"
-  const dated = useMemo(() => chronology(data.artworks), [data.artworks])
+  const stops = useMemo(() => styleTimeline(data.artworks), [data.artworks])
   const selected = !tour && route.work ? data.byId.get(route.work) : undefined
-  const list = tour ? dated : results(data.artworks, route)
+  const list = results(data.artworks, route)
   const modal = galaxy || mobile
 
   useEffect(() => {
@@ -63,12 +63,11 @@ function Museum({ data }: { data: MuseumData }) {
       <Header works={data.artworks} list={list} route={route} navigate={navigate} openWork={openWork} />
 
       <div hidden={route.view !== "explore"}>
-        <Explore dated={dated} data={data} navigate={navigate} openWork={openWork} />
+        <Explore stops={stops} data={data} navigate={navigate} openWork={openWork} />
       </div>
 
       {tour && (
-        <Timeline works={dated} current={route.work} onExit={leaveTour} onOpen={openWork}
-          onStep={work => navigate({ view: "timeline", work }, { replace: true })} />
+        <Timeline stops={stops} route={route} onExit={leaveTour} navigate={navigate} />
       )}
 
       {route.view === "works" && (

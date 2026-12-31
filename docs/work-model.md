@@ -4,6 +4,8 @@ I’d keep one record for each identifiable object or edition in the collection.
 
 Use the [spreadsheet import](updating-collection.md) for day-to-day edits. It merges rows by ID and regenerates the public JSON. The preview keeps the existing fields, including `movement` for Style. It adds optional `image` credits, a `museumUrl` and historical `context` for the tour, separate from your own note.
 
+Keep a style’s date range and introduction in [one style reference](../data/styles.json). The timeline includes the styles linked to at least one work. Its historical dates stay independent of individual creation dates.
+
 For multiple visits, collaborations and approximate dates, I’d move to the structure below. At that point you could add a Visits sheet keyed by work ID, while keeping the Works sheet short. Keep all connection scores and shared terms in a separate generated file.
 
 ## Example

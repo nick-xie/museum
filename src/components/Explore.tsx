@@ -1,10 +1,9 @@
 import { useMemo, useRef, useState } from "react"
 import { ArrowRight, ChevronLeft, ChevronRight, Feather, X } from "lucide-react"
 import type { MuseumData } from "../lib/useMuseumData"
-import { browse, countLabel, facets, groups, labels } from "../lib/collection"
+import { browse, countLabel, facets, groups, labels, type StyleStop } from "../lib/collection"
 import type { Navigate } from "../lib/useNavigation"
-import { YearRail } from "./Timeline"
-import type { Artwork } from "../types"
+import { StyleRail, StyleChart } from "./StylePicker"
 import { ArtImage, CopyLink, Modal } from "./Shared"
 import styles from "./Explore.module.css"
 
@@ -71,13 +70,13 @@ function priority(id: string) {
 }
 
 type Props = {
-  dated: Artwork[]
+  stops: StyleStop[]
   data: MuseumData
   navigate: Navigate
   openWork: (id: string) => void
 }
 
-export function Explore({ data, dated, navigate, openWork }: Props) {
+export function Explore({ data, stops, navigate, openWork }: Props) {
   const [index, setIndex] = useState(0)
   const [credits, setCredits] = useState(false)
   const start = useRef<{ x: number; y: number } | null>(null)
@@ -86,8 +85,8 @@ export function Explore({ data, dated, navigate, openWork }: Props) {
     .sort((a, b) => priority(a.id) - priority(b.id))
     .slice(0, 3)
 
-  function tour(work: string) {
-    navigate({ view: "timeline", work })
+  function tour(style: string) {
+    navigate({ view: "timeline", style })
   }
 
   function step(direction: number) {
@@ -141,15 +140,18 @@ export function Explore({ data, dated, navigate, openWork }: Props) {
           </div>
         </section>
       )}
-      {dated.length > 0 && (
+      {stops.length > 0 && (
         <section className={styles.browse} aria-label="Through time">
           <div className={styles.heading}>
             <h2>Through time</h2>
-            <button id="start-tour" onClick={() => tour(dated[0].id)}>
-              Start the tour <ArrowRight />
-            </button>
+            <div className={styles.tourActions}>
+              <StyleChart stops={stops} onStep={tour} />
+              <button id="start-tour" onClick={() => tour(stops[0].name)}>
+                Start the tour <ArrowRight />
+              </button>
+            </div>
           </div>
-          <YearRail works={dated} onStep={tour} />
+          <StyleRail stops={stops} onStep={tour} />
         </section>
       )}
       <section className={styles.browse}>

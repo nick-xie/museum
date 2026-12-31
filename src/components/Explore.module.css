@@ -197,3 +197,7 @@
   .question p { font-size: 20px; margin: 8px 0; }
   .comparison { aspect-ratio: .92; }
 }
+.tourActions { display: flex; align-items: center; gap: 24px; }
+@media (max-width: 700px) {
+  .tourActions { gap: 12px; }
+}

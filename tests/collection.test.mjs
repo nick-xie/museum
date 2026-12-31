@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { readFileSync, existsSync } from "node:fs"
 import { test } from "node:test"
-import { chronology, groups, hashFor, matches, readRoute, results } from "../src/lib/collection.ts"
+import { groups, hashFor, matches, readRoute, results, styleTimeline, tourPosition } from "../src/lib/collection.ts"
 
 const works = [
   { id: "a", title: "One", artist: "A", themes: ["sea", "sky", "sea"], year: 1900 },
@@ -54,10 +54,55 @@ test("public records, image credits, local media and graph endpoints agree", () 
   }
 })
 
-test("the tour visits dated works by year then title and preserves a stop in the URL", () => {
-  const sameYear = { ...works[0], title: "Another", id: "d" }
-  assert.deepEqual(chronology([...works, sameYear]), [works[2], sameYear, works[0]])
-  assert.deepEqual(chronology([works[1]]), [])
-  const route = {view: "timeline", work: "a"}
+test("the timeline lists represented styles by starting year, with stable spans and overlaps", () => {
+  const list = [
+    { ...works[0], movement: ["Baroque", "Baroque", "Early Renaissance"] },
+    { ...works[1], movement: ["Baroque"] },
+    { ...works[2], movement: ["Dutch Golden Age", "Baroque"] },
+  ]
+  const stops = styleTimeline(list)
+  assert.deepEqual(stops.map(s => s.name), ["Early Renaissance", "Baroque", "Dutch Golden Age"])
+  assert.equal(stops[1].dates, "c. 1600–1750")
+  assert.equal(stops[2].dates, "c. 1600–1700")
+  assert.deepEqual(stops[1].works, [list[2], list[0], list[1]])
+  assert.deepEqual(stops[0].works, [list[0]])
+  assert.deepEqual(styleTimeline(works), [])
+})
+
+test("the timeline scales with styles, even when a style has 1,000 works", () => {
+  const list = Array.from({length: 1000}, (_, i) => ({...works[0], id: String(i), movement: ["Baroque"]}))
+  const stops = styleTimeline(list)
+  assert.equal(stops.length, 1)
+  assert.equal(stops[0].works.length, list.length)
+  assert.equal(stops[0].dates, "c. 1600–1750")
+})
+
+test("new styles distinguish collection dates from historical spans and handle missing years", () => {
+  const list = works.map(w => ({...w, movement: ["New", w.id]}))
+  const stops = styleTimeline(list)
+  assert.equal(stops.find(s => s.name === "New").dates, "Collection · 1700–1900")
+  assert.equal(stops.find(s => s.name === "a").dates, "Collection · 1900")
+  assert.equal(stops.at(-1).dates, "Undated")
+  assert.equal(stops[0].period, undefined)
+})
+
+test("tour links restore a style and work, including legacy links to an artwork", () => {
+  const stops = styleTimeline([
+    {...works[0], movement: ["Baroque", "Dutch Golden Age"]},
+    {...works[2], movement: ["Baroque"]},
+  ])
+  const route = {view: "timeline", style: "Dutch Golden Age", work: "a"}
   assert.deepEqual(readRoute(hashFor(route)), route)
+  assert.equal(tourPosition(stops, route).index, 1)
+  assert.equal(tourPosition(stops, readRoute("#timeline?work=a")).member, 1)
+  assert.equal(tourPosition(stops, {...route, work:"missing"}).member, 0)
+  assert.equal(tourPosition([], route).stop, undefined)
+  assert.equal(hashFor({...route, view:"works"}), "#works?work=a")
+})
+
+test("historical spans in the style reference are in chronological order", () => {
+  const periods = JSON.parse(readFileSync("data/styles.json", "utf8"))
+  for (const [style, {start, end, intro}] of Object.entries(periods)) {
+    assert.ok(Number.isInteger(start) && Number.isInteger(end) && start < end && intro.trim(), style)
+  }
 })

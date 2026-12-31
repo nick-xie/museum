@@ -1,0 +1,50 @@
+{
+  "Early Renaissance": {
+    "start": 1400, "end": 1490,
+    "intro": "In fifteenth-century Italy, artists studied classical sculpture and the geometry of perspective to give figures weight and space."
+  },
+  "Baroque": {
+    "start": 1600, "end": 1750,
+    "intro": "Baroque painters used theatrical light, dramatic gestures and diagonal lines to draw the viewer into the action."
+  },
+  "Dutch Golden Age": {
+    "start": 1600, "end": 1700,
+    "intro": "A growing market for paintings in Dutch homes encouraged artists to specialise in portraits, landscapes, interiors and still lifes."
+  },
+  "Ukiyo-e": {
+    "start": 1670, "end": 1900,
+    "intro": "In Japan, artists, carvers and printers worked together to make images of actors, city life and celebrated landscapes available to a wide public."
+  },
+  "Impressionism": {
+    "start": 1860, "end": 1890,
+    "intro": "The Impressionists used broken strokes of colour to catch changing light. Monet kept pursuing that idea decades after the group’s last exhibition in 1886."
+  },
+  "Symbolism": {
+    "start": 1880, "end": 1910,
+    "intro": "Symbolist artists used colour and recurring motifs to give visible form to emotions, dreams and myths."
+  },
+  "Post-Impressionism": {
+    "start": 1886, "end": 1905,
+    "intro": "Artists took Impressionism in different directions. For Van Gogh, the colour and rhythm of each brushstroke could carry a feeling."
+  },
+  "Vienna Secession": {
+    "start": 1897, "end": 1918,
+    "intro": "In 1897 a group of artists broke with Vienna’s established exhibition society. Their early shows brought painting, architecture and design into the same rooms."
+  },
+  "Expressionism": {
+    "start": 1905, "end": 1925,
+    "intro": "Expressionists distorted colour and form to convey intense feeling. Munch’s earlier work helped inspire the artists who developed the style."
+  },
+  "Cubism": {
+    "start": 1907, "end": 1920,
+    "intro": "Picasso and Braque broke objects into intersecting planes, bringing several viewpoints together. Picasso returned to that visual language in later works such as Guernica."
+  },
+  "Surrealism": {
+    "start": 1924, "end": 1966,
+    "intro": "Surrealists explored the unconscious through chance, dream imagery and surprising encounters between familiar things."
+  },
+  "Regionalism": {
+    "start": 1930, "end": 1945,
+    "intro": "American Regionalists turned to the farms, small towns and working lives of the Midwest during the Great Depression."
+  }
+}

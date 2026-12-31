@@ -1,0 +1,122 @@
+.slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.slider > button, .chart header button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: #f3f5f7;
+}
+.slider > button:enabled:hover, .chart header button:hover { color: var(--blue); background: var(--light); }
+.slider > button svg { width: 19px; }
+.slider > button:disabled { background: none; }
+.rail {
+  --visible: 7;
+  display: flex;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  padding-block: 3px;
+}
+.rail button {
+  flex: 1 0 calc(100% / var(--visible));
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  padding: 9px 3px 5px;
+  scroll-snap-align: start;
+  overflow-wrap: anywhere;
+}
+.rail button:focus-visible { outline-offset: -2px; }
+.rail button::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  inset-inline: 0;
+  border-top: 1px solid #c1cbd7;
+}
+.rail button:first-child::before { left: 50%; }
+.rail button:last-child::before { right: 50%; }
+.tick {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border: 1.5px solid #718296;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+.name { font-size: 16px; font-weight: 570; letter-spacing: -.025em; }
+.dates { margin-top: 3px; font-size: 14px; letter-spacing: -.01em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rail button:is(:hover,:focus-visible,[aria-current]) { color: var(--blue); }
+.rail button:is(:hover,:focus-visible,[aria-current]) .tick {
+  background: var(--blue);
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px #e6effd;
+}
+button.launch { display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: var(--blue); }
+.dialog { padding: 0; width: min(860px, 94vw); max-height: 90dvh; border-radius: 14px; }
+.chart { padding: 24px 30px 28px; }
+.chart header { position: sticky; top: 0; z-index: 1; background: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.chart h2 { font-size: clamp(22px, 3.2vw, 28px); }
+.chart p { font-size: 15px; color: var(--muted); line-height: 1.45; margin: 9px 0 24px; text-wrap: pretty; }
+.table { --caption: 185px; --count: 82px; }
+.axis {
+  margin: 0 var(--count) 8px var(--caption);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+}
+.axis span { width: 0; display: flex; justify-content: center; }
+.row {
+  display: grid;
+  grid-template-columns: var(--caption) 1fr var(--count);
+  align-items: center;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+.row > span:first-child { padding-right: 10px; overflow-wrap: anywhere; }
+.row small, .row > span:last-child { font-weight: 400; font-size: 13px; color: var(--muted); }
+.row small { display: block; margin-top: 2px; }
+.row > span:last-child { text-align: right; }
+.track { height: 7px; background: #f3f5f7; position: relative; }
+.track span { position: absolute; height: 100%; min-width: 3px; border-radius: 3px; background: #819cc3; }
+.row:is(:hover,:focus-visible,[aria-current]) { color: var(--blue); }
+.row:is(:hover,:focus-visible,[aria-current]) .track span { background: var(--blue); }
+@media (max-width: 1300px) { .rail { --visible: 6; } }
+@media (max-width: 1150px) { .rail { --visible: 5; } }
+@media (max-width: 980px) { .rail { --visible: 4; } }
+@media (max-width: 810px) { .rail { --visible: 3; } }
+@media (max-width: 700px) {
+  .slider { gap: 0; margin-inline: -8px; }
+  .slider > button, .chart header button { width: 30px; height: 30px; }
+  .rail { --visible: 3; }
+  .name { font-size: 14px; }
+  .dates { font-size: 13px; }
+  .launch span { display: none; }
+  button.launch { min-width: 30px; min-height: 30px; vertical-align: middle; }
+  .chart { padding: 16px; }
+  .chart p { font-size: 14px; }
+  .table { --caption: 130px; --count: 58px; }
+  .axis { font-size: 11px; }
+  .axis span:not(:first-child,:last-child) { visibility: hidden; }
+  .row { font-size: 14px; }
+  .row small, .row > span:last-child { font-size: 12px; }
+}
+@media (max-width: 530px) { .rail { --visible: 2; } }
+@media (max-width: 375px) { .name { font-size: 13px; } .table { --caption: 110px; } }

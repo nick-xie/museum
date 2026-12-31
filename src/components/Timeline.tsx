@@ -1,50 +1,32 @@
-import { useEffect, useLayoutEffect, useRef } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react"
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
-import type { Artwork } from "../types"
+import { countLabel, tourPosition, type Route, type StyleStop } from "../lib/collection"
+import type { Navigate } from "../lib/useNavigation"
 import { ArtImage } from "./Shared"
+import { StyleChart, StyleRail } from "./StylePicker"
 import styles from "./Timeline.module.css"
 
-type Steps = {
-  works: Artwork[]
-  current?: string
-  onStep: (id: string) => void
-}
-
-export function YearRail({ works, current, onStep }: Steps) {
-  const active = useRef<HTMLButtonElement>(null)
-  useLayoutEffect(() => {
-    const stop = active.current
-    const rail = stop?.parentElement
-    if (stop && rail) rail.scrollLeft = stop.offsetLeft - (rail.clientWidth - stop.clientWidth) / 2
-  }, [current])
-
-  return (
-    <nav className={styles.rail} aria-label="Choose a year and artwork">
-      {works.map(work => (
-        <button key={work.id} id={(current ? "stop-" : "year-") + work.id}
-          aria-label={work.year + " · " + work.title}
-          title={work.title + " · " + work.artist}
-          aria-current={work.id === current ? "step" : undefined}
-          ref={work.id === current ? active : undefined}
-          onClick={() => onStep(work.id)}>
-          <span className={styles.tick} />
-          {work.year}
-        </button>
-      ))}
-    </nav>
-  )
-}
-
-type Props = Steps & {
+type Props = {
+  stops: StyleStop[]
+  route: Route
   onExit: () => void
-  onOpen: (id: string) => void
+  navigate: Navigate
 }
 
-export function Timeline({ works, current, onStep, onExit, onOpen }: Props) {
-  const index = Math.max(0, works.findIndex(w => w.id === current))
-  const work = works[index]
-  const prev = works[index - 1]
-  const next = works[index + 1]
+export function Timeline({ stops, route, onExit, navigate }: Props) {
+  const { index, stop, member } = tourPosition(stops, route)
+  const work = stop?.works[member]
+  const prev = stops[index - 1]
+  const next = stops[index + 1]
+  const onStep = useCallback((style: string) => {
+    navigate({ view: "timeline", style }, { replace: true })
+  }, [navigate])
+  function showMember(offset: number) {
+    navigate({ view: "timeline", style: stop.name, work: stop.works[member + offset].id }, { replace: true })
+  }
+  function openCatalogue(id?: string) {
+    navigate({ view: "works", group: "movement", movement: stop.name, sort: "oldest", work: id })
+  }
   const start = useRef<{ x: number; y: number } | null>(null)
   const back = useRef<HTMLButtonElement>(null)
 
@@ -55,8 +37,8 @@ export function Timeline({ works, current, onStep, onExit, onOpen }: Props) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
         document.querySelector("dialog[open]") || e.target instanceof HTMLInputElement) return
       if (e.key === "Escape") onExit()
-      else if (e.key === "ArrowLeft" && prev) onStep(prev.id)
-      else if (e.key === "ArrowRight" && next) onStep(next.id)
+      else if (e.key === "ArrowLeft" && prev) onStep(prev.name)
+      else if (e.key === "ArrowRight" && next) onStep(next.name)
       else return
       e.preventDefault()
     }
@@ -68,15 +50,18 @@ export function Timeline({ works, current, onStep, onExit, onOpen }: Props) {
     <main className={styles.guide}>
       <div className={styles.bar}>
         <button className={styles.exit} ref={back} onClick={onExit}><ArrowLeft size={19} /> Explore</button>
-        <h1>Through time</h1>
+        <div className={styles.title}>
+          <h1>Through time</h1>
+          {stop && <StyleChart stops={stops} current={stop.name} onStep={onStep} />}
+        </div>
         <div className={styles.paging}>
-          <button aria-label="Previous stop" disabled={!prev} onClick={() => onStep(prev.id)}><ChevronLeft /></button>
-          <span>{work ? index + 1 : 0} / {works.length}</span>
-          <button aria-label="Next stop" disabled={!next} onClick={() => onStep(next.id)}><ChevronRight /></button>
+          <button aria-label="Previous style" disabled={!prev} onClick={() => onStep(prev.name)}><ChevronLeft /></button>
+          <span>{work ? index + 1 : 0} / {stops.length}</span>
+          <button aria-label="Next style" disabled={!next} onClick={() => onStep(next.name)}><ChevronRight /></button>
         </div>
       </div>
       {work ? <>
-        <YearRail works={works} current={work.id} onStep={onStep} />
+        <StyleRail stops={stops} current={stop.name} onStep={onStep} />
         <article className={styles.story} aria-live="polite"
           onTouchStart={e => {
             const touch = e.touches[0]
@@ -87,12 +72,12 @@ export function Timeline({ works, current, onStep, onExit, onOpen }: Props) {
             const dx = e.changedTouches[0].clientX - start.current.x
             const dy = e.changedTouches[0].clientY - start.current.y
             const target = dx < 0 ? next : prev
-            if (target && Math.abs(dx) > Math.max(50, Math.abs(dy))) onStep(target.id)
+            if (target && Math.abs(dx) > Math.max(50, Math.abs(dy))) onStep(target.name)
             start.current = null
           }}>
           {work.image ? (
             <figure>
-              <button className={styles.image} id="tour-image" onClick={() => onOpen(work.id)} aria-label={"View " + work.title}>
+              <button className={styles.image} id="tour-image" onClick={() => openCatalogue(work.id)} aria-label={"View " + work.title}>
                 <ArtImage work={work} key={work.id} />
               </button>
               <figcaption>
@@ -114,20 +99,38 @@ export function Timeline({ works, current, onStep, onExit, onOpen }: Props) {
             </div>
           )}
           <div className={styles.text}>
-            <div className={styles.date}>{work.year}<span>{work.movement?.join(" · ")}</span></div>
-            <h2>{work.title}</h2>
-            <p className={styles.artist}>{work.artist}</p>
+            <div className={styles.date}>
+              <span>{stop.dates}</span>
+              <button id="style-works" onClick={() => openCatalogue()}>
+                {countLabel(stop.works.length, "work")} <ArrowUpRight size={15} />
+              </button>
+            </div>
+            <h2>{stop.name}</h2>
+            {stop.period && <p className={styles.intro}>{stop.period.intro}</p>}
+            <div className={styles.workHeading}>
+              <div>
+                <h3>{work.title}</h3>
+                <p className={styles.artist}>{work.artist}{work.year && " · " + work.year}</p>
+              </div>
+              {stop.works.length > 1 && (
+                <div className={styles.paging}>
+                  <button aria-label="Previous artwork in this style" disabled={!member} onClick={() => showMember(-1)}><ChevronLeft /></button>
+                  <span>{member + 1} / {stop.works.length}</span>
+                  <button aria-label="Next artwork in this style" disabled={member === stop.works.length - 1} onClick={() => showMember(1)}><ChevronRight /></button>
+                </div>
+              )}
+            </div>
             {work.context && <p className={styles.context}>{work.context}</p>}
-            <button className={styles.open} id="tour-work" onClick={() => onOpen(work.id)}>
+            <button className={styles.open} id="tour-work" onClick={() => openCatalogue(work.id)}>
               Artwork details <ArrowUpRight size={17} />
             </button>
-            <button className={styles.next} onClick={() => next ? onStep(next.id) : onExit()}>
-              <span>{next ? <><small>Next · {next.year}</small>{next.title}</> : "Back to Explore"}</span>
+            <button className={styles.next} onClick={() => next ? onStep(next.name) : onExit()}>
+              <span>{next ? <><small>Next style · {next.dates}</small>{next.name}</> : "Back to Explore"}</span>
               <ArrowRight size={22} />
             </button>
           </div>
         </article>
-      </> : <p>No dated works in the collection yet.</p>}
+      </> : <p>No styles in the collection yet.</p>}
     </main>
   )
 }

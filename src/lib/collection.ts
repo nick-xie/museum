@@ -1,4 +1,5 @@
 import type { Artwork } from "../types"
+import periods from "../../data/styles.json" with { type: "json" }
 
 export const facets = ["artist", "museum", "movement", "themes", "colors"] as const
 export type Facet = typeof facets[number]
@@ -13,6 +14,7 @@ export type Route = Filters & {
   group?: Facet
   sort?: Sort
   work?: string
+  style?: string
 }
 
 export function countLabel(n: number, label: string) {
@@ -46,8 +48,44 @@ export function matches(works: Artwork[], filters: Filters, except?: Facet) {
   )
 }
 
-export function chronology(works: Artwork[]) {
-  return works.filter(w => w.year != null).sort((a, b) => a.year! - b.year! || a.title.localeCompare(b.title))
+type Period = { start: number; end: number; intro: string }
+export type StyleStop = {
+  name: string
+  period?: Period
+  works: Artwork[]
+  dates: string
+}
+
+export function styleTimeline(works: Artwork[], definitions: Record<string, Period> = periods): StyleStop[] {
+  const byStyle = new Map<string, Artwork[]>()
+  for (const work of works) {
+    for (const name of values(work, "movement")) {
+      if (!byStyle.has(name)) byStyle.set(name, [])
+      byStyle.get(name)!.push(work)
+    }
+  }
+
+  const start = (stop: StyleStop) => stop.period?.start ?? stop.works[0].year ?? Infinity
+  return Array.from(byStyle, ([name, members]) => {
+    members.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || a.title.localeCompare(b.title))
+    const period = Object.hasOwn(definitions, name) ? definitions[name] : undefined
+    // New styles should be navigable before a historical range has been researched.
+    const first = members[0].year
+    const last = members.findLast(w => w.year != null)?.year
+    let dates = "Undated"
+    if (period) dates = "c. " + period.start + "–" + period.end
+    else if (first != null) dates = "Collection · " + first + (last === first ? "" : "–" + last)
+    return { name, period, dates, works: members }
+  }).sort((a, b) => start(a) - start(b) || a.name.localeCompare(b.name))
+}
+
+export function tourPosition(stops: StyleStop[], route: Route) {
+  const byName = stops.findIndex(stop => stop.name === route.style)
+  // Also resolve links from the original tour, which contained just a work ID.
+  const index = byName >= 0 ? byName : Math.max(0, stops.findIndex(s => s.works.some(w => w.id === route.work)))
+  const stop = stops[index]
+  const member = stop ? Math.max(0, stop.works.findIndex(w => w.id === route.work)) : 0
+  return { index, stop, member }
 }
 
 export function results(works: Artwork[], route: Route) {
@@ -70,7 +108,7 @@ export function hashFor(route: Route) {
   const { view, ...params } = route
   const search = new URLSearchParams()
   for (const [name, value] of Object.entries(params)) {
-    if (value) search.set(name, String(value))
+    if (value && (name !== "style" || view === "timeline")) search.set(name, String(value))
   }
   return "#" + view + (search.size ? "?" + search : "")
 }
@@ -80,6 +118,7 @@ export function readRoute(hash: string): Route {
   const params = new URLSearchParams(query)
   const route: Route = { view: view === "galaxy" || view === "works" || view === "timeline" ? view : "explore" }
   if (params.get("work")) route.work = params.get("work")!
+  if (route.view === "timeline" && params.get("style")) route.style = params.get("style")!
   if (route.view === "works") {
     route.q = params.get("q") || undefined
     route.notes = params.get("notes") === "true"

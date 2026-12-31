@@ -3,6 +3,7 @@
 @import "@fontsource-variable/source-serif-4/wght-italic.css";
 
 :root {
+  color-scheme: only light;
   --ink: #1d2229;
   --muted: #626a71;
   --line: #dfe4e8;
@@ -20,6 +21,12 @@
   background: white;
 }
 
+/* The document can be embedded in a viewer that paints its own dark body. */
+body, #root, main, dialog {
+  background-color: #fff;
+  color: var(--ink);
+}
+body, #root { min-height: 100dvh; }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, figure, dl, dd { margin: 0; }
 html:has(dialog[open]) { overflow: hidden; }
