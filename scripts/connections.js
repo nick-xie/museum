@@ -56,7 +56,8 @@ function scoreConnection(a, b) {
 }
 
 export function buildConnections(artworks) {
-  const works = artworks.map(prepare)
+  // Keep tied neighbour choices stable when the catalogue is reordered.
+  const works = artworks.map(prepare).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
   const connections = []
   for (let i = 0; i < works.length; i++) {
     for (let j = i + 1; j < works.length; j++) {

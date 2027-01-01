@@ -84,6 +84,7 @@ test("a popular style keeps a bounded graph with connections for every member", 
     id: String(i), movement:["Realism"], themes:["city life"], artist:String(Math.floor(i / 2)),
   }))
   const edges = buildConnections(works)
+  assert.deepEqual(buildConnections([...works].reverse()), edges)
   assert.ok(edges.length <= works.length * 4)
   for (let i = 0; i < works.length; i += 2) {
     assert.ok(edges.some(e => e.source === String(i) && e.target === String(i + 1)))
