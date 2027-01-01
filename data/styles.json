@@ -1,50 +1,62 @@
 {
-  "Early Renaissance": {
-    "start": 1400, "end": 1490,
-    "intro": "In fifteenth-century Italy, artists studied classical sculpture and the geometry of perspective to give figures weight and space."
+  "Renaissance": {
+    "start": 1400,
+    "end": 1600,
+    "intro": "From the tiny flowers of the Ghent Altarpiece to the fur of Dürer’s hare, close observation rewards a second look. Follow the lines of buildings and distant hills to see how painters gave a flat surface depth."
   },
   "Baroque": {
-    "start": 1600, "end": 1750,
-    "intro": "Baroque painters used theatrical light, dramatic gestures and diagonal lines to draw the viewer into the action."
+    "start": 1600,
+    "end": 1750,
+    "intro": "A change of light can pull a single gesture out of a crowd. Look for the diagonals that carry the eye from a market stall to a face, or from the foreground of a landscape up into the sky."
   },
   "Dutch Golden Age": {
-    "start": 1600, "end": 1700,
-    "intro": "A growing market for paintings in Dutch homes encouraged artists to specialise in portraits, landscapes, interiors and still lifes."
+    "start": 1600,
+    "end": 1700,
+    "intro": "A growing market for paintings in Dutch homes encouraged artists to specialise in portraits, landscapes, interiors and still lifes. Even a kitchen or a patch of sky could fill a canvas."
   },
-  "Ukiyo-e": {
-    "start": 1670, "end": 1900,
-    "intro": "In Japan, artists, carvers and printers worked together to make images of actors, city life and celebrated landscapes available to a wide public."
+  "Rococo": {
+    "start": 1715,
+    "end": 1780,
+    "intro": "Look for the people tucked into these scenes of gardens, theatres and cities. A glance across a stage or a small gathering under the trees can set a whole story in motion."
+  },
+  "Classicism & Revivals": {
+    "start": 1750,
+    "end": 1900,
+    "intro": "Artists and designers returned to earlier models of beauty and grandeur. Classical proportions organise a landscape, a reception room or a crowd. In later interiors several periods can share one room."
+  },
+  "Romanticism": {
+    "start": 1790,
+    "end": 1850,
+    "intro": "A figure at a window and a ship in a storm offer two ways to picture an inner life. This group also includes the intimate scenes of the Biedermeier period in Vienna."
+  },
+  "Realism": {
+    "start": 1840,
+    "end": 1920,
+    "intro": "Look at how people work, eat and spend time together. Artists found subjects in the routines of daily life, from the banks of a river to a restaurant table."
   },
   "Impressionism": {
-    "start": 1860, "end": 1890,
-    "intro": "The Impressionists used broken strokes of colour to catch changing light. Monet kept pursuing that idea decades after the group’s last exhibition in 1886."
+    "start": 1860,
+    "end": 1890,
+    "intro": "Broken strokes of colour catch a change in the light. Watch how much a painter can suggest with a reflection on a wet street, a passing cloud or a shadow under a tree."
   },
-  "Symbolism": {
-    "start": 1880, "end": 1910,
-    "intro": "Symbolist artists used colour and recurring motifs to give visible form to emotions, dreams and myths."
+  "Post-Impressionism & Symbolism": {
+    "start": 1880,
+    "end": 1910,
+    "intro": "Some painters built a scene from measured touches of colour. Others pushed a familiar landscape towards a dream. Compare the stillness of Seurat’s riverside with Böcklin’s island."
   },
-  "Post-Impressionism": {
-    "start": 1886, "end": 1905,
-    "intro": "Artists took Impressionism in different directions. For Van Gogh, the colour and rhythm of each brushstroke could carry a feeling."
+  "Modernism": {
+    "start": 1890,
+    "end": 1970,
+    "intro": "A figure can become a sweep of colour and a building a pattern of lines. These experiments with form stretch across painting, photography, architecture and design."
   },
-  "Vienna Secession": {
-    "start": 1897, "end": 1918,
-    "intro": "In 1897 a group of artists broke with Vienna’s established exhibition society. Their early shows brought painting, architecture and design into the same rooms."
+  "Art Deco": {
+    "start": 1920,
+    "end": 1940,
+    "intro": "Follow the geometry of a travel poster into a carriage on the Orient Express. The posters, rooms and objects here include designs from the 1920s and 1930s and a recent revival."
   },
-  "Expressionism": {
-    "start": 1905, "end": 1925,
-    "intro": "Expressionists distorted colour and form to convey intense feeling. Munch’s earlier work helped inspire the artists who developed the style."
-  },
-  "Cubism": {
-    "start": 1907, "end": 1920,
-    "intro": "Picasso and Braque broke objects into intersecting planes, bringing several viewpoints together. Picasso returned to that visual language in later works such as Guernica."
-  },
-  "Surrealism": {
-    "start": 1924, "end": 1966,
-    "intro": "Surrealists explored the unconscious through chance, dream imagery and surprising encounters between familiar things."
-  },
-  "Regionalism": {
-    "start": 1930, "end": 1945,
-    "intro": "American Regionalists turned to the farms, small towns and working lives of the Midwest during the Great Depression."
+  "Postwar & Contemporary": {
+    "start": 1945,
+    "end": 2025,
+    "intro": "Painting, photography and immersive installations offer different ways to step into a scene. Compare a road drawn from memory with a street reflected in a bus window."
   }
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react"
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
-import { countLabel, tourPosition, type Route, type StyleStop } from "../lib/collection"
+import { byline, countLabel, tourPosition, type Route, type StyleStop } from "../lib/collection"
 import type { Navigate } from "../lib/useNavigation"
 import { ArtImage } from "./Shared"
 import { StyleChart, StyleRail } from "./StylePicker"
@@ -78,24 +78,29 @@ export function Timeline({ stops, route, onExit, navigate }: Props) {
           {work.image ? (
             <figure>
               <button className={styles.image} id="tour-image" onClick={() => openCatalogue(work.id)} aria-label={"View " + work.title}>
-                <ArtImage work={work} key={work.id} />
+                <ArtImage work={work} key={work.id} full />
               </button>
               <figcaption>
-                <a href={work.image.sourceUrl} target="_blank" rel="noreferrer">
-                  {work.image.caption && work.image.caption + " · "}{work.image.credit} · {work.image.rights} <ArrowUpRight size={14} />
+                <a href={work.image.sourceUrl || work.image.src} target="_blank" rel="noreferrer">
+                  {work.image.caption && work.image.caption + " · "}{[work.image.credit, work.image.rights].filter(Boolean).join(" · ")} <ArrowUpRight size={14} />
                 </a>
               </figcaption>
             </figure>
           ) : (
             <div className={styles.placard}>
-              {work.personalNote && <><span>From my notes</span><p>“{work.personalNote}”</p></>}
-              {work.museumUrl ? (
+              {work.placard ? (
+                <>
+                  <span>{work.museum}</span>
+                  <p className={styles.excerpt}>{work.placard.split(/(?<=\.)\s/)[0]}</p>
+                </>
+              ) : work.personalNote && <><span>From my notes</span><p>“{work.personalNote}”</p></>}
+              {!work.placard && (work.museumUrl ? (
                 <a href={work.museumUrl} target="_blank" rel="noreferrer">
-                  View artwork at {work.museum || "the museum"} <ArrowUpRight size={16} />
+                  View source <ArrowUpRight size={16} />
                 </a>
               ) : (
                 <span>{work.museum || "Image unavailable"}</span>
-              )}
+              ))}
             </div>
           )}
           <div className={styles.text}>
@@ -110,7 +115,7 @@ export function Timeline({ stops, route, onExit, navigate }: Props) {
             <div className={styles.workHeading}>
               <div>
                 <h3>{work.title}</h3>
-                <p className={styles.artist}>{work.artist}{work.year && " · " + work.year}</p>
+                <p className={styles.artist}>{byline(work)}</p>
               </div>
               {stop.works.length > 1 && (
                 <div className={styles.paging}>
@@ -122,7 +127,7 @@ export function Timeline({ stops, route, onExit, navigate }: Props) {
             </div>
             {work.context && <p className={styles.context}>{work.context}</p>}
             <button className={styles.open} id="tour-work" onClick={() => openCatalogue(work.id)}>
-              Artwork details <ArrowUpRight size={17} />
+              {work.category === "Wall text" ? "Read wall text" : "Artwork details"} <ArrowUpRight size={17} />
             </button>
             <button className={styles.next} onClick={() => next ? onStep(next.name) : onExit()}>
               <span>{next ? <><small>Next style · {next.dates}</small>{next.name}</> : "Back to Explore"}</span>

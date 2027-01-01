@@ -1,12 +1,29 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react"
-import { Check, Copy, ImageOff } from "lucide-react"
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react"
+import { Check, Copy, ImageOff, TextQuote } from "lucide-react"
 import type { Artwork } from "../types"
 import { hashFor } from "../lib/collection"
 import styles from "./Shared.module.css"
 
-export function ArtImage({ work, small = false }: { work: Artwork; small?: boolean }) {
+export function ArtImage({ work, small = false, full = false }: { work: Artwork; small?: boolean; full?: boolean }) {
   const [failed, setFailed] = useState<string>()
-  const source = small && work.image?.thumb ? work.image.thumb : work.image?.src
+  const [loaded, setLoaded] = useState<string>()
+  const preview = work.image?.thumb
+  const original = work.image?.src
+
+  // Keep the local image visible while the external reproduction loads.
+  useEffect(() => {
+    if (!full || !preview || !original) return
+    const image = new Image()
+    image.referrerPolicy = "no-referrer"
+    image.onload = () => setLoaded(original)
+    image.src = original
+    return () => { image.onload = null }
+  }, [full, preview, original])
+
+  if (work.category === "Wall text") {
+    return <span className={styles.paper} aria-label="Wall text" role="img"><TextQuote size={24} /></span>
+  }
+  const source = full && loaded === original && failed !== original ? original : preview || original
   if (!source || failed === source) {
     return (
       <span className={styles.fallback} role="img" aria-label={work.title + " — Image unavailable"}>
@@ -19,6 +36,9 @@ export function ArtImage({ work, small = false }: { work: Artwork; small?: boole
       src={source}
       alt={small ? "" : [work.title, work.artist].filter(Boolean).join(" by ")}
       draggable={false}
+      loading={small ? "lazy" : "eager"}
+      decoding="async"
+      referrerPolicy="no-referrer"
       onError={() => setFailed(source)}
     />
   )

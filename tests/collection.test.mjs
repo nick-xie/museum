@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { URL } from "node:url"
 import { readFileSync, existsSync } from "node:fs"
 import { test } from "node:test"
 import { groups, hashFor, matches, readRoute, results, styleTimeline, tourPosition } from "../src/lib/collection.ts"
@@ -45,8 +46,14 @@ test("public records, image credits, local media and graph endpoints agree", () 
   assert.equal(ids.size, records.length)
   for (const { image } of records) {
     if (!image) continue
-    assert.ok(image.sourceUrl && image.credit && image.rights)
-    assert.ok(existsSync("public" + image.src))
+    assert.ok(image.credit)
+    if (image.src.startsWith("/")) {
+      assert.ok(image.sourceUrl && image.rights)
+      assert.ok(existsSync("public" + image.src))
+    } else {
+      assert.equal(new URL(image.src).protocol, "https:")
+      assert.ok(image.thumb, "External images need a local preview")
+    }
     if (image.thumb) assert.ok(existsSync("public" + image.thumb))
   }
   for (const { source, target } of read("public/data/connections.json")) {
@@ -56,12 +63,12 @@ test("public records, image credits, local media and graph endpoints agree", () 
 
 test("the timeline lists represented styles by starting year, with stable spans and overlaps", () => {
   const list = [
-    { ...works[0], movement: ["Baroque", "Baroque", "Early Renaissance"] },
+    { ...works[0], movement: ["Baroque", "Baroque", "Renaissance"] },
     { ...works[1], movement: ["Baroque"] },
     { ...works[2], movement: ["Dutch Golden Age", "Baroque"] },
   ]
   const stops = styleTimeline(list)
-  assert.deepEqual(stops.map(s => s.name), ["Early Renaissance", "Baroque", "Dutch Golden Age"])
+  assert.deepEqual(stops.map(s => s.name), ["Renaissance", "Baroque", "Dutch Golden Age"])
   assert.equal(stops[1].dates, "c. 1600–1750")
   assert.equal(stops[2].dates, "c. 1600–1700")
   assert.deepEqual(stops[1].works, [list[2], list[0], list[1]])
@@ -105,4 +112,33 @@ test("historical spans in the style reference are in chronological order", () =>
   for (const [style, {start, end, intro}] of Object.entries(periods)) {
     assert.ok(Number.isInteger(start) && Number.isInteger(end) && start < end && intro.trim(), style)
   }
+})
+
+test("the museum uses broad, documented styles and only publishes months of visits", () => {
+  const records = JSON.parse(readFileSync("data/artworks.json", "utf8"))
+  for (const stop of styleTimeline(records)) {
+    assert.ok(stop.period, stop.name)
+    assert.ok(stop.works.length >= 4, stop.name)
+  }
+  for (const key of ["themes", "mood", "personalTags"]) {
+    for (const [name, count] of groups(records, key)) {
+      assert.ok(count > 1, `Review one-off value in ${key} — ${name}`)
+    }
+  }
+  for (const work of records) {
+    if (work.dateSeen) assert.match(work.dateSeen, /^\d{4}(-\d{2})?$/)
+    if (work.category === "Wall text") assert.ok(work.placard?.trim())
+  }
+})
+
+test("wall texts and subject filters survive search and deep links", () => {
+  const panel = {
+    title: "Exhibition", category: "Wall text", artist: "", placard: "Lumière du soir",
+    mood: ["calm"], personalTags: ["evening"], locationSeen: "Bogotá, Colombia",
+  }
+  const filters = {view:"works", group:"mood", mood:"calm", personalTags:"evening", category:"Wall text"}
+  const route = readRoute(hashFor(filters))
+  assert.deepEqual(results([...works, panel], { ...route, q:"lumiere" }), [panel])
+  assert.deepEqual(results([panel], { ...route, q:"bogota" }), [panel])
+  assert.deepEqual(results([panel], { ...route, mood:"tense" }), [])
 })

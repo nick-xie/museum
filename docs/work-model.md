@@ -2,7 +2,7 @@
 
 I’d keep one record for each identifiable object or edition in the collection. Its ID stays the same when a title, attribution, or location changes. If you see the same object twice, add a visit. If you see two versions of *Sunflowers*, give each version its own ID and connect them through a series.
 
-Use the [spreadsheet import](updating-collection.md) for day-to-day edits. It merges rows by ID and regenerates the public JSON. The preview keeps the existing fields, including `movement` for Style. It adds optional `image` credits, a `museumUrl` and historical `context` for the tour, separate from your own note.
+See [updating the collection](updating-collection.md) for current fields, privacy conventions and the optional Excel importer. The published catalogue keeps the creation date label separate from the year used for sorting. Museum text lives in `placard` and any personal notes in `personalNote`.
 
 Keep a style’s date range and introduction in [one style reference](../data/styles.json). The timeline includes the styles linked to at least one work. Its historical dates stay independent of individual creation dates.
 
@@ -53,7 +53,7 @@ The year range and object number here come from [The Met’s record for JP1847](
 ## Editing rules
 
 - Require a unique ID and a display title. Omit unknown dates, venues, and images. Empty arrays are fine. An artist can be unknown or a collaboration.
-- Use the museum’s date label for display and optional numeric bounds for sorting. Allow a year, month, or exact date for visits. Keep the precision you actually know.
+- Use the museum’s date label for display and optional numeric bounds for sorting. Keep exact visit days private and publish the year and month.
 - Separate the holding collection from the venue you visited. A work can be on loan. Use the museum and accession number to check a version before matching an image.
 - Keep the image optional. Pair every reproduction with its source, rights, and credit. Add a caption for a panel, detail, or representative image. Generate thumbnails from the same source. When reuse is unclear, link to the museum record.
 - Keep the note on the visit that prompted it. Show the most recent nonempty note first, and keep earlier entries in date order. Count works with notes once. If a note has no known visit, keep it as a work-level note until a visit is identified.

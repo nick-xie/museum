@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react"
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Feather, X } from "lucide-react"
 import type { Artwork } from "../types"
 import type { MuseumData } from "../lib/useMuseumData"
-import { labels, type Facet } from "../lib/collection"
+import { creationDate, labels, type Facet } from "../lib/collection"
 import { ArtImage, CopyLink } from "./Shared"
 import styles from "./ArtworkDetail.module.css"
 
@@ -30,7 +30,7 @@ export function ArtworkDetail({ artwork, data, list, label, galaxy, onClose, onS
   const panel = useRef<HTMLElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   const index = list.findIndex(a => a.id === artwork.id)
-  const { image, artist, year, museum, locationSeen, dateSeen, medium, personalNote } = artwork
+  const { image, artist, category, museum, locationSeen, dateSeen, medium, personalNote, placard } = artwork
   const related = data.connections
     .filter(c => c.source === artwork.id || c.target === artwork.id)
     .sort((a, b) => b.score - a.score)
@@ -54,7 +54,7 @@ export function ArtworkDetail({ artwork, data, list, label, galaxy, onClose, onS
   }
 
   return (
-    <aside ref={panel} className={styles.panel} aria-label={artwork.title}
+    <aside ref={panel} className={styles.panel} data-text-only={!image} aria-label={artwork.title}
       onKeyDown={e => {
         if (e.key === "ArrowLeft" && index > 0) onSelect(list[index - 1].id)
         if (e.key === "ArrowRight" && index >= 0 && index < list.length - 1) onSelect(list[index + 1].id)
@@ -76,28 +76,27 @@ export function ArtworkDetail({ artwork, data, list, label, galaxy, onClose, onS
           </div>
         ) : <span>Nearby work</span>}
       </div>
-      <figure>
-        <div className={styles.full}><ArtImage key={artwork.id} work={artwork} /></div>
+      {image && <figure>
+        <div className={styles.full}><ArtImage key={artwork.id} work={artwork} full /></div>
         <figcaption>
-          {image && (
-            <a href={image.sourceUrl} target="_blank" rel="noreferrer">
-              <span>{image.caption && <>{image.caption}<br /></>}{image.credit} · {image.rights}</span>
-              <ArrowUpRight size={14} />
-            </a>
-          )}
-          {artwork.museumUrl && (
-            <a href={artwork.museumUrl} target="_blank" rel="noreferrer">
-              View at {museum || "the museum"} <ArrowUpRight size={14} />
-            </a>
-          )}
+          <a href={image.sourceUrl || image.src} target="_blank" rel="noreferrer">
+            <span>{[image.caption || "Full image", image.credit, image.rights].filter(Boolean).join(" · ")}</span>
+            <ArrowUpRight size={14} />
+          </a>
         </figcaption>
-      </figure>
+      </figure>}
       <div className={styles.info}>
         <div className={styles.heading}>
           <h2>{artwork.title}</h2>
           <CopyLink key={artwork.id} work={artwork} />
         </div>
-        <div className={styles.byline}>{artist && link("artist", artist)}{year}</div>
+        <div className={styles.byline}>{artist && link("artist", artist)}{creationDate(artwork)}</div>
+        {placard && (
+          <section className={styles.placard}>
+            <h3>{category === "Wall text" ? "Wall text" : "Museum label"}</h3>
+            <p>{placard}</p>
+          </section>
+        )}
         {personalNote?.trim() && (
           <section className={styles.note}>
             <h3><Feather size={17} /> My note</h3>
@@ -108,14 +107,20 @@ export function ArtworkDetail({ artwork, data, list, label, galaxy, onClose, onS
           {museum && <div><dt>Museum</dt><dd>{link("museum", museum)}</dd></div>}
           {locationSeen && <div><dt>Seen in</dt><dd>{locationSeen}</dd></div>}
           {dateSeen && <div><dt>Date seen</dt><dd>{formatDate(dateSeen)}</dd></div>}
+          {category && <div><dt>Type</dt><dd>{link("category", category)}</dd></div>}
           {medium && <div><dt>Medium</dt><dd>{medium}</dd></div>}
+          {artwork.museumUrl && <div><dt>Source</dt><dd>
+            <a href={artwork.museumUrl} target="_blank" rel="noreferrer">
+              {new URL(artwork.museumUrl).hostname.replace(/^www\./, "")} <ArrowUpRight size={14} />
+            </a>
+          </dd></div>}
           {artwork.movement?.length ? <div><dt>{labels.movement}</dt><dd>{artwork.movement.map(name => link("movement", name))}</dd></div> : null}
         </dl>
         <dl>
           {artwork.themes?.length ? <div><dt>Themes</dt><dd>{artwork.themes.map(name => link("themes", name))}</dd></div> : null}
           {artwork.colors?.length ? <div><dt>Colours</dt><dd>{artwork.colors.map(name => link("colors", name))}</dd></div> : null}
-          {artwork.mood?.length ? <div><dt>Mood</dt><dd>{artwork.mood.join(", ")}</dd></div> : null}
-          {artwork.personalTags?.length ? <div><dt>Tags</dt><dd>{artwork.personalTags.join(", ")}</dd></div> : null}
+          {artwork.mood?.length ? <div><dt>Mood</dt><dd>{artwork.mood.map(name => link("mood", name))}</dd></div> : null}
+          {artwork.personalTags?.length ? <div><dt>Tags</dt><dd>{artwork.personalTags.map(name => link("personalTags", name))}</dd></div> : null}
         </dl>
         {related.length > 0 && (
           <section className={styles.related}>

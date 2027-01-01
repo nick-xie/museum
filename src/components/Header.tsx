@@ -46,11 +46,11 @@ function FilterMenu({ works, route, onApply, onClose }: {
             </label>
           )
         })}
-        <label className={styles.check}>
+        {(draft.notes || works.some(work => work.personalNote?.trim())) && <label className={styles.check}>
           <input type="checkbox" checked={!!draft.notes}
             onChange={e => setDraft({ ...draft, notes: e.target.checked })} />
           With my notes
-        </label>
+        </label>}
         <div className={styles.bar}>
           <button type="button" onClick={() => setDraft({ q: draft.q })}>Clear filters</button>
           <button type="submit">Show {countLabel(count, "work")}</button>
@@ -110,7 +110,7 @@ export function Header({ works, list, route, navigate, openWork }: Props) {
             }}>
             <Search size={19} />
             <input id="search" type="search" placeholder="Search" autoComplete="off" ref={search}
-              aria-label="Search by title, artist or museum" value={route.q ?? ""}
+              aria-label="Search works, artists, museums, placards and tags" value={route.q ?? ""}
               onChange={e => changeSearch(e.target.value)}
               onKeyDown={e => {
                 if (e.key === "Escape") {

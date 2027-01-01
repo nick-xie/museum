@@ -66,5 +66,20 @@ export function buildConnections(artworks) {
       }
     }
   }
-  return connections
+  // A shared style alone can connect hundreds of works to one another.
+  // Keep each work's strongest neighbours, including one-sided choices so
+  // less common subjects still have a way into the graph.
+  const limit = 4
+  if (connections.length <= limit * works.length) return connections
+  const choices = new Map(works.map(w => [w.id, []]))
+  for (const edge of connections) {
+    choices.get(edge.source).push(edge)
+    choices.get(edge.target).push(edge)
+  }
+  const selected = new Set()
+  for (const neighbours of choices.values()) {
+    neighbours.sort((a, b) => b.score - a.score)
+    for (const edge of neighbours.slice(0, limit)) selected.add(edge)
+  }
+  return connections.filter(edge => selected.has(edge))
 }

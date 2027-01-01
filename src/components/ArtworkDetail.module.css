@@ -49,7 +49,11 @@
 .byline button, .panel dd button { color: var(--blue); font-weight: 540; }
 .byline button:hover, .panel dd button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .byline svg, .panel dd svg { vertical-align: middle; margin: 0 0 2px 3px; }
-.note, .panel dl:not(:empty), .related { border-top: 1px solid var(--line); padding: 22px 0; }
+.note, .placard, .panel dl:not(:empty), .related { border-top: 1px solid var(--line); padding: 22px 0; }
+.placard h3 { font-size: 15px; color: var(--muted); font-weight: 550; }
+.placard p { margin-top: 12px; font: 400 19px/1.5 var(--serif); white-space: pre-line; }
+.panel dd a { color: var(--blue); overflow-wrap: anywhere; }
+.panel dd a:hover { text-decoration: underline; }
 .note h3 { font-size: 17px; color: var(--blue); letter-spacing: -.015em; font-weight: 580; gap: 9px; }
 .note p { margin-top: 12px; font: 400 clamp(21px, 1.72vw, 26px)/1.32 var(--serif); letter-spacing: -.022em; white-space: pre-line; }
 .panel dl { display: grid; gap: 15px; font-size: 15px; }
@@ -94,6 +98,7 @@
   dialog .panel .full img { max-height: 76dvh; }
   dialog .panel .heading { margin-top: 0; }
   dialog .panel .info { min-width: 0; }
+  dialog .panel[data-text-only="true"] { display: block; padding-inline: max(28px, (100% - 680px) / 2); }
 }
 @media (max-width: 850px) {
   .panel {

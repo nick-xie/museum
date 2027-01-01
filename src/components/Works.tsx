@@ -1,6 +1,6 @@
 import { ChevronDown, Feather, X } from "lucide-react"
 import type { Artwork } from "../types"
-import { browse, countLabel, facets, groups, labels, matches, type Facet, type Route, type Sort } from "../lib/collection"
+import { browse, byline, countLabel, facets, groups, labels, matches, type Facet, type Route, type Sort } from "../lib/collection"
 import type { Navigate } from "../lib/useNavigation"
 import { ArtImage, CopyLink } from "./Shared"
 import styles from "./Works.module.css"
@@ -91,7 +91,7 @@ export function Works({ works, list, route, navigate, openWork }: Props) {
             <span className={styles.thumb}><ArtImage small work={work} /></span>
             <span className={styles.caption}>
               <strong>{work.title}</strong>
-              <span>{[work.artist, work.year].filter(Boolean).join("   ·   ")}</span>
+              <span>{byline(work)}</span>
             </span>
             <span className={styles.museum}>{work.museum}</span>
             {work.personalNote?.trim() && <Feather aria-label="Has a note" size={16} />}

@@ -22,10 +22,11 @@ function parseValue(key, cell) {
     return Number(value)
   }
   if (key === "dateSeen") {
-    if (cell instanceof Date) return cell.toISOString().slice(0, 10)
+    if (cell instanceof Date) return cell.toISOString().slice(0, 7)
     const date = new Date(value)
     if (!/^\d{4}(-\d\d(-\d\d)?)?$/.test(value) || !Number.isFinite(date.valueOf()) ||
       !date.toISOString().startsWith(value)) throw new Error("Expected a valid YYYY, YYYY-MM or YYYY-MM-DD")
+    return value.slice(0, 7)
   }
   if (key === "museumUrl" && (!URL.canParse(value) || !/^https?:\/\//i.test(value))) {
     throw new Error("Expected a museum link beginning with https:// or http://")

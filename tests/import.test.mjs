@@ -23,7 +23,8 @@ test("an import edits and adds by ID while retaining omitted works, notes, dates
   assert.equal(source[0].title, "Old")
   assert.deepEqual(merged[1], source[1])
   assert.deepEqual(merged[2].themes, ["sea", "land"])
-  assert.equal(merged[2].dateSeen, "2024-02-29")
+  assert.equal(merged[2].dateSeen, "2024-02")
+  assert.equal(mergeRows([], [header, ["c", "Third", "Three", null, "2024-02-29"]])[0].dateSeen, "2024-02")
   assert.deepEqual(mergeRows(merged, rows), merged)
   assert.deepEqual(buildConnections(merged), [
     {source: "a", target: "c", score: 3, reasons: ["land"]},
@@ -76,4 +77,15 @@ test("the example workbook imports through the actual Excel reader", async () =>
   assert.equal(works[0].year, 1889)
   assert.deepEqual(works.find(w => w.id === "the-kiss").movement, ["Symbolism", "Vienna Secession"])
   assert.equal(buildConnections(works).length, 36)
+})
+
+test("a popular style keeps a bounded graph with connections for every member", () => {
+  const works = Array.from({length:60}, (_, i) => ({
+    id: String(i), movement:["Realism"], themes:["city life"], artist:String(Math.floor(i / 2)),
+  }))
+  const edges = buildConnections(works)
+  assert.ok(edges.length <= works.length * 4)
+  for (let i = 0; i < works.length; i += 2) {
+    assert.ok(edges.some(e => e.source === String(i) && e.target === String(i + 1)))
+  }
 })

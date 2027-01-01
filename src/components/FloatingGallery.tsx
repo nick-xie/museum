@@ -253,12 +253,12 @@ export function FloatingGallery({ active, artworks, connections, seed = "museum"
   }, [])
 
   const edgeOpacity = (a: string, b: string) => {
-    if (!hovered) return 0.22
+    if (!hovered) return 0.14
     if (hovered === a || hovered === b) return 0.8
     return 0.08
   }
 
-  const clampZoom = (z: number) => Math.max(0.35, Math.min(2.4, z))
+  const clampZoom = (z: number) => Math.max(0.06, Math.min(2.4, z))
 
   const getFitView = useCallback(() => {
     if (!positions.size || size.w <= 0 || size.h <= 0) return null
@@ -607,10 +607,10 @@ export function FloatingGallery({ active, artworks, connections, seed = "museum"
             </div>
 
             <div className={styles.nodesLayer}>
-            {artworks.map((a) => {
+            {artworks.map((a, index) => {
               const p = positions.get(a.id)
               if (!p) return null
-              const meta = nodes.find((n) => n.id === a.id)
+              const meta = nodes[index]
               const drift = meta?.driftPhase ?? 0
               const z = meta?.z ?? 0
 
@@ -645,7 +645,7 @@ export function FloatingGallery({ active, artworks, connections, seed = "museum"
                       </span>
                       <span className={styles.label}>
                         <span className={styles.title}>{a.title}</span>
-                        <span className={styles.meta}>{a.artist}</span>
+                        <span className={styles.meta}>{a.artist || a.category}</span>
                       </span>
                     </button>
                   </div>

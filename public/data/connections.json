@@ -1,365 +1,6241 @@
 [
   {
-    "source": "starry-night",
-    "target": "water-lilies",
-    "score": 7,
-    "reasons": [
-      "nature",
-      "dreamlike",
-      "blue",
-      "yellow"
-    ]
-  },
-  {
-    "source": "starry-night",
-    "target": "the-scream",
-    "score": 4,
-    "reasons": [
-      "restless",
-      "blue",
-      "black"
-    ]
-  },
-  {
-    "source": "starry-night",
-    "target": "girl-with-pearl-earring",
-    "score": 3,
-    "reasons": [
-      "blue",
-      "yellow",
-      "black"
-    ]
-  },
-  {
-    "source": "starry-night",
-    "target": "night-watch",
+    "source": "art-0001",
+    "target": "art-0007",
     "score": 9,
     "reasons": [
-      "night",
-      "restless",
-      "yellow",
-      "black",
-      "cinematic"
+      "art & creativity",
+      "curious",
+      "portrait",
+      "figures"
     ]
   },
   {
-    "source": "starry-night",
-    "target": "great-wave",
-    "score": 7,
+    "source": "art-0001",
+    "target": "art-0055",
+    "score": 8,
     "reasons": [
-      "nature",
-      "restless",
-      "blue",
-      "black"
+      "identity",
+      "modernism",
+      "portrait"
     ]
   },
   {
-    "source": "starry-night",
-    "target": "persistence-of-memory",
-    "score": 7,
+    "source": "art-0001",
+    "target": "art-0061",
+    "score": 10,
     "reasons": [
-      "dreamlike",
-      "blue",
-      "yellow",
-      "black",
-      "cinematic"
+      "identity",
+      "white",
+      "portrait",
+      "figures",
+      "objects"
     ]
   },
   {
-    "source": "starry-night",
-    "target": "birth-of-venus",
-    "score": 4,
+    "source": "art-0001",
+    "target": "art-0076",
+    "score": 13,
     "reasons": [
-      "dreamlike",
-      "blue",
-      "yellow"
+      "art & creativity",
+      "identity",
+      "gray",
+      "white",
+      "modernism",
+      "portrait"
     ]
   },
   {
-    "source": "starry-night",
-    "target": "sunflowers",
-    "score": 14,
+    "source": "art-0001",
+    "target": "art-0079",
+    "score": 8,
     "reasons": [
-      "nature",
-      "yellow",
-      "same artist",
-      "post-impressionism",
-      "favourite"
-    ]
-  },
-  {
-    "source": "water-lilies",
-    "target": "girl-with-pearl-earring",
-    "score": 4,
-    "reasons": [
-      "tender",
-      "blue",
-      "yellow"
-    ]
-  },
-  {
-    "source": "water-lilies",
-    "target": "great-wave",
-    "score": 4,
-    "reasons": [
-      "nature",
-      "blue"
-    ]
-  },
-  {
-    "source": "water-lilies",
-    "target": "persistence-of-memory",
-    "score": 4,
-    "reasons": [
-      "dreamlike",
-      "blue",
-      "yellow"
-    ]
-  },
-  {
-    "source": "water-lilies",
-    "target": "birth-of-venus",
-    "score": 9,
-    "reasons": [
-      "dreamlike",
-      "tender",
-      "blue",
-      "green",
-      "yellow",
-      "soft"
-    ]
-  },
-  {
-    "source": "water-lilies",
-    "target": "sunflowers",
-    "score": 7,
-    "reasons": [
-      "nature",
-      "tender",
-      "green",
-      "yellow"
-    ]
-  },
-  {
-    "source": "the-kiss",
-    "target": "the-scream",
-    "score": 3,
-    "reasons": [
-      "electric",
-      "black"
-    ]
-  },
-  {
-    "source": "the-kiss",
-    "target": "american-gothic",
-    "score": 3,
-    "reasons": [
-      "yellow",
-      "black",
-      "green"
-    ]
-  },
-  {
-    "source": "the-kiss",
-    "target": "birth-of-venus",
-    "score": 4,
-    "reasons": [
-      "reverent",
-      "yellow",
-      "green"
-    ]
-  },
-  {
-    "source": "the-kiss",
-    "target": "sunflowers",
-    "score": 4,
-    "reasons": [
-      "warm",
-      "yellow",
-      "green"
-    ]
-  },
-  {
-    "source": "guernica",
-    "target": "the-scream",
-    "score": 3,
-    "reasons": [
-      "alarming",
-      "black"
-    ]
-  },
-  {
-    "source": "guernica",
-    "target": "night-watch",
-    "score": 4,
-    "reasons": [
-      "history",
-      "black"
-    ]
-  },
-  {
-    "source": "guernica",
-    "target": "great-wave",
-    "score": 4,
-    "reasons": [
-      "cold",
-      "black",
+      "art & creativity",
+      "playful",
+      "curious",
       "white"
     ]
   },
   {
-    "source": "the-scream",
-    "target": "night-watch",
-    "score": 4,
+    "source": "art-0001",
+    "target": "art-0118",
+    "score": 9,
     "reasons": [
-      "restless",
-      "red",
-      "black"
+      "identity",
+      "playful",
+      "portrait",
+      "objects"
     ]
   },
   {
-    "source": "the-scream",
-    "target": "great-wave",
-    "score": 6,
-    "reasons": [
-      "restless",
-      "blue",
-      "black",
-      "iconic"
-    ]
-  },
-  {
-    "source": "the-scream",
-    "target": "american-gothic",
-    "score": 3,
-    "reasons": [
-      "black",
-      "iconic"
-    ]
-  },
-  {
-    "source": "girl-with-pearl-earring",
-    "target": "american-gothic",
+    "source": "art-0001",
+    "target": "art-0139",
     "score": 7,
     "reasons": [
-      "portrait",
-      "quiet",
+      "gray",
+      "white",
+      "modernism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0001",
+    "target": "art-0140",
+    "score": 12,
+    "reasons": [
+      "art & creativity",
+      "identity",
+      "playful",
+      "curious",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0001",
+    "target": "art-0149",
+    "score": 7,
+    "reasons": [
+      "art & creativity",
+      "playful",
+      "curious"
+    ]
+  },
+  {
+    "source": "art-0001",
+    "target": "art-0151",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "playful",
+      "curious",
+      "white"
+    ]
+  },
+  {
+    "source": "art-0002",
+    "target": "art-0046",
+    "score": 10,
+    "reasons": [
+      "home & interiors",
+      "calm",
       "yellow",
-      "black"
+      "interiors",
+      "windows"
     ]
   },
   {
-    "source": "girl-with-pearl-earring",
-    "target": "persistence-of-memory",
-    "score": 3,
+    "source": "art-0002",
+    "target": "art-0067",
+    "score": 15,
     "reasons": [
-      "blue",
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "brown",
       "yellow",
-      "black"
+      "classicism & revivals",
+      "interiors"
     ]
   },
   {
-    "source": "girl-with-pearl-earring",
-    "target": "birth-of-venus",
-    "score": 4,
+    "source": "art-0002",
+    "target": "art-0105",
+    "score": 16,
     "reasons": [
-      "tender",
-      "blue",
-      "yellow"
+      "architecture & design",
+      "home & interiors",
+      "calm",
+      "elegant",
+      "brown",
+      "classicism & revivals",
+      "interiors"
     ]
   },
   {
-    "source": "girl-with-pearl-earring",
-    "target": "sunflowers",
-    "score": 6,
+    "source": "art-0002",
+    "target": "art-0110",
+    "score": 12,
     "reasons": [
-      "light",
-      "tender",
-      "yellow"
+      "architecture & design",
+      "calm",
+      "brown",
+      "green",
+      "classicism & revivals",
+      "flowers & gardens"
     ]
   },
   {
-    "source": "night-watch",
-    "target": "great-wave",
-    "score": 3,
+    "source": "art-0002",
+    "target": "art-0136",
+    "score": 10,
     "reasons": [
-      "restless",
-      "black"
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "interiors"
     ]
   },
   {
-    "source": "night-watch",
-    "target": "persistence-of-memory",
-    "score": 4,
+    "source": "art-0002",
+    "target": "art-0146",
+    "score": 7,
     "reasons": [
-      "black",
+      "home & interiors",
+      "elegant",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0002",
+    "target": "art-0160",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "elegant",
+      "brown",
       "yellow",
-      "cinematic"
+      "interiors",
+      "windows"
     ]
   },
   {
-    "source": "great-wave",
-    "target": "american-gothic",
-    "score": 3,
+    "source": "art-0002",
+    "target": "art-0165",
+    "score": 14,
     "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "calm",
+      "elegant",
+      "brown",
+      "green",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0002",
+    "target": "art-0166",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "calm",
+      "elegant",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0029",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "awe",
+      "romanticism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0032",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "awe",
+      "brown",
+      "green",
+      "landscape",
+      "mountains"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0033",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "water",
+      "brown",
+      "green",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0073",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "dramatic",
+      "brown",
+      "green",
+      "romanticism",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0111",
+    "score": 22,
+    "reasons": [
+      "nature",
+      "water",
+      "awe",
+      "dramatic",
+      "brown",
+      "green",
+      "yellow",
+      "romanticism",
+      "landscape",
+      "mountains",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0119",
+    "score": 11,
+    "reasons": [
+      "water",
+      "dramatic",
+      "brown",
+      "green",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0121",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "water",
+      "dramatic",
+      "brown",
+      "green",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0135",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "dramatic",
+      "brown",
+      "green",
+      "romanticism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0003",
+    "target": "art-0142",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "awe",
+      "brown",
+      "green",
+      "romanticism",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0004",
+    "target": "art-0021",
+    "score": 11,
+    "reasons": [
+      "brown",
+      "same artist",
+      "renaissance",
+      "detail"
+    ]
+  },
+  {
+    "source": "art-0004",
+    "target": "art-0116",
+    "score": 9,
+    "reasons": [
+      "nature",
+      "calm",
+      "brown",
+      "gray",
+      "animals"
+    ]
+  },
+  {
+    "source": "art-0004",
+    "target": "art-0128",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "calm",
+      "curious",
+      "brown",
+      "animals"
+    ]
+  },
+  {
+    "source": "art-0004",
+    "target": "art-0161",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "calm",
+      "gray",
+      "animals",
+      "detail"
+    ]
+  },
+  {
+    "source": "art-0005",
+    "target": "art-0032",
+    "score": 9,
+    "reasons": [
+      "nature",
+      "travel & exploration",
+      "brown",
+      "mountains"
+    ]
+  },
+  {
+    "source": "art-0005",
+    "target": "art-0126",
+    "score": 9,
+    "reasons": [
+      "travel & exploration",
+      "tense",
+      "brown",
       "black",
-      "iconic"
+      "transport"
     ]
   },
   {
-    "source": "great-wave",
-    "target": "birth-of-venus",
-    "score": 4,
+    "source": "art-0005",
+    "target": "art-0158",
+    "score": 11,
     "reasons": [
-      "sea",
-      "blue"
-    ]
-  },
-  {
-    "source": "great-wave",
-    "target": "sunflowers",
-    "score": 3,
-    "reasons": [
-      "nature"
-    ]
-  },
-  {
-    "source": "american-gothic",
-    "target": "persistence-of-memory",
-    "score": 4,
-    "reasons": [
-      "uneasy",
-      "black",
-      "yellow"
-    ]
-  },
-  {
-    "source": "persistence-of-memory",
-    "target": "birth-of-venus",
-    "score": 4,
-    "reasons": [
+      "nature",
+      "travel & exploration",
       "dreamlike",
       "yellow",
-      "blue"
+      "transport"
     ]
   },
   {
-    "source": "persistence-of-memory",
-    "target": "sunflowers",
-    "score": 4,
+    "source": "art-0005",
+    "target": "art-0183",
+    "score": 10,
     "reasons": [
-      "time",
-      "yellow"
+      "tense",
+      "brown",
+      "modernism",
+      "roads & streets",
+      "transport"
     ]
   },
   {
-    "source": "birth-of-venus",
-    "target": "sunflowers",
-    "score": 4,
+    "source": "art-0006",
+    "target": "art-0055",
+    "score": 8,
     "reasons": [
-      "tender",
+      "light & colour",
+      "red",
+      "black",
+      "modernism"
+    ]
+  },
+  {
+    "source": "art-0006",
+    "target": "art-0057",
+    "score": 17,
+    "reasons": [
+      "stories & imagination",
+      "light & colour",
+      "playful",
+      "dreamlike",
+      "red",
+      "white",
+      "modernism",
+      "abstraction"
+    ]
+  },
+  {
+    "source": "art-0006",
+    "target": "art-0058",
+    "score": 12,
+    "reasons": [
+      "light & colour",
+      "red",
+      "black",
+      "modernism",
+      "abstraction",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0006",
+    "target": "art-0059",
+    "score": 9,
+    "reasons": [
+      "white",
+      "black",
+      "modernism",
+      "abstraction",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0006",
+    "target": "art-0060",
+    "score": 8,
+    "reasons": [
+      "light & colour",
+      "white",
+      "abstraction",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0006",
+    "target": "art-0176",
+    "score": 9,
+    "reasons": [
+      "light & colour",
+      "dreamlike",
+      "white",
+      "modernism"
+    ]
+  },
+  {
+    "source": "art-0007",
+    "target": "art-0042",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "contemplative",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0007",
+    "target": "art-0043",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "contemplative",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0007",
+    "target": "art-0109",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "contemplative",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0008",
+    "target": "art-0018",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "awe",
+      "baroque",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0008",
+    "target": "art-0032",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "awe",
+      "curious",
+      "baroque",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0008",
+    "target": "art-0068",
+    "score": 10,
+    "reasons": [
+      "stories & imagination",
+      "awe",
+      "baroque",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0008",
+    "target": "art-0099",
+    "score": 10,
+    "reasons": [
+      "stories & imagination",
+      "baroque",
+      "landscape",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0008",
+    "target": "art-0152",
+    "score": 8,
+    "reasons": [
+      "nature",
+      "stories & imagination",
+      "curious"
+    ]
+  },
+  {
+    "source": "art-0009",
+    "target": "art-0018",
+    "score": 11,
+    "reasons": [
+      "nature",
       "green",
-      "yellow"
+      "baroque",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0009",
+    "target": "art-0019",
+    "score": 9,
+    "reasons": [
+      "nature",
+      "energetic",
+      "brown",
+      "green",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0009",
+    "target": "art-0032",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "brown",
+      "green",
+      "baroque",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0009",
+    "target": "art-0069",
+    "score": 7,
+    "reasons": [
+      "nature",
+      "brown",
+      "baroque"
+    ]
+  },
+  {
+    "source": "art-0009",
+    "target": "art-0103",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "joyful",
+      "brown",
+      "green",
+      "baroque"
+    ]
+  },
+  {
+    "source": "art-0009",
+    "target": "art-0144",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "joyful",
+      "energetic",
+      "brown",
+      "gray",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0009",
+    "target": "art-0147",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "leisure & society",
+      "joyful",
+      "brown",
+      "green",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0010",
+    "target": "art-0012",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "curious",
+      "contemplative",
+      "romanticism"
+    ]
+  },
+  {
+    "source": "art-0010",
+    "target": "art-0013",
+    "score": 8,
+    "reasons": [
+      "stories & imagination",
+      "romanticism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0010",
+    "target": "art-0062",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "contemplative",
+      "romanticism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0010",
+    "target": "art-0109",
+    "score": 9,
+    "reasons": [
+      "history & power",
+      "curious",
+      "contemplative",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0010",
+    "target": "art-0145",
+    "score": 7,
+    "reasons": [
+      "history & power",
+      "curious",
+      "contemplative"
+    ]
+  },
+  {
+    "source": "art-0010",
+    "target": "art-0149",
+    "score": 7,
+    "reasons": [
+      "stories & imagination",
+      "curious",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0010",
+    "target": "art-0150",
+    "score": 8,
+    "reasons": [
+      "history & power",
+      "stories & imagination",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0011",
+    "target": "art-0012",
+    "score": 10,
+    "reasons": [
+      "identity",
+      "contemplative",
+      "romanticism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0011",
+    "target": "art-0024",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "elegant",
+      "brown",
+      "white",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0011",
+    "target": "art-0072",
+    "score": 11,
+    "reasons": [
+      "identity",
+      "contemplative",
+      "brown",
+      "romanticism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0011",
+    "target": "art-0076",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "contemplative",
+      "brown",
+      "white",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0011",
+    "target": "art-0115",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "contemplative",
+      "brown",
+      "red",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0012",
+    "target": "art-0064",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "history & power",
+      "romanticism"
+    ]
+  },
+  {
+    "source": "art-0012",
+    "target": "art-0072",
+    "score": 10,
+    "reasons": [
+      "identity",
+      "contemplative",
+      "romanticism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0012",
+    "target": "art-0145",
+    "score": 7,
+    "reasons": [
+      "history & power",
+      "curious",
+      "contemplative"
+    ]
+  },
+  {
+    "source": "art-0013",
+    "target": "art-0014",
+    "score": 14,
+    "reasons": [
+      "brown",
+      "red",
+      "same artist",
+      "romanticism",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0013",
+    "target": "art-0015",
+    "score": 13,
+    "reasons": [
+      "playful",
+      "brown",
+      "same artist",
+      "romanticism",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0013",
+    "target": "art-0084",
+    "score": 12,
+    "reasons": [
+      "leisure & society",
+      "brown",
+      "yellow",
+      "red",
+      "interiors",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0013",
+    "target": "art-0098",
+    "score": 13,
+    "reasons": [
+      "leisure & society",
+      "playful",
+      "brown",
+      "red",
+      "interiors",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0013",
+    "target": "art-0107",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "brown",
+      "red",
+      "interiors",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0014",
+    "target": "art-0015",
+    "score": 15,
+    "reasons": [
+      "intimate",
+      "brown",
+      "same artist",
+      "romanticism",
+      "interiors",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0014",
+    "target": "art-0023",
+    "score": 15,
+    "reasons": [
+      "everyday life",
+      "belief & ritual",
+      "intimate",
+      "brown",
+      "red",
+      "black",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0014",
+    "target": "art-0027",
+    "score": 10,
+    "reasons": [
+      "everyday life",
+      "solemn",
+      "brown",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0014",
+    "target": "art-0030",
+    "score": 14,
+    "reasons": [
+      "belief & ritual",
+      "intimate",
+      "brown",
+      "red",
+      "romanticism",
+      "children",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0014",
+    "target": "art-0094",
+    "score": 10,
+    "reasons": [
+      "intimate",
+      "brown",
+      "romanticism",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0014",
+    "target": "art-0097",
+    "score": 10,
+    "reasons": [
+      "intimate",
+      "solemn",
+      "brown",
+      "black",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0014",
+    "target": "art-0127",
+    "score": 11,
+    "reasons": [
+      "everyday life",
+      "intimate",
+      "brown",
+      "black",
+      "interiors",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0030",
+    "score": 11,
+    "reasons": [
+      "family & relationships",
+      "intimate",
+      "brown",
+      "romanticism",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0082",
+    "score": 9,
+    "reasons": [
+      "family & relationships",
+      "intimate",
+      "brown",
+      "white",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0085",
+    "score": 10,
+    "reasons": [
+      "music & performance",
+      "intimate",
+      "brown",
+      "interiors",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0097",
+    "score": 11,
+    "reasons": [
+      "music & performance",
+      "intimate",
+      "brown",
+      "gray",
+      "interiors",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0139",
+    "score": 7,
+    "reasons": [
+      "family & relationships",
+      "white",
+      "gray",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0146",
+    "score": 9,
+    "reasons": [
+      "family & relationships",
+      "intimate",
+      "children",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0173",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "brown",
+      "white",
+      "interiors",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0015",
+    "target": "art-0179",
+    "score": 7,
+    "reasons": [
+      "music & performance",
+      "playful",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0053",
+    "score": 7,
+    "reasons": [
+      "architecture & design",
+      "awe",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0066",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "awe",
+      "brown",
+      "green",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0074",
+    "score": 14,
+    "reasons": [
+      "architecture & design",
+      "stories & imagination",
+      "curious",
+      "brown",
+      "blue",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0075",
+    "score": 14,
+    "reasons": [
+      "architecture & design",
+      "stories & imagination",
+      "curious",
+      "brown",
+      "blue",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0096",
+    "score": 11,
+    "reasons": [
+      "stories & imagination",
+      "awe",
+      "green",
+      "renaissance",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0100",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "awe",
+      "curious",
+      "brown",
+      "blue",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0101",
+    "score": 16,
+    "reasons": [
+      "architecture & design",
+      "stories & imagination",
+      "awe",
+      "brown",
+      "blue",
+      "buildings",
+      "crowds",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0104",
+    "score": 9,
+    "reasons": [
+      "history & power",
+      "brown",
+      "blue",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0016",
+    "target": "art-0142",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "awe",
+      "brown",
+      "green",
+      "blue",
+      "buildings",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0017",
+    "target": "art-0024",
+    "score": 11,
+    "reasons": [
+      "family & relationships",
+      "intimate",
+      "brown",
+      "black",
+      "portrait",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0017",
+    "target": "art-0115",
+    "score": 10,
+    "reasons": [
+      "family & relationships",
+      "intimate",
+      "contemplative",
+      "brown",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0017",
+    "target": "art-0123",
+    "score": 9,
+    "reasons": [
+      "black",
+      "same artist",
+      "dutch golden age"
+    ]
+  },
+  {
+    "source": "art-0017",
+    "target": "art-0127",
+    "score": 9,
+    "reasons": [
+      "intimate",
+      "brown",
+      "black",
+      "dutch golden age",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0017",
+    "target": "art-0139",
+    "score": 8,
+    "reasons": [
+      "family & relationships",
+      "black",
+      "portrait",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0017",
+    "target": "art-0146",
+    "score": 7,
+    "reasons": [
+      "family & relationships",
+      "intimate",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0032",
+    "score": 21,
+    "reasons": [
+      "nature",
+      "awe",
+      "blue",
+      "green",
+      "same artist",
+      "baroque",
+      "landscape",
+      "mountains",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0040",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0077",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "blue",
+      "green",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0086",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0099",
+    "score": 11,
+    "reasons": [
+      "calm",
+      "blue",
+      "green",
+      "baroque",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0103",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "green",
+      "baroque"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0106",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0176",
+    "score": 9,
+    "reasons": [
+      "light & colour",
+      "calm",
+      "blue",
+      "yellow",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0018",
+    "target": "art-0181",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "blue",
+      "green",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0019",
+    "target": "art-0032",
+    "score": 9,
+    "reasons": [
+      "nature",
+      "curious",
+      "brown",
+      "green",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0019",
+    "target": "art-0121",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "brown",
+      "green",
+      "dutch golden age",
+      "animals"
+    ]
+  },
+  {
+    "source": "art-0019",
+    "target": "art-0128",
+    "score": 17,
+    "reasons": [
+      "nature",
+      "curious",
+      "brown",
+      "black",
+      "same artist",
+      "dutch golden age",
+      "animals"
+    ]
+  },
+  {
+    "source": "art-0020",
+    "target": "art-0027",
+    "score": 9,
+    "reasons": [
+      "work & industry",
+      "everyday life",
+      "brown",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0020",
+    "target": "art-0069",
+    "score": 10,
+    "reasons": [
+      "everyday life",
+      "brown",
+      "black",
+      "baroque",
+      "still life"
+    ]
+  },
+  {
+    "source": "art-0020",
+    "target": "art-0100",
+    "score": 9,
+    "reasons": [
+      "curious",
+      "brown",
+      "red",
+      "baroque",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0020",
+    "target": "art-0117",
+    "score": 9,
+    "reasons": [
+      "everyday life",
+      "curious",
+      "brown",
+      "black",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0021",
+    "target": "art-0028",
+    "score": 10,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "contemplative",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0021",
+    "target": "art-0047",
+    "score": 10,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "contemplative",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0021",
+    "target": "art-0061",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "solemn",
+      "brown",
+      "black",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0021",
+    "target": "art-0072",
+    "score": 14,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "solemn",
+      "contemplative",
+      "brown",
+      "black",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0021",
+    "target": "art-0076",
+    "score": 11,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "contemplative",
+      "brown",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0021",
+    "target": "art-0140",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "brown",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0021",
+    "target": "art-0148",
+    "score": 7,
+    "reasons": [
+      "art & creativity",
+      "contemplative",
+      "detail"
+    ]
+  },
+  {
+    "source": "art-0022",
+    "target": "art-0023",
+    "score": 11,
+    "reasons": [
+      "belief & ritual",
+      "red",
+      "renaissance",
+      "myth & religion",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0022",
+    "target": "art-0031",
+    "score": 11,
+    "reasons": [
+      "belief & ritual",
+      "green",
+      "red",
+      "blue",
+      "renaissance",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0022",
+    "target": "art-0096",
+    "score": 17,
+    "reasons": [
+      "belief & ritual",
+      "stories & imagination",
+      "solemn",
+      "green",
+      "red",
+      "renaissance",
+      "myth & religion",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0022",
+    "target": "art-0099",
+    "score": 12,
+    "reasons": [
+      "belief & ritual",
+      "stories & imagination",
+      "contemplative",
+      "green",
+      "blue",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0022",
+    "target": "art-0102",
+    "score": 11,
+    "reasons": [
+      "belief & ritual",
+      "solemn",
+      "red",
+      "renaissance",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0022",
+    "target": "art-0178",
+    "score": 9,
+    "reasons": [
+      "stories & imagination",
+      "contemplative",
+      "myth & religion",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0023",
+    "target": "art-0030",
+    "score": 11,
+    "reasons": [
+      "belief & ritual",
+      "intimate",
+      "brown",
+      "red",
+      "myth & religion",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0023",
+    "target": "art-0031",
+    "score": 11,
+    "reasons": [
+      "belief & ritual",
+      "intimate",
+      "red",
+      "renaissance",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0023",
+    "target": "art-0096",
+    "score": 11,
+    "reasons": [
+      "belief & ritual",
+      "red",
+      "renaissance",
+      "myth & religion",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0023",
+    "target": "art-0102",
+    "score": 13,
+    "reasons": [
+      "belief & ritual",
+      "brown",
+      "red",
+      "black",
+      "renaissance",
+      "interiors",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0024",
+    "target": "art-0048",
+    "score": 10,
+    "reasons": [
+      "family & relationships",
+      "identity",
+      "portrait",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0024",
+    "target": "art-0082",
+    "score": 12,
+    "reasons": [
+      "family & relationships",
+      "identity",
+      "intimate",
+      "brown",
+      "white",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0024",
+    "target": "art-0115",
+    "score": 11,
+    "reasons": [
+      "family & relationships",
+      "identity",
+      "intimate",
+      "brown",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0024",
+    "target": "art-0139",
+    "score": 9,
+    "reasons": [
+      "family & relationships",
+      "black",
+      "white",
+      "portrait",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0024",
+    "target": "art-0146",
+    "score": 9,
+    "reasons": [
+      "family & relationships",
+      "intimate",
+      "elegant",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0025",
+    "target": "art-0034",
+    "score": 10,
+    "reasons": [
+      "water",
+      "brown",
+      "green",
+      "rococo",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0025",
+    "target": "art-0071",
+    "score": 9,
+    "reasons": [
+      "water",
+      "brown",
+      "green",
+      "buildings",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0025",
+    "target": "art-0104",
+    "score": 15,
+    "reasons": [
+      "city life",
+      "energetic",
+      "elegant",
+      "brown",
+      "rococo",
+      "buildings",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0025",
+    "target": "art-0119",
+    "score": 10,
+    "reasons": [
+      "water",
+      "gray",
+      "brown",
+      "green",
+      "buildings",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0025",
+    "target": "art-0143",
+    "score": 9,
+    "reasons": [
+      "city life",
+      "gray",
+      "brown",
+      "buildings",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0025",
+    "target": "art-0154",
+    "score": 10,
+    "reasons": [
+      "water",
+      "brown",
+      "green",
+      "rococo",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0025",
+    "target": "art-0183",
+    "score": 10,
+    "reasons": [
+      "city life",
+      "energetic",
+      "brown",
+      "buildings",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0026",
+    "target": "art-0045",
+    "score": 6,
+    "reasons": [
+      "light & colour",
+      "post-impressionism & symbolism"
+    ]
+  },
+  {
+    "source": "art-0026",
+    "target": "art-0046",
+    "score": 15,
+    "reasons": [
+      "light & colour",
+      "yellow",
+      "blue",
+      "same artist",
+      "post-impressionism & symbolism",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0026",
+    "target": "art-0047",
+    "score": 10,
+    "reasons": [
+      "green",
+      "blue",
+      "same artist",
+      "post-impressionism & symbolism"
+    ]
+  },
+  {
+    "source": "art-0026",
+    "target": "art-0077",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "joyful",
+      "green",
+      "blue",
+      "flowers & gardens"
+    ]
+  },
+  {
+    "source": "art-0026",
+    "target": "art-0103",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "joyful",
+      "green",
+      "still life",
+      "flowers & gardens"
+    ]
+  },
+  {
+    "source": "art-0027",
+    "target": "art-0036",
+    "score": 7,
+    "reasons": [
+      "work & industry",
+      "contemplative",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0027",
+    "target": "art-0050",
+    "score": 10,
+    "reasons": [
+      "contemplative",
+      "brown",
+      "impressionism",
+      "interiors",
+      "windows"
+    ]
+  },
+  {
+    "source": "art-0027",
+    "target": "art-0087",
+    "score": 8,
+    "reasons": [
+      "contemplative",
+      "gray",
+      "impressionism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0027",
+    "target": "art-0117",
+    "score": 13,
+    "reasons": [
+      "everyday life",
+      "contemplative",
+      "brown",
+      "impressionism",
+      "figures",
+      "windows"
+    ]
+  },
+  {
+    "source": "art-0027",
+    "target": "art-0120",
+    "score": 8,
+    "reasons": [
+      "work & industry",
+      "everyday life",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0027",
+    "target": "art-0182",
+    "score": 11,
+    "reasons": [
+      "everyday life",
+      "contemplative",
+      "gray",
+      "impressionism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0028",
+    "target": "art-0044",
+    "score": 12,
+    "reasons": [
+      "contemplative",
+      "blue",
+      "green",
+      "same artist",
+      "post-impressionism & symbolism"
+    ]
+  },
+  {
+    "source": "art-0028",
+    "target": "art-0047",
+    "score": 15,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "contemplative",
+      "blue",
+      "green",
+      "post-impressionism & symbolism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0028",
+    "target": "art-0048",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "blue",
+      "post-impressionism & symbolism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0028",
+    "target": "art-0076",
+    "score": 11,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "contemplative",
+      "gray",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0028",
+    "target": "art-0140",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "green",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0028",
+    "target": "art-0178",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "contemplative",
+      "post-impressionism & symbolism"
+    ]
+  },
+  {
+    "source": "art-0029",
+    "target": "art-0093",
+    "score": 8,
+    "reasons": [
+      "nature",
+      "contemplative",
+      "romanticism"
+    ]
+  },
+  {
+    "source": "art-0029",
+    "target": "art-0111",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "awe",
+      "romanticism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0029",
+    "target": "art-0114",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "awe",
+      "romanticism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0029",
+    "target": "art-0142",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "awe",
+      "romanticism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0030",
+    "target": "art-0031",
+    "score": 16,
+    "reasons": [
+      "family & relationships",
+      "belief & ritual",
+      "calm",
+      "intimate",
+      "red",
+      "blue",
+      "myth & religion",
+      "children"
+    ]
+  },
+  {
+    "source": "art-0031",
+    "target": "art-0099",
+    "score": 11,
+    "reasons": [
+      "belief & ritual",
+      "calm",
+      "green",
+      "blue",
+      "myth & religion",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0032",
+    "target": "art-0129",
+    "score": 9,
+    "reasons": [
+      "travel & exploration",
+      "awe",
+      "curious",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0032",
+    "target": "art-0158",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "travel & exploration",
+      "awe",
+      "blue",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0034",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "water",
+      "calm",
+      "brown",
+      "green",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0044",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "water",
+      "calm",
+      "contemplative",
+      "brown",
+      "green",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0071",
+    "score": 11,
+    "reasons": [
+      "water",
+      "calm",
+      "contemplative",
+      "brown",
+      "green",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0090",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "water",
+      "calm",
+      "green",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0111",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "water",
+      "brown",
+      "green",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0119",
+    "score": 15,
+    "reasons": [
+      "water",
+      "contemplative",
+      "gray",
+      "brown",
+      "green",
+      "dutch golden age",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0121",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "water",
+      "brown",
+      "green",
+      "dutch golden age",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0122",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "calm",
+      "brown",
+      "dutch golden age",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0033",
+    "target": "art-0128",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "water",
+      "calm",
+      "brown",
+      "dutch golden age",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0034",
+    "target": "art-0044",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "water",
+      "calm",
+      "green",
+      "brown",
+      "blue",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0034",
+    "target": "art-0090",
+    "score": 16,
+    "reasons": [
+      "nature",
+      "water",
+      "calm",
+      "green",
+      "blue",
+      "landscape",
+      "trees",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0034",
+    "target": "art-0106",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "dreamlike",
+      "calm",
+      "green",
+      "brown",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0034",
+    "target": "art-0122",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "calm",
+      "brown",
+      "blue",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0034",
+    "target": "art-0147",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "green",
+      "brown",
+      "rococo",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0035",
+    "target": "art-0041",
+    "score": 7,
+    "reasons": [
+      "city life",
+      "curious",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0035",
+    "target": "art-0049",
+    "score": 7,
+    "reasons": [
+      "city life",
+      "buildings",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0035",
+    "target": "art-0141",
+    "score": 10,
+    "reasons": [
+      "city life",
+      "travel & exploration",
+      "curious",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0035",
+    "target": "art-0175",
+    "score": 9,
+    "reasons": [
+      "city life",
+      "curious",
+      "buildings",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0036",
+    "target": "art-0059",
+    "score": 7,
+    "reasons": [
+      "architecture & design",
+      "curious",
+      "contemplative"
+    ]
+  },
+  {
+    "source": "art-0036",
+    "target": "art-0067",
+    "score": 7,
+    "reasons": [
+      "architecture & design",
+      "objects",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0036",
+    "target": "art-0169",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "curious",
+      "contemplative",
+      "objects",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0037",
+    "target": "art-0056",
+    "score": 10,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "modernism",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0037",
+    "target": "art-0059",
+    "score": 13,
+    "reasons": [
+      "architecture & design",
+      "change & innovation",
+      "curious",
+      "modernism",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0037",
+    "target": "art-0136",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "curious",
+      "modernism",
+      "buildings",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0037",
+    "target": "art-0163",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "change & innovation",
+      "curious",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0037",
+    "target": "art-0164",
+    "score": 9,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "buildings",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0040",
+    "score": 12,
+    "reasons": [
+      "light & colour",
+      "white",
+      "same artist",
+      "impressionism"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0080",
+    "score": 12,
+    "reasons": [
+      "light & colour",
+      "blue",
+      "same artist",
+      "impressionism"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0084",
+    "score": 13,
+    "reasons": [
+      "leisure & society",
+      "light & colour",
+      "energetic",
+      "yellow",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0087",
+    "score": 8,
+    "reasons": [
+      "leisure & society",
+      "impressionism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0133",
+    "score": 14,
+    "reasons": [
+      "leisure & society",
+      "light & colour",
+      "joyful",
+      "energetic",
+      "blue",
+      "yellow",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0138",
+    "score": 10,
+    "reasons": [
+      "leisure & society",
+      "joyful",
+      "energetic",
+      "blue",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0143",
+    "score": 10,
+    "reasons": [
+      "light & colour",
+      "impressionism",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0173",
+    "score": 11,
+    "reasons": [
+      "light & colour",
+      "energetic",
+      "white",
+      "impressionism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0174",
+    "score": 12,
+    "reasons": [
+      "leisure & society",
+      "joyful",
+      "energetic",
+      "yellow",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0180",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "light & colour",
+      "joyful",
+      "blue",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0038",
+    "target": "art-0181",
+    "score": 14,
+    "reasons": [
+      "light & colour",
+      "joyful",
+      "blue",
+      "same artist",
+      "impressionism"
+    ]
+  },
+  {
+    "source": "art-0039",
+    "target": "art-0063",
+    "score": 12,
+    "reasons": [
+      "water",
+      "dramatic",
+      "tense",
+      "gray",
+      "black",
+      "brown",
+      "seascape"
+    ]
+  },
+  {
+    "source": "art-0039",
+    "target": "art-0116",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "gray",
+      "brown",
+      "realism",
+      "seascape"
+    ]
+  },
+  {
+    "source": "art-0039",
+    "target": "art-0121",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "water",
+      "dramatic",
+      "tense",
+      "brown"
+    ]
+  },
+  {
+    "source": "art-0039",
+    "target": "art-0126",
+    "score": 11,
+    "reasons": [
+      "water",
+      "dramatic",
+      "tense",
+      "black",
+      "brown",
+      "seascape"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0042",
+    "score": 10,
+    "reasons": [
+      "light & colour",
+      "contemplative",
+      "impressionism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0077",
+    "score": 17,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "white",
+      "impressionism",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0080",
+    "score": 14,
+    "reasons": [
+      "light & colour",
+      "calm",
+      "green",
+      "same artist",
+      "impressionism"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0081",
+    "score": 18,
+    "reasons": [
+      "nature",
+      "calm",
+      "contemplative",
+      "brown",
+      "green",
+      "impressionism",
+      "landscape",
+      "trees",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0086",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "white",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0088",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "calm",
+      "green",
+      "impressionism",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0106",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "brown",
+      "green",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0040",
+    "target": "art-0181",
+    "score": 21,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "same artist",
+      "impressionism",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0041",
+    "target": "art-0043",
+    "score": 10,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "impressionism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0041",
+    "target": "art-0117",
+    "score": 12,
+    "reasons": [
+      "city life",
+      "curious",
+      "impressionism",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0041",
+    "target": "art-0141",
+    "score": 9,
+    "reasons": [
+      "city life",
+      "curious",
+      "energetic",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0041",
+    "target": "art-0175",
+    "score": 12,
+    "reasons": [
+      "city life",
+      "change & innovation",
+      "curious",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0041",
+    "target": "art-0179",
+    "score": 7,
+    "reasons": [
+      "city life",
+      "energetic",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0041",
+    "target": "art-0182",
+    "score": 10,
+    "reasons": [
+      "city life",
+      "impressionism",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0042",
+    "target": "art-0043",
+    "score": 14,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "contemplative",
+      "impressionism",
+      "landscape",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0042",
+    "target": "art-0109",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "contemplative",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0042",
+    "target": "art-0129",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "landscape",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0043",
+    "target": "art-0079",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "change & innovation",
+      "curious"
+    ]
+  },
+  {
+    "source": "art-0043",
+    "target": "art-0129",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "landscape",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0043",
+    "target": "art-0145",
+    "score": 7,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "contemplative"
+    ]
+  },
+  {
+    "source": "art-0043",
+    "target": "art-0148",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "change & innovation",
+      "contemplative"
+    ]
+  },
+  {
+    "source": "art-0043",
+    "target": "art-0164",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "change & innovation",
+      "curious",
+      "contemplative"
+    ]
+  },
+  {
+    "source": "art-0044",
+    "target": "art-0071",
+    "score": 11,
+    "reasons": [
+      "water",
+      "calm",
+      "contemplative",
+      "green",
+      "brown",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0044",
+    "target": "art-0089",
+    "score": 9,
+    "reasons": [
+      "green",
+      "brown",
+      "post-impressionism & symbolism",
+      "seascape",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0044",
+    "target": "art-0090",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "water",
+      "calm",
+      "blue",
+      "green",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0044",
+    "target": "art-0093",
+    "score": 8,
+    "reasons": [
+      "nature",
+      "contemplative",
+      "blue",
+      "seascape"
+    ]
+  },
+  {
+    "source": "art-0044",
+    "target": "art-0110",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "calm",
+      "blue",
+      "green",
+      "brown",
+      "landscape",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0044",
+    "target": "art-0119",
+    "score": 11,
+    "reasons": [
+      "water",
+      "contemplative",
+      "green",
+      "brown",
+      "landscape",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0044",
+    "target": "art-0177",
+    "score": 9,
+    "reasons": [
+      "water",
+      "blue",
+      "post-impressionism & symbolism",
+      "seascape"
+    ]
+  },
+  {
+    "source": "art-0045",
+    "target": "art-0056",
+    "score": 7,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "abstraction"
+    ]
+  },
+  {
+    "source": "art-0045",
+    "target": "art-0059",
+    "score": 7,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "abstraction"
+    ]
+  },
+  {
+    "source": "art-0045",
+    "target": "art-0148",
+    "score": 7,
+    "reasons": [
+      "change & innovation",
+      "detail",
+      "abstraction"
+    ]
+  },
+  {
+    "source": "art-0046",
+    "target": "art-0050",
+    "score": 11,
+    "reasons": [
+      "home & interiors",
+      "intimate",
+      "interiors",
+      "windows",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0046",
+    "target": "art-0120",
+    "score": 10,
+    "reasons": [
+      "intimate",
+      "calm",
+      "blue",
+      "yellow",
+      "interiors",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0046",
+    "target": "art-0176",
+    "score": 12,
+    "reasons": [
+      "home & interiors",
+      "light & colour",
+      "calm",
+      "blue",
+      "yellow",
+      "windows"
+    ]
+  },
+  {
+    "source": "art-0047",
+    "target": "art-0048",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "blue",
+      "post-impressionism & symbolism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0047",
+    "target": "art-0072",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "identity",
+      "contemplative",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0047",
+    "target": "art-0178",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "contemplative",
+      "post-impressionism & symbolism"
+    ]
+  },
+  {
+    "source": "art-0048",
+    "target": "art-0115",
+    "score": 9,
+    "reasons": [
+      "family & relationships",
+      "identity",
+      "red",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0049",
+    "target": "art-0113",
+    "score": 10,
+    "reasons": [
+      "city life",
+      "contemplative",
+      "brown",
+      "buildings",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0049",
+    "target": "art-0117",
+    "score": 13,
+    "reasons": [
+      "city life",
+      "everyday life",
+      "contemplative",
+      "brown",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0049",
+    "target": "art-0143",
+    "score": 11,
+    "reasons": [
+      "city life",
+      "contemplative",
+      "melancholic",
+      "gray",
+      "brown",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0049",
+    "target": "art-0175",
+    "score": 11,
+    "reasons": [
+      "city life",
+      "contemplative",
+      "buildings",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0049",
+    "target": "art-0182",
+    "score": 15,
+    "reasons": [
+      "city life",
+      "everyday life",
+      "contemplative",
+      "gray",
+      "buildings",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0049",
+    "target": "art-0183",
+    "score": 12,
+    "reasons": [
+      "city life",
+      "brown",
+      "red",
+      "modernism",
+      "buildings",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0050",
+    "target": "art-0094",
+    "score": 13,
+    "reasons": [
+      "home & interiors",
+      "intimate",
+      "contemplative",
+      "green",
+      "brown",
+      "interiors",
+      "windows"
+    ]
+  },
+  {
+    "source": "art-0050",
+    "target": "art-0117",
+    "score": 10,
+    "reasons": [
+      "contemplative",
+      "green",
+      "brown",
+      "black",
+      "impressionism",
+      "windows"
+    ]
+  },
+  {
+    "source": "art-0051",
+    "target": "art-0053",
+    "score": 7,
+    "reasons": [
+      "music & performance",
+      "awe",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0051",
+    "target": "art-0055",
+    "score": 8,
+    "reasons": [
+      "light & colour",
+      "yellow",
+      "red",
+      "modernism"
+    ]
+  },
+  {
+    "source": "art-0051",
+    "target": "art-0057",
+    "score": 8,
+    "reasons": [
+      "light & colour",
+      "blue",
+      "red",
+      "modernism"
+    ]
+  },
+  {
+    "source": "art-0051",
+    "target": "art-0065",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "awe",
+      "yellow",
+      "red",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0051",
+    "target": "art-0138",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "joyful",
+      "blue",
+      "modernism"
+    ]
+  },
+  {
+    "source": "art-0051",
+    "target": "art-0155",
+    "score": 11,
+    "reasons": [
+      "music & performance",
+      "light & colour",
+      "awe",
+      "blue",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0052",
+    "target": "art-0054",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "energetic",
+      "elegant",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0052",
+    "target": "art-0065",
+    "score": 12,
+    "reasons": [
+      "music & performance",
+      "leisure & society",
+      "elegant",
+      "the stage",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0052",
+    "target": "art-0167",
+    "score": 11,
+    "reasons": [
+      "music & performance",
+      "energetic",
+      "elegant",
+      "the stage",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0052",
+    "target": "art-0168",
+    "score": 10,
+    "reasons": [
+      "music & performance",
+      "leisure & society",
+      "elegant",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0053",
+    "target": "art-0065",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "awe",
+      "elegant",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0053",
+    "target": "art-0066",
+    "score": 9,
+    "reasons": [
+      "architecture & design",
+      "awe",
+      "elegant",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0054",
+    "target": "art-0085",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "elegant",
+      "the stage",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0054",
+    "target": "art-0167",
+    "score": 12,
+    "reasons": [
+      "music & performance",
+      "art & creativity",
+      "elegant",
+      "energetic",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0054",
+    "target": "art-0168",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "elegant",
+      "the stage",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0054",
+    "target": "art-0179",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "energetic",
+      "the stage",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0055",
+    "target": "art-0058",
+    "score": 10,
+    "reasons": [
+      "light & colour",
+      "energetic",
+      "red",
+      "black",
+      "modernism"
+    ]
+  },
+  {
+    "source": "art-0056",
+    "target": "art-0058",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "modernism",
+      "abstraction",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0056",
+    "target": "art-0059",
+    "score": 12,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "modernism",
+      "abstraction",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0056",
+    "target": "art-0079",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "change & innovation",
+      "curious"
+    ]
+  },
+  {
+    "source": "art-0056",
+    "target": "art-0148",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "change & innovation",
+      "abstraction"
+    ]
+  },
+  {
+    "source": "art-0056",
+    "target": "art-0164",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "change & innovation",
+      "curious",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0057",
+    "target": "art-0058",
+    "score": 15,
+    "reasons": [
+      "light & colour",
+      "blue",
+      "red",
+      "same artist",
+      "modernism",
+      "abstraction"
+    ]
+  },
+  {
+    "source": "art-0057",
+    "target": "art-0176",
+    "score": 10,
+    "reasons": [
+      "light & colour",
+      "dreamlike",
+      "blue",
+      "white",
+      "modernism"
+    ]
+  },
+  {
+    "source": "art-0058",
+    "target": "art-0060",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "light & colour",
+      "abstraction",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0059",
+    "target": "art-0060",
+    "score": 10,
+    "reasons": [
+      "calm",
+      "contemplative",
+      "white",
+      "gray",
+      "abstraction",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0059",
+    "target": "art-0163",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "change & innovation",
+      "curious",
+      "black",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0060",
+    "target": "art-0076",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "calm",
+      "contemplative",
+      "white",
+      "gray"
+    ]
+  },
+  {
+    "source": "art-0061",
+    "target": "art-0064",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "identity",
+      "dramatic",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0061",
+    "target": "art-0108",
+    "score": 13,
+    "reasons": [
+      "history & power",
+      "solemn",
+      "dramatic",
+      "brown",
+      "classicism & revivals",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0061",
+    "target": "art-0118",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "black",
+      "brown",
+      "portrait",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0061",
+    "target": "art-0125",
+    "score": 9,
+    "reasons": [
+      "history & power",
+      "solemn",
+      "dramatic",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0062",
+    "target": "art-0063",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "romanticism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0062",
+    "target": "art-0064",
+    "score": 12,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "romanticism",
+      "figures",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0062",
+    "target": "art-0109",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "history & power",
+      "contemplative",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0062",
+    "target": "art-0124",
+    "score": 12,
+    "reasons": [
+      "art & creativity",
+      "history & power",
+      "dramatic",
+      "figures",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0062",
+    "target": "art-0132",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "romanticism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0063",
+    "target": "art-0064",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "gray",
+      "romanticism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0063",
+    "target": "art-0070",
+    "score": 11,
+    "reasons": [
+      "water",
+      "dramatic",
+      "brown",
+      "gray",
+      "seascape",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0063",
+    "target": "art-0073",
+    "score": 16,
+    "reasons": [
+      "dramatic",
+      "tense",
+      "brown",
+      "black",
+      "same artist",
+      "romanticism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0063",
+    "target": "art-0126",
+    "score": 13,
+    "reasons": [
+      "water",
+      "dramatic",
+      "tense",
+      "brown",
+      "black",
+      "seascape",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0063",
+    "target": "art-0132",
+    "score": 14,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "tense",
+      "brown",
+      "black",
+      "romanticism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0063",
+    "target": "art-0154",
+    "score": 11,
+    "reasons": [
+      "water",
+      "dramatic",
+      "brown",
+      "black",
+      "seascape",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0064",
+    "target": "art-0083",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "energetic",
+      "blue",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0064",
+    "target": "art-0108",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "red",
+      "gray",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0064",
+    "target": "art-0123",
+    "score": 12,
+    "reasons": [
+      "history & power",
+      "energetic",
+      "dramatic",
+      "red",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0066",
+    "score": 18,
+    "reasons": [
+      "awe",
+      "elegant",
+      "brown",
+      "yellow",
+      "same artist",
+      "rococo",
+      "crowds",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0074",
+    "score": 11,
+    "reasons": [
+      "brown",
+      "same artist",
+      "rococo",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0084",
+    "score": 12,
+    "reasons": [
+      "leisure & society",
+      "elegant",
+      "brown",
+      "red",
+      "yellow",
+      "crowds",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0085",
+    "score": 11,
+    "reasons": [
+      "music & performance",
+      "elegant",
+      "brown",
+      "yellow",
+      "the stage",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0102",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "elegant",
+      "brown",
+      "red",
+      "crowds",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0112",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "awe",
+      "elegant",
+      "crowds",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0167",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "elegant",
+      "the stage",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0168",
+    "score": 10,
+    "reasons": [
+      "music & performance",
+      "leisure & society",
+      "elegant",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0065",
+    "target": "art-0173",
+    "score": 10,
+    "reasons": [
+      "music & performance",
+      "brown",
+      "the stage",
+      "crowds",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0066",
+    "target": "art-0067",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "awe",
+      "elegant",
+      "brown",
+      "yellow",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0066",
+    "target": "art-0074",
+    "score": 16,
+    "reasons": [
+      "architecture & design",
+      "brown",
+      "same artist",
+      "rococo",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0066",
+    "target": "art-0075",
+    "score": 16,
+    "reasons": [
+      "architecture & design",
+      "brown",
+      "same artist",
+      "rococo",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0066",
+    "target": "art-0104",
+    "score": 10,
+    "reasons": [
+      "elegant",
+      "brown",
+      "rococo",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0067",
+    "target": "art-0105",
+    "score": 16,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "brown",
+      "classicism & revivals",
+      "interiors",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0067",
+    "target": "art-0166",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "interiors",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0068",
+    "target": "art-0100",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "awe",
+      "brown",
+      "baroque",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0068",
+    "target": "art-0101",
+    "score": 11,
+    "reasons": [
+      "stories & imagination",
+      "dramatic",
+      "awe",
+      "brown",
+      "baroque"
+    ]
+  },
+  {
+    "source": "art-0068",
+    "target": "art-0108",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "brown",
+      "animals",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0068",
+    "target": "art-0131",
+    "score": 11,
+    "reasons": [
+      "dramatic",
+      "awe",
+      "baroque",
+      "myth & religion",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0068",
+    "target": "art-0150",
+    "score": 10,
+    "reasons": [
+      "history & power",
+      "stories & imagination",
+      "dramatic",
+      "animals"
+    ]
+  },
+  {
+    "source": "art-0068",
+    "target": "art-0153",
+    "score": 7,
+    "reasons": [
+      "stories & imagination",
+      "dramatic",
+      "animals"
+    ]
+  },
+  {
+    "source": "art-0069",
+    "target": "art-0081",
+    "score": 9,
+    "reasons": [
+      "everyday life",
+      "nature",
+      "contemplative",
+      "brown"
+    ]
+  },
+  {
+    "source": "art-0069",
+    "target": "art-0103",
+    "score": 9,
+    "reasons": [
+      "nature",
+      "brown",
+      "baroque",
+      "still life"
+    ]
+  },
+  {
+    "source": "art-0070",
+    "target": "art-0119",
+    "score": 10,
+    "reasons": [
+      "water",
+      "dramatic",
+      "gray",
+      "brown",
+      "dutch golden age"
+    ]
+  },
+  {
+    "source": "art-0070",
+    "target": "art-0121",
+    "score": 10,
+    "reasons": [
+      "water",
+      "dramatic",
+      "brown",
+      "white",
+      "dutch golden age"
+    ]
+  },
+  {
+    "source": "art-0070",
+    "target": "art-0126",
+    "score": 13,
+    "reasons": [
+      "water",
+      "dramatic",
+      "brown",
+      "dutch golden age",
+      "seascape",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0071",
+    "target": "art-0119",
+    "score": 11,
+    "reasons": [
+      "water",
+      "contemplative",
+      "brown",
+      "green",
+      "buildings",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0072",
+    "target": "art-0076",
+    "score": 11,
+    "reasons": [
+      "identity",
+      "art & creativity",
+      "contemplative",
+      "brown",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0073",
+    "target": "art-0095",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "dramatic",
+      "green",
+      "black",
+      "romanticism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0073",
+    "target": "art-0111",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "dramatic",
+      "brown",
+      "green",
+      "romanticism",
+      "landscape",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0073",
+    "target": "art-0132",
+    "score": 11,
+    "reasons": [
+      "dramatic",
+      "tense",
+      "brown",
+      "black",
+      "romanticism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0073",
+    "target": "art-0152",
+    "score": 8,
+    "reasons": [
+      "stories & imagination",
+      "nature",
+      "tense"
+    ]
+  },
+  {
+    "source": "art-0073",
+    "target": "art-0153",
+    "score": 7,
+    "reasons": [
+      "stories & imagination",
+      "dramatic",
+      "tense"
+    ]
+  },
+  {
+    "source": "art-0074",
+    "target": "art-0075",
+    "score": 27,
+    "reasons": [
+      "architecture & design",
+      "stories & imagination",
+      "curious",
+      "dreamlike",
+      "brown",
+      "gray",
+      "blue",
+      "same artist",
+      "rococo",
+      "buildings",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0074",
+    "target": "art-0092",
+    "score": 11,
+    "reasons": [
+      "stories & imagination",
+      "dreamlike",
+      "gray",
+      "blue",
+      "buildings",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0074",
+    "target": "art-0101",
+    "score": 13,
+    "reasons": [
+      "architecture & design",
+      "stories & imagination",
+      "brown",
+      "gray",
+      "blue",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0074",
+    "target": "art-0151",
+    "score": 9,
+    "reasons": [
+      "stories & imagination",
+      "curious",
+      "brown",
+      "rococo"
+    ]
+  },
+  {
+    "source": "art-0075",
+    "target": "art-0092",
+    "score": 11,
+    "reasons": [
+      "stories & imagination",
+      "dreamlike",
+      "gray",
+      "blue",
+      "buildings",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0075",
+    "target": "art-0101",
+    "score": 13,
+    "reasons": [
+      "architecture & design",
+      "stories & imagination",
+      "brown",
+      "gray",
+      "blue",
+      "buildings",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0075",
+    "target": "art-0151",
+    "score": 9,
+    "reasons": [
+      "stories & imagination",
+      "curious",
+      "brown",
+      "rococo"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0078",
+    "score": 9,
+    "reasons": [
+      "light & colour",
+      "joyful",
+      "green",
+      "blue",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0081",
+    "score": 18,
+    "reasons": [
+      "nature",
+      "calm",
+      "green",
+      "same artist",
+      "impressionism",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0086",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "white",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0088",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "calm",
+      "green",
+      "impressionism",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0103",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "joyful",
+      "green",
+      "flowers & gardens"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0147",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "joyful",
+      "green",
+      "trees",
+      "flowers & gardens"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0180",
+    "score": 11,
+    "reasons": [
+      "light & colour",
+      "calm",
+      "joyful",
+      "green",
+      "blue",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0077",
+    "target": "art-0181",
+    "score": 19,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "joyful",
+      "green",
+      "blue",
+      "impressionism",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0078",
+    "target": "art-0133",
+    "score": 9,
+    "reasons": [
+      "light & colour",
+      "joyful",
+      "energetic",
+      "blue",
+      "purple"
+    ]
+  },
+  {
+    "source": "art-0078",
+    "target": "art-0141",
+    "score": 11,
+    "reasons": [
+      "travel & exploration",
+      "energetic",
+      "blue",
+      "postwar & contemporary",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0078",
+    "target": "art-0181",
+    "score": 10,
+    "reasons": [
+      "light & colour",
+      "joyful",
+      "blue",
+      "green",
+      "purple",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0079",
+    "target": "art-0140",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "playful",
+      "curious",
+      "postwar & contemporary"
+    ]
+  },
+  {
+    "source": "art-0080",
+    "target": "art-0154",
+    "score": 15,
+    "reasons": [
+      "water",
+      "light & colour",
+      "dreamlike",
+      "green",
+      "seascape",
+      "transport",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0080",
+    "target": "art-0155",
+    "score": 8,
+    "reasons": [
+      "light & colour",
+      "dreamlike",
+      "blue",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0080",
+    "target": "art-0177",
+    "score": 11,
+    "reasons": [
+      "water",
+      "dreamlike",
+      "blue",
+      "gray",
+      "seascape",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0080",
+    "target": "art-0181",
+    "score": 17,
+    "reasons": [
+      "light & colour",
+      "calm",
+      "blue",
+      "green",
+      "same artist",
+      "impressionism",
+      "seascape"
+    ]
+  },
+  {
+    "source": "art-0081",
+    "target": "art-0088",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "calm",
+      "green",
+      "red",
+      "impressionism",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0081",
+    "target": "art-0181",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "calm",
+      "green",
+      "impressionism",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0082",
+    "target": "art-0088",
+    "score": 12,
+    "reasons": [
+      "identity",
+      "intimate",
+      "calm",
+      "impressionism",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0082",
+    "target": "art-0115",
+    "score": 13,
+    "reasons": [
+      "family & relationships",
+      "identity",
+      "intimate",
+      "brown",
+      "portrait",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0082",
+    "target": "art-0120",
+    "score": 8,
+    "reasons": [
+      "intimate",
+      "calm",
+      "white",
+      "yellow",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0083",
+    "target": "art-0084",
+    "score": 10,
+    "reasons": [
+      "energetic",
+      "brown",
+      "realism",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0083",
+    "target": "art-0100",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "awe",
+      "brown",
+      "blue",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0083",
+    "target": "art-0144",
+    "score": 11,
+    "reasons": [
+      "energetic",
+      "brown",
+      "white",
+      "realism",
+      "crowds",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0085",
+    "score": 16,
+    "reasons": [
+      "elegant",
+      "brown",
+      "yellow",
+      "same artist",
+      "realism",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0098",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "brown",
+      "red",
+      "crowds",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0107",
+    "score": 13,
+    "reasons": [
+      "leisure & society",
+      "elegant",
+      "brown",
+      "red",
+      "crowds",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0112",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "elegant",
+      "crowds",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0116",
+    "score": 9,
+    "reasons": [
+      "leisure & society",
+      "brown",
+      "realism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0133",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "light & colour",
+      "energetic",
+      "yellow",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0144",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "energetic",
+      "brown",
+      "realism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0173",
+    "score": 10,
+    "reasons": [
+      "light & colour",
+      "energetic",
+      "brown",
+      "crowds",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0084",
+    "target": "art-0174",
+    "score": 15,
+    "reasons": [
+      "leisure & society",
+      "energetic",
+      "yellow",
+      "realism",
+      "crowds",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0085",
+    "target": "art-0097",
+    "score": 16,
+    "reasons": [
+      "music & performance",
+      "intimate",
+      "brown",
+      "black",
+      "realism",
+      "interiors",
+      "the stage",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0086",
+    "target": "art-0106",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "calm",
+      "green",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0086",
+    "target": "art-0116",
+    "score": 10,
+    "reasons": [
+      "nature",
+      "calm",
+      "gray",
+      "white",
+      "realism"
+    ]
+  },
+  {
+    "source": "art-0087",
+    "target": "art-0117",
+    "score": 9,
+    "reasons": [
+      "contemplative",
+      "green",
+      "black",
+      "impressionism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0087",
+    "target": "art-0147",
+    "score": 8,
+    "reasons": [
+      "leisure & society",
+      "green",
+      "figures",
+      "flowers & gardens"
+    ]
+  },
+  {
+    "source": "art-0087",
+    "target": "art-0153",
+    "score": 7,
+    "reasons": [
+      "family & relationships",
+      "tense",
+      "flowers & gardens"
+    ]
+  },
+  {
+    "source": "art-0089",
+    "target": "art-0092",
+    "score": 13,
+    "reasons": [
+      "solitude",
+      "stories & imagination",
+      "dreamlike",
+      "black",
+      "buildings",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0089",
+    "target": "art-0154",
+    "score": 9,
+    "reasons": [
+      "dreamlike",
+      "brown",
+      "black",
+      "green",
+      "seascape",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0089",
+    "target": "art-0177",
+    "score": 11,
+    "reasons": [
+      "dreamlike",
+      "solemn",
+      "post-impressionism & symbolism",
+      "seascape",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0089",
+    "target": "art-0178",
+    "score": 8,
+    "reasons": [
+      "stories & imagination",
+      "dreamlike",
+      "post-impressionism & symbolism"
+    ]
+  },
+  {
+    "source": "art-0090",
+    "target": "art-0106",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "calm",
+      "green",
+      "classicism & revivals",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0090",
+    "target": "art-0110",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "calm",
+      "green",
+      "blue",
+      "classicism & revivals",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0091",
+    "target": "art-0095",
+    "score": 16,
+    "reasons": [
+      "nature",
+      "dreamlike",
+      "green",
+      "same artist",
+      "romanticism",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0091",
+    "target": "art-0114",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "awe",
+      "dreamlike",
+      "green",
+      "brown",
+      "romanticism",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0091",
+    "target": "art-0135",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "dreamlike",
+      "green",
+      "brown",
+      "white",
+      "romanticism",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0091",
+    "target": "art-0142",
+    "score": 15,
+    "reasons": [
+      "architecture & design",
+      "nature",
+      "awe",
+      "dreamlike",
+      "green",
+      "brown",
+      "romanticism"
+    ]
+  },
+  {
+    "source": "art-0092",
+    "target": "art-0093",
+    "score": 10,
+    "reasons": [
+      "solitude",
+      "blue",
+      "gray",
+      "romanticism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0092",
+    "target": "art-0137",
+    "score": 8,
+    "reasons": [
+      "solitude",
+      "melancholic",
+      "black",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0093",
+    "target": "art-0094",
+    "score": 15,
+    "reasons": [
+      "solitude",
+      "contemplative",
+      "same artist",
+      "romanticism",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0094",
+    "target": "art-0097",
+    "score": 10,
+    "reasons": [
+      "home & interiors",
+      "intimate",
+      "brown",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0095",
+    "target": "art-0106",
+    "score": 15,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "dreamlike",
+      "green",
+      "landscape",
+      "trees",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0095",
+    "target": "art-0114",
+    "score": 18,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "dreamlike",
+      "green",
+      "romanticism",
+      "landscape",
+      "trees",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0095",
+    "target": "art-0135",
+    "score": 15,
+    "reasons": [
+      "nature",
+      "dreamlike",
+      "dramatic",
+      "green",
+      "romanticism",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0095",
+    "target": "art-0154",
+    "score": 11,
+    "reasons": [
+      "light & colour",
+      "dreamlike",
+      "dramatic",
+      "black",
+      "green",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0096",
+    "target": "art-0102",
+    "score": 13,
+    "reasons": [
+      "belief & ritual",
+      "solemn",
+      "red",
+      "renaissance",
+      "myth & religion",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0096",
+    "target": "art-0131",
+    "score": 9,
+    "reasons": [
+      "belief & ritual",
+      "awe",
+      "myth & religion",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0098",
+    "target": "art-0118",
+    "score": 12,
+    "reasons": [
+      "leisure & society",
+      "playful",
+      "joyful",
+      "black",
+      "brown",
+      "dutch golden age"
+    ]
+  },
+  {
+    "source": "art-0098",
+    "target": "art-0127",
+    "score": 10,
+    "reasons": [
+      "everyday life",
+      "black",
+      "brown",
+      "dutch golden age",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0098",
+    "target": "art-0147",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "playful",
+      "joyful",
+      "brown",
+      "red",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0098",
+    "target": "art-0174",
+    "score": 12,
+    "reasons": [
+      "leisure & society",
+      "joyful",
+      "black",
+      "interiors",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0099",
+    "target": "art-0131",
+    "score": 8,
+    "reasons": [
+      "belief & ritual",
+      "baroque",
+      "myth & religion"
+    ]
+  },
+  {
+    "source": "art-0100",
+    "target": "art-0107",
+    "score": 13,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "brown",
+      "red",
+      "interiors",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0100",
+    "target": "art-0109",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "history & power",
+      "curious",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0100",
+    "target": "art-0112",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "awe",
+      "interiors",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0100",
+    "target": "art-0124",
+    "score": 13,
+    "reasons": [
+      "art & creativity",
+      "history & power",
+      "curious",
+      "brown",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0100",
+    "target": "art-0129",
+    "score": 9,
+    "reasons": [
+      "art & creativity",
+      "awe",
+      "curious",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0100",
+    "target": "art-0131",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "awe",
+      "baroque",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0104",
+    "target": "art-0123",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "city life",
+      "energetic",
+      "red",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0105",
+    "target": "art-0130",
+    "score": 13,
+    "reasons": [
+      "architecture & design",
+      "elegant",
+      "calm",
+      "white",
+      "gray",
+      "geometry",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0105",
+    "target": "art-0136",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "interiors",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0105",
+    "target": "art-0165",
+    "score": 16,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "calm",
+      "white",
+      "brown",
+      "interiors",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0105",
+    "target": "art-0166",
+    "score": 14,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "calm",
+      "interiors",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0106",
+    "target": "art-0114",
+    "score": 17,
+    "reasons": [
+      "nature",
+      "light & colour",
+      "dreamlike",
+      "orange",
+      "brown",
+      "green",
+      "landscape",
+      "trees",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0107",
+    "target": "art-0109",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "classicism & revivals",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0107",
+    "target": "art-0112",
+    "score": 14,
+    "reasons": [
+      "leisure & society",
+      "elegant",
+      "classicism & revivals",
+      "interiors",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0108",
+    "target": "art-0125",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "solemn",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0109",
+    "target": "art-0124",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "history & power",
+      "curious",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0110",
+    "target": "art-0142",
+    "score": 13,
+    "reasons": [
+      "architecture & design",
+      "nature",
+      "green",
+      "brown",
+      "blue",
+      "landscape",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0110",
+    "target": "art-0161",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "nature",
+      "calm",
+      "flowers & gardens"
+    ]
+  },
+  {
+    "source": "art-0111",
+    "target": "art-0121",
+    "score": 12,
+    "reasons": [
+      "nature",
+      "water",
+      "dramatic",
+      "green",
+      "brown",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0111",
+    "target": "art-0142",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "awe",
+      "green",
+      "brown",
+      "romanticism",
+      "rivers & canals",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0113",
+    "target": "art-0142",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "brown",
+      "green",
+      "romanticism",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0113",
+    "target": "art-0165",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "calm",
+      "brown",
+      "green",
+      "white",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0113",
+    "target": "art-0182",
+    "score": 10,
+    "reasons": [
+      "city life",
+      "contemplative",
+      "white",
+      "buildings",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0114",
+    "target": "art-0135",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "dreamlike",
+      "green",
+      "brown",
+      "romanticism",
+      "landscape",
+      "trees"
+    ]
+  },
+  {
+    "source": "art-0114",
+    "target": "art-0142",
+    "score": 14,
+    "reasons": [
+      "nature",
+      "awe",
+      "dreamlike",
+      "green",
+      "brown",
+      "romanticism",
+      "landscape"
+    ]
+  },
+  {
+    "source": "art-0114",
+    "target": "art-0155",
+    "score": 10,
+    "reasons": [
+      "light & colour",
+      "awe",
+      "dreamlike",
+      "orange",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0117",
+    "target": "art-0175",
+    "score": 11,
+    "reasons": [
+      "city life",
+      "curious",
+      "contemplative",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0117",
+    "target": "art-0182",
+    "score": 15,
+    "reasons": [
+      "city life",
+      "everyday life",
+      "contemplative",
+      "impressionism",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0118",
+    "target": "art-0140",
+    "score": 9,
+    "reasons": [
+      "identity",
+      "playful",
+      "brown",
+      "yellow",
+      "portrait"
+    ]
+  },
+  {
+    "source": "art-0119",
+    "target": "art-0121",
+    "score": 12,
+    "reasons": [
+      "water",
+      "dramatic",
+      "brown",
+      "green",
+      "dutch golden age",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0120",
+    "target": "art-0127",
+    "score": 11,
+    "reasons": [
+      "everyday life",
+      "intimate",
+      "yellow",
+      "dutch golden age",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0121",
+    "target": "art-0122",
+    "score": 11,
+    "reasons": [
+      "nature",
+      "brown",
+      "dutch golden age",
+      "animals",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0121",
+    "target": "art-0126",
+    "score": 12,
+    "reasons": [
+      "water",
+      "dramatic",
+      "tense",
+      "brown",
+      "green",
+      "dutch golden age"
+    ]
+  },
+  {
+    "source": "art-0121",
+    "target": "art-0128",
+    "score": 15,
+    "reasons": [
+      "nature",
+      "water",
+      "white",
+      "brown",
+      "dutch golden age",
+      "animals",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0122",
+    "target": "art-0128",
+    "score": 13,
+    "reasons": [
+      "nature",
+      "calm",
+      "brown",
+      "dutch golden age",
+      "animals",
+      "rivers & canals"
+    ]
+  },
+  {
+    "source": "art-0123",
+    "target": "art-0124",
+    "score": 14,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "black",
+      "yellow",
+      "dutch golden age",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0123",
+    "target": "art-0125",
+    "score": 12,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "dutch golden age",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0123",
+    "target": "art-0132",
+    "score": 12,
+    "reasons": [
+      "history & power",
+      "city life",
+      "dramatic",
+      "black",
+      "yellow",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0124",
+    "target": "art-0125",
+    "score": 12,
+    "reasons": [
+      "history & power",
+      "dramatic",
+      "dutch golden age",
+      "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0126",
+    "target": "art-0154",
+    "score": 12,
+    "reasons": [
+      "water",
+      "dramatic",
+      "black",
+      "green",
+      "brown",
+      "seascape",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0129",
+    "target": "art-0156",
+    "score": 9,
+    "reasons": [
+      "travel & exploration",
+      "awe",
+      "curious",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0130",
+    "target": "art-0161",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "calm",
+      "elegant",
+      "gray",
+      "white",
+      "art deco"
+    ]
+  },
+  {
+    "source": "art-0130",
+    "target": "art-0165",
+    "score": 13,
+    "reasons": [
+      "architecture & design",
+      "calm",
+      "elegant",
+      "white",
+      "art deco",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0130",
+    "target": "art-0166",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "calm",
+      "elegant",
+      "art deco",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0132",
+    "target": "art-0137",
+    "score": 10,
+    "reasons": [
+      "city life",
+      "tense",
+      "black",
+      "roads & streets",
+      "evening & night"
+    ]
+  },
+  {
+    "source": "art-0133",
+    "target": "art-0177",
+    "score": 11,
+    "reasons": [
+      "blue",
+      "purple",
+      "post-impressionism & symbolism",
+      "crowds",
+      "evening & night",
+      "seascape"
+    ]
+  },
+  {
+    "source": "art-0133",
+    "target": "art-0180",
+    "score": 13,
+    "reasons": [
+      "leisure & society",
+      "light & colour",
+      "joyful",
+      "blue",
+      "purple",
+      "post-impressionism & symbolism"
+    ]
+  },
+  {
+    "source": "art-0134",
+    "target": "art-0145",
+    "score": 9,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "contemplative",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0134",
+    "target": "art-0156",
+    "score": 9,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "buildings",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0134",
+    "target": "art-0164",
+    "score": 9,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "contemplative",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0134",
+    "target": "art-0175",
+    "score": 9,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "contemplative",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0136",
+    "target": "art-0165",
+    "score": 14,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "buildings",
+      "geometry",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0137",
+    "target": "art-0144",
+    "score": 9,
+    "reasons": [
+      "city life",
+      "white",
+      "realism",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0137",
+    "target": "art-0175",
+    "score": 8,
+    "reasons": [
+      "city life",
+      "realism",
+      "roads & streets"
+    ]
+  },
+  {
+    "source": "art-0138",
+    "target": "art-0168",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "leisure & society",
+      "blue",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0138",
+    "target": "art-0174",
+    "score": 10,
+    "reasons": [
+      "leisure & society",
+      "joyful",
+      "energetic",
+      "green",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0141",
+    "target": "art-0144",
+    "score": 11,
+    "reasons": [
+      "city life",
+      "energetic",
+      "gray",
+      "white",
+      "roads & streets",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0143",
+    "target": "art-0182",
+    "score": 11,
+    "reasons": [
+      "city life",
+      "contemplative",
+      "gray",
+      "impressionism",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0144",
+    "target": "art-0174",
+    "score": 15,
+    "reasons": [
+      "city life",
+      "leisure & society",
+      "energetic",
+      "joyful",
+      "realism",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0144",
+    "target": "art-0183",
+    "score": 10,
+    "reasons": [
+      "city life",
+      "energetic",
+      "brown",
+      "roads & streets",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0148",
+    "target": "art-0164",
+    "score": 8,
+    "reasons": [
+      "art & creativity",
+      "change & innovation",
+      "contemplative"
+    ]
+  },
+  {
+    "source": "art-0149",
+    "target": "art-0151",
+    "score": 12,
+    "reasons": [
+      "stories & imagination",
+      "art & creativity",
+      "playful",
+      "curious",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0149",
+    "target": "art-0152",
+    "score": 9,
+    "reasons": [
+      "stories & imagination",
+      "curious",
+      "animals",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0150",
+    "target": "art-0152",
+    "score": 9,
+    "reasons": [
+      "stories & imagination",
+      "tense",
+      "animals",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0150",
+    "target": "art-0153",
+    "score": 9,
+    "reasons": [
+      "stories & imagination",
+      "dramatic",
+      "tense",
+      "animals"
+    ]
+  },
+  {
+    "source": "art-0155",
+    "target": "art-0173",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "light & colour",
+      "black",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0156",
+    "target": "art-0170",
+    "score": 9,
+    "reasons": [
+      "travel & exploration",
+      "awe",
+      "curious",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0156",
+    "target": "art-0171",
+    "score": 10,
+    "reasons": [
+      "travel & exploration",
+      "change & innovation",
+      "awe",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0158",
+    "score": 13,
+    "reasons": [
+      "travel & exploration",
+      "blue",
+      "yellow",
+      "red",
+      "art deco",
+      "transport",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0159",
+    "score": 15,
+    "reasons": [
+      "travel & exploration",
+      "architecture & design",
+      "energetic",
+      "art deco",
+      "buildings",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0160",
+    "score": 14,
+    "reasons": [
+      "travel & exploration",
+      "architecture & design",
+      "elegant",
+      "yellow",
+      "art deco",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0162",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "elegant",
+      "art deco",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0163",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "energetic",
+      "red",
+      "art deco",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0170",
+    "score": 11,
+    "reasons": [
+      "travel & exploration",
+      "architecture & design",
+      "art deco",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0171",
+    "score": 10,
+    "reasons": [
+      "travel & exploration",
+      "energetic",
+      "art deco",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0157",
+    "target": "art-0172",
+    "score": 13,
+    "reasons": [
+      "travel & exploration",
+      "architecture & design",
+      "elegant",
+      "art deco",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0158",
+    "target": "art-0160",
+    "score": 11,
+    "reasons": [
+      "travel & exploration",
+      "awe",
+      "yellow",
+      "art deco",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0158",
+    "target": "art-0171",
+    "score": 10,
+    "reasons": [
+      "travel & exploration",
+      "awe",
+      "art deco",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0159",
+    "target": "art-0163",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "energetic",
+      "art deco",
+      "geometry",
+      "illustration"
+    ]
+  },
+  {
+    "source": "art-0159",
+    "target": "art-0165",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "art deco",
+      "buildings",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0159",
+    "target": "art-0170",
+    "score": 11,
+    "reasons": [
+      "travel & exploration",
+      "architecture & design",
+      "art deco",
+      "buildings"
+    ]
+  },
+  {
+    "source": "art-0160",
+    "target": "art-0162",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "elegant",
+      "art deco",
+      "interiors",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0160",
+    "target": "art-0170",
+    "score": 11,
+    "reasons": [
+      "travel & exploration",
+      "architecture & design",
+      "awe",
+      "art deco"
+    ]
+  },
+  {
+    "source": "art-0160",
+    "target": "art-0171",
+    "score": 10,
+    "reasons": [
+      "travel & exploration",
+      "awe",
+      "art deco",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0160",
+    "target": "art-0172",
+    "score": 17,
+    "reasons": [
+      "travel & exploration",
+      "architecture & design",
+      "elegant",
+      "awe",
+      "art deco",
+      "interiors",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0161",
+    "target": "art-0165",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "elegant",
+      "calm",
+      "white",
+      "art deco"
+    ]
+  },
+  {
+    "source": "art-0162",
+    "target": "art-0163",
+    "score": 11,
+    "reasons": [
+      "architecture & design",
+      "change & innovation",
+      "curious",
+      "art deco"
+    ]
+  },
+  {
+    "source": "art-0162",
+    "target": "art-0169",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "curious",
+      "art deco",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0162",
+    "target": "art-0172",
+    "score": 12,
+    "reasons": [
+      "architecture & design",
+      "elegant",
+      "art deco",
+      "interiors",
+      "transport"
+    ]
+  },
+  {
+    "source": "art-0163",
+    "target": "art-0164",
+    "score": 10,
+    "reasons": [
+      "change & innovation",
+      "curious",
+      "art deco",
+      "geometry"
+    ]
+  },
+  {
+    "source": "art-0165",
+    "target": "art-0166",
+    "score": 15,
+    "reasons": [
+      "architecture & design",
+      "home & interiors",
+      "elegant",
+      "calm",
+      "art deco",
+      "interiors"
+    ]
+  },
+  {
+    "source": "art-0166",
+    "target": "art-0169",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "art deco",
+      "interiors",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0167",
+    "target": "art-0168",
+    "score": 10,
+    "reasons": [
+      "music & performance",
+      "elegant",
+      "art deco",
+      "the stage"
+    ]
+  },
+  {
+    "source": "art-0168",
+    "target": "art-0179",
+    "score": 9,
+    "reasons": [
+      "music & performance",
+      "playful",
+      "the stage",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0169",
+    "target": "art-0170",
+    "score": 10,
+    "reasons": [
+      "architecture & design",
+      "curious",
+      "art deco",
+      "objects"
+    ]
+  },
+  {
+    "source": "art-0170",
+    "target": "art-0172",
+    "score": 13,
+    "reasons": [
+      "architecture & design",
+      "travel & exploration",
+      "awe",
+      "art deco",
+      "detail"
+    ]
+  },
+  {
+    "source": "art-0175",
+    "target": "art-0182",
+    "score": 11,
+    "reasons": [
+      "city life",
+      "contemplative",
+      "buildings",
+      "roads & streets",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0180",
+    "target": "art-0181",
+    "score": 12,
+    "reasons": [
+      "light & colour",
+      "calm",
+      "joyful",
+      "green",
+      "blue",
+      "purple",
+      "trees"
     ]
   }
 ]

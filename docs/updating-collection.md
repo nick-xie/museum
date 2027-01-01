@@ -1,6 +1,10 @@
 # Updating Nick’s Museum
 
-Keep one workbook with one row per artwork. The [example workbook](../examples/Museum-Collection.xlsx) starts with the 12 sample works. Make a working copy outside the repository and keep it up to date. Filled cells in that copy take precedence over earlier imports. If you start from a different spreadsheet, use the headings below on its first sheet.
+The public collection lives in [data/artworks.json](../data/artworks.json). Keep IDs such as `art-0001` stable. The private catalogue is separate. To refresh the public data after a direct edit, run `npm run gen:connections`. Keep exact visit days, private photographs and unpublished notes out of the repository.
+
+Use `category` for the type of entry and `placard` for descriptive label text, including any translation note. A standalone panel has category `Wall text` and can have a blank artist. Preserve approximate dates and ranges in `yearLabel`, with `year` or `sortYear` for ordering. Use `image.thumb` for the local preview, `image.src` for the full reproduction and `museumUrl` for the source record. Leave out the image when no match is verified.
+
+The optional Excel importer uses the headings below. The [example workbook](../examples/Museum-Collection.xlsx) contains 12 sample works. Use a separate workbook for real edits. Importing the example into the live collection would add those samples. Edit fields outside the import format directly in the JSON.
 
 ## Add work to the collection
 
@@ -24,7 +28,7 @@ The dry run lists added and updated IDs, counts the connections and leaves files
 | --- | --- |
 | ID, Title, Artist | Required on every row. Use lowercase letters, digits and single hyphens for IDs, such as `great-wave`. Use `Unknown` for an unidentified artist. |
 | Year | A positive whole creation year. Within a style, the tour orders works by this year, breaking ties by title and showing undated works last. |
-| Museum, Place seen, Date seen | For the visit, use a venue, city and date. Text like `2024-05` preserves month precision. You can also use a four-digit year or a full date like `2024-05-18`. An Excel date will be read as a full date. |
+| Museum, Place seen, Date seen | Use the venue, city and country, and a visit month such as `2024-05`. The importer accepts a year alone and trims a full date or Excel date to its year and month. |
 | Medium, Museum URL | A description such as “woodblock print” and the museum’s object page, where available. |
 | Style, Themes, Colours, Mood | Separate multiple values with a vertical bar, as in `sea \| wind`. Reuse existing spellings for consistent filters. Style maps to the existing `movement` key for compatibility with the data and saved links. |
 | Personal tags, Personal note | Your own list of tags, separated by vertical bars, and your reflection in plain text. |
@@ -44,28 +48,28 @@ Use the public columns from the existing sheet as vocabulary, plus new rows and 
 
 ## How connections work
 
-The script compares each pair of works once. A shared artist earns 5 points, each shared theme or style 3, each shared mood or personal tag 2 and each shared colour family 1. Matching ignores case and surrounding spaces. Related shades such as navy and blue count once. A score of at least 3 creates a two-way link. Personal notes, historical text, creation years and visit dates do not affect the score.
+The script compares each pair of works once. A shared artist earns 5 points, each shared theme or style 3, each shared mood or personal tag 2 and each shared colour family 1. Matching ignores case and surrounding spaces. Related shades such as navy and blue count once. A score of at least 3 qualifies a pair for a two-way link. Personal notes, historical text, creation years and visit dates do not affect the score.
 
-For example, *Girl with a Pearl Earring* and *American Gothic* share the theme “portrait” (3), the mood “quiet” (2) and yellow and black (1 each). Their score is 7. Adding another portrait can change which works appear in each work’s top ten while the score for this pair stays the same.
+When the number of qualifying pairs exceeds four times the number of entries, the generator keeps each entry’s four highest scoring links. It keeps a pair if either entry selects the other. This lets a work with an unusual subject stay connected even when its neighbours have many stronger matches.
 
 - **Nearby works** shows up to ten connected works, strongest first, with shared terms.
 - **Galaxy** uses the same connections for its network.
-- **Side by side** shows connected works by different artists when both have images. The first five pairs have custom questions in `Explore.tsx`. Other pairs use a general viewing question and follow in score order.
+- **Side by side** shows connected works by different artists when both have images. Featured pairs have custom questions in `Explore.tsx`. Other pairs use a general viewing question and follow in score order.
 - **Through time** groups works by style independently of connection strength. It shows a single stop for each style that appears in the collection.
 
 ## Maintaining the timeline
 
-The Style column controls membership. A work can appear under more than one style, and a work without a style stays in All works. The tour opens on the oldest dated example of each style. The arrows beside the artwork move within that style. Select the work count to see the full group in All works.
+The Style column controls membership. Prefer one of the existing broad styles. A general wall text can stay in All works without joining the timeline. Reuse themes, moods and tags across entries. The tour opens on the oldest dated example of each style. The arrows beside the artwork move within that style. Select the work count to see the full group in All works.
 
-[The style reference](../data/styles.json) stores each style’s approximate period of peak activity and a short introduction. Use the same spelling as the workbook. Dates can overlap. They determine display order, and do not restrict membership. For example, Munch’s *The Scream* predates the main Expressionist period.
+[The style reference](../data/styles.json) stores each style’s approximate period of peak activity and a short introduction. Use the same spelling as the workbook. Dates can overlap. They determine display order, and do not restrict membership.
 
-New styles appear immediately after import. Until you add a reference entry, their dates are labelled “Collection” and reflect only the works in the museum. Their historical bar stays empty. Add the following fields once per style, then rebuild the site.
+New styles appear immediately after import. Until you add a reference entry, their dates are labelled “Collection” and reflect only the works in the museum. Their historical bar stays empty. Before publishing, include at least four entries per style and add the following fields once per style, then rebuild the site.
 
 ```json
 {
-  "Post-Impressionism": {
-    "start": 1886,
-    "end": 1905,
+  "Post-Impressionism & Symbolism": {
+    "start": 1880,
+    "end": 1910,
     "intro": "Artists took Impressionism in different directions. For Van Gogh, the colour and rhythm of each brushstroke could carry a feeling."
   }
 }

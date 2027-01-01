@@ -1,10 +1,12 @@
 import type { Artwork } from "../types"
 import periods from "../../data/styles.json" with { type: "json" }
 
-export const facets = ["artist", "museum", "movement", "themes", "colors"] as const
+export const primaryFacets = ["artist", "museum", "movement", "themes", "colors"] as const
+export const facets = [...primaryFacets, "mood", "personalTags", "category"] as const
 export type Facet = typeof facets[number]
 export const labels: Record<Facet, string> = {
   artist: "Artist", museum: "Museum", movement: "Style", themes: "Theme", colors: "Colour",
+  mood: "Mood", personalTags: "Tag", category: "Type",
 }
 
 export type Filters = Partial<Record<Facet, string>> & { q?: string; notes?: boolean }
@@ -19,6 +21,19 @@ export type Route = Filters & {
 
 export function countLabel(n: number, label: string) {
   return `${n} ${label.toLowerCase()}${n === 1 ? "" : "s"}`
+}
+
+export function creationDate(work: Artwork) {
+  return work.yearLabel ?? work.year
+}
+
+export function byline(work: Artwork) {
+  return [work.artist || work.category, creationDate(work)].filter(Boolean).join(" · ")
+}
+
+// Keep approximate dates and centuries intact in the display.
+function sortDate(work: Artwork) {
+  return work.sortYear ?? work.year
 }
 
 export function values(work: Artwork, key: Facet) {
@@ -43,7 +58,8 @@ export function matches(works: Artwork[], filters: Filters, except?: Facet) {
   const query = normalize(filters.q?.trim() ?? "")
   return works.filter(work =>
     (!filters.notes || work.personalNote?.trim()) &&
-    (!query || [work.title, work.artist, work.museum].some(v => v && normalize(v).includes(query))) &&
+    (!query || [work.title, work.locationSeen, work.medium, work.placard,
+      ...facets.flatMap(key => values(work, key))].some(v => v && normalize(v).includes(query))) &&
     facets.every(key => key === except || !filters[key] || values(work, key).includes(filters[key]!))
   )
 }
@@ -67,7 +83,7 @@ export function styleTimeline(works: Artwork[], definitions: Record<string, Peri
 
   const start = (stop: StyleStop) => stop.period?.start ?? stop.works[0].year ?? Infinity
   return Array.from(byStyle, ([name, members]) => {
-    members.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || a.title.localeCompare(b.title))
+    members.sort((a, b) => (sortDate(a) ?? Infinity) - (sortDate(b) ?? Infinity) || a.title.localeCompare(b.title))
     const period = Object.hasOwn(definitions, name) ? definitions[name] : undefined
     // New styles should be navigable before a historical range has been researched.
     const first = members[0].year
@@ -92,8 +108,8 @@ export function results(works: Artwork[], route: Route) {
   const list = matches(works, route)
   switch (route.sort) {
     case "title": return list.sort((a, b) => a.title.localeCompare(b.title))
-    case "newest": return list.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity))
-    case "oldest": return list.sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity))
+    case "newest": return list.sort((a, b) => (sortDate(b) ?? -Infinity) - (sortDate(a) ?? -Infinity))
+    case "oldest": return list.sort((a, b) => (sortDate(a) ?? Infinity) - (sortDate(b) ?? Infinity))
     default: return list
   }
 }

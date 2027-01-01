@@ -97,3 +97,4 @@
   .exit { font-size: 13px; }
   .title button { width: 28px; }
 }
+.placard p.excerpt { font: 400 clamp(20px, 2vw, 30px)/1.4 var(--serif); }
