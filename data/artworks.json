@@ -3800,5 +3800,52 @@
     "personalTags": ["roads & streets", "buildings", "transport"],
     "colors": ["red", "brown", "orange"],
     "placard": "In 1925 art historian and museum director Gustav Friedrich Hartlaub organized the exhibition Neue Sachlichkeit (New Objectivity), which chronicled contemporary painting in Germany. The show’s name came to be synonymous with a cold, sober approach to subject matter that was executed in precise brushwork and offered, at times, biting social critique.\n\nHanns Kralik’s work exemplifies the style and ethos of New Objectivity. Better known today for his anti-fascist pamphlets and publications, the artist lost much of his early work at the hands of the German government, as many of his paintings were seized, destroyed, or disappeared during the Nazi regime. One of only a few extant paintings, Out My Window remained in Kralik’s possession until the end of his life."
+  },
+  {
+    "id": "art-0184",
+    "title": "The Archduke Leopold Wilhelm in His Picture Gallery in Brussels",
+    "artist": "David Teniers the Younger",
+    "year": 1647,
+    "yearLabel": "1647–1651",
+    "category": "Painting",
+    "medium": "Oil on copper",
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Teniers-galeria-prado.jpg/1920px-Teniers-galeria-prado.jpg",
+      "thumb": "/images/catalogue/art-0184.webp",
+      "credit": "Wikimedia Commons",
+      "rights": "Public domain"
+    },
+    "museumUrl": "https://www.museodelprado.es/en/the-collection/art-work/the-archduke-leopold-wilhelm-in-his-picture/461e64f1-71a3-46fb-961b-3958286a12c5",
+    "museum": "Museo Nacional del Prado",
+    "locationSeen": "Madrid, Spain",
+    "dateSeen": "2021-08",
+    "movement": ["Baroque"],
+    "themes": ["art & creativity", "history & power"],
+    "mood": ["awe", "curious"],
+    "personalTags": ["interiors", "figures", "detail"],
+    "colors": ["brown", "black", "red"]
+  },
+  {
+    "id": "art-0185",
+    "title": "The Meadow of San Isidro",
+    "artist": "Francisco de Goya",
+    "year": 1788,
+    "category": "Painting",
+    "medium": "Oil on canvas",
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/La_pradera_de_San_Isidro_de_Goya.jpg/1920px-La_pradera_de_San_Isidro_de_Goya.jpg",
+      "thumb": "/images/catalogue/art-0185.webp",
+      "credit": "Wikimedia Commons",
+      "rights": "Public domain"
+    },
+    "museumUrl": "https://www.museodelprado.es/en/the-collection/art-work/the-san-isidro-meadow/290d61bb-59ac-49e5-a63f-390eb5bdde46",
+    "museum": "Museo Nacional del Prado",
+    "locationSeen": "Madrid, Spain",
+    "dateSeen": "2021-08",
+    "movement": ["Rococo"],
+    "themes": ["leisure & society", "city life"],
+    "mood": ["joyful", "calm"],
+    "personalTags": ["crowds", "landscape", "rivers & canals"],
+    "colors": ["brown", "green", "blue"]
   }
 ]

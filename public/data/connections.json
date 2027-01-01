@@ -687,6 +687,19 @@
     ]
   },
   {
+    "source": "art-0009",
+    "target": "art-0185",
+    "score": 11,
+    "reasons": [
+      "leisure & society",
+      "joyful",
+      "brown",
+      "green",
+      "landscape",
+      "crowds"
+    ]
+  },
+  {
     "source": "art-0010",
     "target": "art-0012",
     "score": 10,
@@ -1193,18 +1206,6 @@
   },
   {
     "source": "art-0016",
-    "target": "art-0104",
-    "score": 9,
-    "reasons": [
-      "history & power",
-      "brown",
-      "blue",
-      "buildings",
-      "crowds"
-    ]
-  },
-  {
-    "source": "art-0016",
     "target": "art-0142",
     "score": 12,
     "reasons": [
@@ -1479,13 +1480,14 @@
   },
   {
     "source": "art-0020",
-    "target": "art-0117",
-    "score": 9,
+    "target": "art-0184",
+    "score": 10,
     "reasons": [
-      "everyday life",
       "curious",
       "brown",
+      "red",
       "black",
+      "baroque",
       "figures"
     ]
   },
@@ -2321,6 +2323,20 @@
       "brown",
       "rococo",
       "trees"
+    ]
+  },
+  {
+    "source": "art-0034",
+    "target": "art-0185",
+    "score": 12,
+    "reasons": [
+      "calm",
+      "green",
+      "brown",
+      "blue",
+      "rococo",
+      "landscape",
+      "rivers & canals"
     ]
   },
   {
@@ -4001,6 +4017,18 @@
     ]
   },
   {
+    "source": "art-0068",
+    "target": "art-0184",
+    "score": 11,
+    "reasons": [
+      "history & power",
+      "awe",
+      "brown",
+      "baroque",
+      "figures"
+    ]
+  },
+  {
     "source": "art-0069",
     "target": "art-0081",
     "score": 9,
@@ -5040,16 +5068,6 @@
     ]
   },
   {
-    "source": "art-0099",
-    "target": "art-0131",
-    "score": 8,
-    "reasons": [
-      "belief & ritual",
-      "baroque",
-      "myth & religion"
-    ]
-  },
-  {
     "source": "art-0100",
     "target": "art-0107",
     "score": 13,
@@ -5122,6 +5140,23 @@
     ]
   },
   {
+    "source": "art-0100",
+    "target": "art-0184",
+    "score": 24,
+    "reasons": [
+      "art & creativity",
+      "history & power",
+      "awe",
+      "curious",
+      "brown",
+      "red",
+      "same artist",
+      "baroque",
+      "interiors",
+      "figures"
+    ]
+  },
+  {
     "source": "art-0104",
     "target": "art-0123",
     "score": 11,
@@ -5130,6 +5165,19 @@
       "city life",
       "energetic",
       "red",
+      "crowds"
+    ]
+  },
+  {
+    "source": "art-0104",
+    "target": "art-0185",
+    "score": 12,
+    "reasons": [
+      "city life",
+      "blue",
+      "brown",
+      "rococo",
+      "rivers & canals",
       "crowds"
     ]
   },
@@ -5224,6 +5272,19 @@
       "classicism & revivals",
       "interiors",
       "crowds",
+      "figures"
+    ]
+  },
+  {
+    "source": "art-0107",
+    "target": "art-0184",
+    "score": 11,
+    "reasons": [
+      "art & creativity",
+      "curious",
+      "brown",
+      "red",
+      "interiors",
       "figures"
     ]
   },
@@ -5545,6 +5606,19 @@
     ]
   },
   {
+    "source": "art-0124",
+    "target": "art-0184",
+    "score": 12,
+    "reasons": [
+      "history & power",
+      "art & creativity",
+      "curious",
+      "black",
+      "brown",
+      "figures"
+    ]
+  },
+  {
     "source": "art-0126",
     "target": "art-0154",
     "score": 12,
@@ -5605,6 +5679,17 @@
       "elegant",
       "art deco",
       "objects"
+    ]
+  },
+  {
+    "source": "art-0131",
+    "target": "art-0184",
+    "score": 10,
+    "reasons": [
+      "art & creativity",
+      "awe",
+      "baroque",
+      "figures"
     ]
   },
   {
@@ -5794,6 +5879,18 @@
       "brown",
       "roads & streets",
       "transport"
+    ]
+  },
+  {
+    "source": "art-0144",
+    "target": "art-0185",
+    "score": 11,
+    "reasons": [
+      "city life",
+      "leisure & society",
+      "joyful",
+      "brown",
+      "crowds"
     ]
   },
   {

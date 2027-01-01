@@ -7,6 +7,8 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "gen:connections": "node scripts/generateConnections.js",
+    "catalogue:refresh": "npm run gen:connections && node scripts/galaxyTiles.js",
+    "catalogue:vocabulary": "node scripts/catalogueVocabulary.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test tests/*.test.mjs",
