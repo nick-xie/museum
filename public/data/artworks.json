@@ -117,7 +117,7 @@
     "title": "Hare",
     "artist": "Albrecht Dürer",
     "year": 1502,
-    "category": "Watercolour",
+    "category": "Painting",
     "medium": "Watercolour and body colour (facsimile)",
     "image": {
       "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/D%C3%BCrer_-_Feldhase%2C_Albertina_3073.jpg",
@@ -2956,7 +2956,7 @@
     "title": "Night Shadows",
     "artist": "Edward Hopper",
     "year": 1921,
-    "category": "Print",
+    "category": "Prints & drawings",
     "medium": "Etching",
     "image": {
       "src": "https://d7hftxdivxxvm.cloudfront.net/?height=1615&quality=80&resize_to=fit&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2F6AJq9E0FJah1LLWPfVMplQ%2Flarge.jpg&width=1920",
@@ -3194,7 +3194,7 @@
     "id": "art-0149",
     "title": "Fables de La Fontaine illustrées",
     "artist": "",
-    "category": "Print",
+    "category": "Prints & drawings",
     "medium": "Lithograph",
     "museumUrl": "https://www.louvreabudhabi.ae/en/exhibitions/kalila-wa-dimna",
     "museum": "Louvre Abu Dhabi",
@@ -3224,7 +3224,7 @@
     "artist": "Jean de La Fontaine (author), Jean-Baptiste Oudry (illustrations)",
     "year": 1755,
     "yearLabel": "1755–1759",
-    "category": "Print",
+    "category": "Prints & drawings",
     "medium": "Illustrated book with etchings and engravings",
     "image": {
       "src": "https://www.christies.com/img/LotImages/2025/NYR/2025_NYR_23736_0087_002%28fables_choisies_mises_en_vers_jean_de_la_fontaine_and_jean-baptiste_ou020601%29.jpg?mode=max",
@@ -3335,7 +3335,7 @@
     "title": "Simplon-Orient-Express",
     "artist": "Roger Broders",
     "year": 1921,
-    "category": "Print",
+    "category": "Prints & drawings",
     "medium": "Colour lithograph (travel poster)",
     "image": {
       "src": "https://www.elbe.paris/3180-large_default/simplon-orient-express-vintage-poster-broders-1921.jpg",
@@ -3357,7 +3357,7 @@
     "title": "Londres–Le Caire en 7 jours par le train Simplon-Orient-Express",
     "artist": "J. Touchet",
     "year": 1930,
-    "category": "Print",
+    "category": "Prints & drawings",
     "medium": "Travel poster",
     "image": {
       "src": "https://www.magnoliabox.com/cdn/shop/products/2670938_1024x1024.jpg?v=1539947778",
@@ -3379,8 +3379,8 @@
     "title": "Visitez l’URSS avec Wagons-Lits/Cook",
     "artist": "A. M. Cassandre",
     "year": 1935,
-    "category": "Poster design",
-    "medium": "Gouache on paper",
+    "category": "Prints & drawings",
+    "medium": "Gouache on paper (poster design)",
     "museumUrl": "https://hbdd.fr/files/expos/Expo%201925-2025-cent-ans-d-art-deco_Mus%C3%A9e%20des%20Arts%20D%C3%A9coratifs.pdf#page=68",
     "museum": "Musée des Arts Décoratifs",
     "locationSeen": "Paris, France",
@@ -3457,7 +3457,7 @@
     "title": "Exposition internationale des arts décoratifs et industriels modernes, Paris 1925 – Four poster designs",
     "artist": "Antoine Bourdelle, Charles Loupot, René Prou",
     "year": 1925,
-    "category": "Print",
+    "category": "Prints & drawings",
     "medium": "Two lithographs on paper and two poster designs in ink, gouache and graphite on paper",
     "image": {
       "src": "https://collections.madparis.fr/media/cache/big/sw-media/624afb87980f7c60b46e42da.jpg",
@@ -3495,8 +3495,8 @@
     "title": "Projet pour le hall de l’Ambassade française à l’exposition des Arts décoratifs de 1925",
     "artist": "Robert Mallet-Stevens",
     "year": 1924,
-    "category": "Drawing",
-    "medium": "Graphite, pen and black ink, watercolour, gouache and silver on Bristol board",
+    "category": "Prints & drawings",
+    "medium": "Graphite, pen and black ink, watercolour, gouache and silver on Bristol board (architectural drawing)",
     "image": {
       "src": "https://collections.madparis.fr/media/cache/big/sw-media/624aae27980f7c60b45b238b.jpg",
       "thumb": "/images/catalogue/art-0165.webp",
@@ -3547,7 +3547,7 @@
     "title": "Fêtes de Paris",
     "artist": "Jean Carlu",
     "year": 1935,
-    "category": "Print",
+    "category": "Prints & drawings",
     "medium": "Colour lithograph (poster)",
     "image": {
       "src": "https://i.pinimg.com/originals/82/e2/94/82e294f1e88cc933c62238e6417ec2ad.jpg",

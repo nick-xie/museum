@@ -46,21 +46,28 @@ export function ArtImage({ work, small = false, full = false }: { work: Artwork;
 
 export function CopyLink({ work }: { work: Artwork }) {
   const [copied, setCopied] = useState(false)
+  const reset = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(reset.current), [])
+
   async function copy() {
     const url = new URL(hashFor({ view: "works", work: work.id }), location.href).href
     try {
       await navigator.clipboard.writeText(url)
+      window.clearTimeout(reset.current)
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      reset.current = window.setTimeout(() => setCopied(false), 1800)
     } catch {
+      setCopied(false)
       window.prompt("Copy link to " + work.title, url)
     }
   }
   return (
-    <button className={styles.copy} onClick={copy} aria-label={"Copy link to " + work.title} title="Copy link">
-      {copied ? <Check /> : <Copy />}
-      {copied && <span role="status">Copied</span>}
-    </button>
+    <>
+      <button type="button" className={styles.copy} onClick={copy} aria-label={"Copy link to " + work.title} title="Copy link">
+        {copied ? <Check /> : <Copy />}
+      </button>
+      {copied && <span className={styles.copyMessage} role="status">Link copied</span>}
+    </>
   )
 }
 

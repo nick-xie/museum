@@ -142,6 +142,11 @@ export function readRoute(hash: string): Route {
     if (sort === "title" || sort === "oldest" || sort === "newest") route.sort = sort
     route.group = facets.find(key => key === params.get("group"))
     for (const key of facets) if (params.get(key)) route[key] = params.get(key)!
+    // Keep saved filters working after consolidating work types.
+    if (route.category === "Watercolour") route.category = "Painting"
+    if (route.category === "Print" || route.category === "Drawing" || route.category === "Poster design") {
+      route.category = "Prints & drawings"
+    }
   }
   return route
 }

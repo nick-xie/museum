@@ -27,6 +27,8 @@ Use the English label when present. For a translation, append a note such as “
 
 ## Keep browsing useful
 
+Group watercolour paintings under `Painting`. Use `Prints & drawings` for prints, drawings and poster designs, including original studies. Keep specific techniques and formats such as watercolour, etching or gouache poster design searchable in `medium`.
+
 Use `npm run catalogue:vocabulary` for current spellings. Prefer one existing `movement` and a few shared `themes`, `mood`, `personalTags` and `colors` values. Themes describe ideas, tags describe visible subjects, and moods describe atmosphere. Sample colours from the correct image. Avoid one-off filters. General wall texts can omit a style. New timeline groups need at least four relevant entries and a period and introduction in `data/styles.json`.
 
 ## Verify the reproduction

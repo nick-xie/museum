@@ -38,6 +38,22 @@ test("links restore the view, group, filters, order and work", () => {
   assert.deepEqual(readRoute(""), { view: "explore" })
 })
 
+test("old type links resolve to broader groups while techniques remain searchable", () => {
+  const records = JSON.parse(readFileSync("data/artworks.json", "utf8"))
+  const cases = [
+    ["Watercolour", "Painting", "watercolour", "art-0004"],
+    ["Print", "Prints & drawings", "etching", "art-0137"],
+    ["Poster design", "Prints & drawings", "poster design", "art-0159"],
+    ["Drawing", "Prints & drawings", "architectural drawing", "art-0165"],
+  ]
+  for (const [oldType, category, q, id] of cases) {
+    const route = readRoute(hashFor({ view: "works", group: "category", category: oldType, q }))
+    assert.equal(route.category, category)
+    assert.equal(readRoute(hashFor(route)).category, category)
+    assert.ok(results(records, route).some(work => work.id === id))
+  }
+})
+
 test("public records, image credits, local media and graph endpoints agree", () => {
   const read = file => JSON.parse(readFileSync(file, "utf8"))
   const records = read("data/artworks.json")
