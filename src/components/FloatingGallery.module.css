@@ -1,249 +1,121 @@
-.stage {
+.stage, .loading {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: clip;
+  color: #e2e1ef;
+}
+.loading { display: grid; place-items: center; }
+.stage {
   touch-action: none;
-  cursor: grab;
-}
-
-.perspective {
-  position: absolute;
-  inset: 0;
-  perspective: min(1180px, 135vw);
-  perspective-origin: 50% 46%;
-}
-
-.world {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.orbit {
-  position: relative;
-  transform-style: preserve-3d;
-  transform-origin: center center;
-  will-change: transform;
-}
-
-/**
- * Split edges vs nodes + slight translateZ bias: under preserve-3d, segments can
- * depth-sort in front of thumbnails; edges skip pointer-events but hit-testing
- * then misses the artwork behind another quad. Pushing edges back and nodes
- * forward keeps thumbnails nearer the camera than connector geometry for paint
- * and picking (edges stay pointer-events: none).
- */
-.edgesLayer {
-  position: absolute;
-  inset: 0;
-  transform: translateZ(-28px);
-  transform-style: preserve-3d;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.nodesLayer {
-  position: absolute;
-  inset: 0;
-  transform: translateZ(28px);
-  transform-style: preserve-3d;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.edge3d {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 50%;
-  transform-style: preserve-3d;
-  pointer-events: none;
-  border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    rgba(195, 147, 255, 0.92),
-    rgba(195, 147, 255, 0.72)
-  );
-  box-shadow:
-    0 0 12px rgba(195, 147, 255, 0.35),
-    0 0 4px rgba(195, 147, 255, 0.5);
-  will-change: transform, opacity;
-}
-
-.nodeAnchor {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  overflow: visible;
-  transform-origin: 0 0;
-  transform-style: preserve-3d;
-  pointer-events: auto;
-}
-
-.nodeFace {
-  transform-style: preserve-3d;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.node {
-  position: relative;
-  left: 0;
-  top: 0;
-  transform: translate3d(0, 0, 0);
-  translate: -50% -50%;
-  background: transparent;
-  border: 0;
-  /* Invisible hit slop so 3D picking gaps are easier to target */
-  padding: 22px;
-  width: max-content;
-  margin: 0;
-  cursor: pointer;
-  display: grid;
-  gap: 10px;
-  justify-items: center;
   user-select: none;
-  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  isolation: isolate;
 }
-
-.node:focus-visible {
-  outline: 2px solid rgba(195, 147, 255, 0.75);
-  outline-offset: 6px;
-  border-radius: 14px;
-}
-
-.thumb {
-  width: 78px;
-  height: 78px;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 18px 40px rgba(0, 0, 0, 0.45);
-  background: rgba(255, 255, 255, 0.03);
-  transition:
-    transform 220ms ease,
-    box-shadow 220ms ease,
-    filter 220ms ease;
-  filter: saturate(1.05);
-}
-
-.thumb img {
+.stage:active { cursor: grabbing; }
+.stage canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
-  animation: float 6.5s ease-in-out infinite;
-  animation-delay: var(--phase, 0s);
-}
-
-.node:hover .thumb,
-.nodeHover .thumb {
-  transform: scale(1.08);
-  box-shadow:
-    0 0 0 1px rgba(195, 147, 255, 0.22) inset,
-    0 0 22px rgba(195, 147, 255, 0.18),
-    0 18px 40px rgba(0, 0, 0, 0.55);
-  filter: saturate(1.2) contrast(1.05);
-}
-
-.label {
-  display: grid;
-  gap: 2px;
-  text-align: center;
-  max-width: 135px;
-  opacity: 0.82;
-  transition: opacity 220ms ease, transform 220ms ease;
-  transform: translateY(-2px);
   pointer-events: none;
 }
-
-.node:hover .label,
-.nodeHover .label {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.title {
-  font: 600 12px/1.15 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-  color: rgba(245, 246, 255, 0.92);
-  letter-spacing: 0.2px;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-}
-
-.meta {
-  font: 500 11px/1.1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-  color: rgba(200, 205, 225, 0.72);
-}
-
-.hint {
+.nodes { position: absolute; inset: 0; pointer-events: none; }
+.node {
   position: absolute;
+  pointer-events: auto;
+  left: 0;
+  top: 0;
+  width: 96px;
+  height: 96px;
+  transform: translate(-150%, -150%);
+  border-radius: 19px;
+  text-align: center;
+}
+.node:focus-visible {
+  outline: 5px solid #e7d9ff;
+  outline-offset: 6px;
+}
+.thumb {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background-color: #302f41;
+  color: #ccc4e5;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.node:is(:hover, :focus-visible) .thumb {
+  outline: 4px solid #dcc5ff;
+  transform: scale(1.1);
+}
+.title {
+  display: none;
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  width: 140%;
+  transform: translateX(-50%);
+  color: #f4f3ff;
+  font-size: 13px;
+  font-weight: 500;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px black;
+}
+.stage[data-labels="true"] .node:not(:hover, :focus-visible) .title { display: block; }
+.caption, .hint {
+  position: absolute;
+  z-index: 10000;
+  background: #12121cef;
+  color: #f4f4ff;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.caption {
+  pointer-events: none;
+  text-align: center;
+  width: max-content;
+  max-width: min(300px, 94%);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.hint {
   left: 16px;
   bottom: 16px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  font: 500 12px/1.1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-  color: rgba(220, 225, 245, 0.72);
-  background: rgba(10, 10, 14, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+  color: #d4d8ed;
+  font-size: 13px;
   display: flex;
-  gap: 10px;
+  gap: 9px;
   align-items: center;
+  cursor: auto;
 }
-
-.reset {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(240, 243, 255, 0.88);
-  font: 600 11px/1 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
-  padding: 7px 9px;
-  border-radius: 9px;
-  cursor: pointer;
+.hint button {
+  background: #ffffff14;
+  border: 1px solid #ffffff1f;
+  border-radius: 8px;
+  color: #f0f3ff;
+  white-space: nowrap;
+  padding: 0 10px;
+  font-weight: 600;
+  height: 32px;
 }
-
-.reset:hover {
-  border-color: rgba(195, 147, 255, 0.3);
-  background: rgba(255, 255, 255, 0.12);
+.hint button[aria-label] {
+  width: 32px;
+  padding: 0;
+  text-align: center;
+  font-size: 19px;
 }
-
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-
-
-.stage:active { cursor: grabbing; }
-.node { color: white; }
-.reset { white-space: nowrap; }
+.hint button:hover { background: #c393ff26; }
 @media (max-width: 700px) {
-  .hint { left: 50%; transform: translateX(-50%); bottom: 14px; line-height: 1.35; }
-  .instructions { display: none; }
-  .perspective { perspective: 1120px; }
-  .hint .touch { display: flex; gap: 10px; }
-  .reset { height: 36px; font-size: 13px; }
-  .touch button { width: 36px; text-align: center; font-size: 21px; line-height: .9; }
-  .thumb { width: 102px; height: 102px; }
-  .title { font-size: 22px; }
-  .meta { font-size: 19px; }
-  .label { max-width: 176px; }
-  .node { padding: 8px; }
+  .hint { left: 50%; transform: translateX(-50%); bottom: 12px; }
+  .hint span { display: none; }
+  .hint button { height: 38px; }
+  .hint button[aria-label] { width: 38px; font-size: 22px; }
 }
-
-.touch { display: none; }
-.thumb > span[role="img"] { background: #282936; color: #bdc3db; }

@@ -93,7 +93,7 @@ export function ArtworkDetail({ artwork, data, list, label, galaxy, onClose, onS
         <div className={styles.byline}>{artist && link("artist", artist)}{creationDate(artwork)}</div>
         {placard && (
           <section className={styles.placard}>
-            <h3>{category === "Wall text" ? "Wall text" : "Museum label"}</h3>
+            <h3>{category === "Wall text" ? "From the museum wall text" : "Description from the museum label"}</h3>
             <p>{placard}</p>
           </section>
         )}

@@ -26,9 +26,6 @@ const CHARGE_STRENGTH = -420
 const COLLIDE_RADIUS = 82
 const COLLIDE_STRENGTH = 0.92
 
-const NUDGE_ALPHA_CAP = 0.1
-const NUDGE_ALPHA_BUMP = 0.014
-
 export function createGraphSimulation<N extends GraphSimulationNode>(
   nodes: N[],
   links: GraphScoreLink<N>[],
@@ -48,14 +45,4 @@ export function createGraphSimulation<N extends GraphSimulationNode>(
         .strength((d) => Math.min(0.22, 0.05 + d.score / 62)),
     )
     .force("collide", forceCollide(COLLIDE_RADIUS).strength(COLLIDE_STRENGTH))
-}
-
-/** Gentle reheat while interacting (camera/orbit); initial load uses full alpha from {@link createGraphSimulation}. */
-export function nudgeGraphSimulation<N extends GraphSimulationNode>(
-  sim: Simulation<N, undefined> | null,
-): void {
-  if (!sim) return
-  const next = Math.min(NUDGE_ALPHA_CAP, sim.alpha() + NUDGE_ALPHA_BUMP)
-  sim.alpha(next)
-  sim.restart()
 }

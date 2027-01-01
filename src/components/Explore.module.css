@@ -38,7 +38,8 @@
   transition: transform .35s ease-out;
 }
 .feature:first-child img { object-position: center 25%; }
-.feature:nth-child(2) img { object-position: center 34%; }
+.feature:nth-child(2) img { object-position: center 65%; }
+.tiles button:first-child img { object-position: center 22%; }
 .explore strong {
   display: block;
   font-weight: 640;
@@ -139,6 +140,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .explore img { transition: none; }
+}
+.source {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
 }
 .quote {
   display: -webkit-box;

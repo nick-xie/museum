@@ -4,7 +4,8 @@
   align-self: start;
   height: calc(100dvh - var(--header));
   border-left: 1px solid var(--line);
-  padding: 0 var(--gutter) 24px clamp(20px, 2.35vw, 36px);
+  min-width: 0;
+  padding: 0 12px 24px clamp(20px, 2.35vw, 36px);
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;

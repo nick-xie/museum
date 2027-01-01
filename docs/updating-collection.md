@@ -48,6 +48,8 @@ Use the public columns from the existing sheet as vocabulary, plus new rows and 
 
 ## How connections work
 
+Galaxy uses one grid of small previews to reduce downloads and memory use. When adding or replacing thumbnails, run `node scripts/galaxyTiles.js` with ImageMagick 7 installed. Commit both `src/assets/galaxy.json` and `src/assets/galaxy.webp` together. The browser loads this grid when a visitor opens Galaxy. Artwork details still use individual images.
+
 The script compares each pair of works once. A shared artist earns 5 points, each shared theme or style 3, each shared mood or personal tag 2 and each shared colour family 1. Matching ignores case and surrounding spaces. Related shades such as navy and blue count once. A score of at least 3 qualifies a pair for a two-way link. Personal notes, historical text, creation years and visit dates do not affect the score.
 
 When the number of qualifying pairs exceeds four times the number of entries, the generator keeps each entry’s four highest scoring links. It keeps a pair if either entry selects the other. This lets a work with an unusual subject stay connected even when its neighbours have many stronger matches.

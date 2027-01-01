@@ -7,8 +7,9 @@ import { StyleRail, StyleChart } from "./StylePicker"
 import { ArtImage, CopyLink, Modal } from "./Shared"
 import styles from "./Explore.module.css"
 
-const featuredIds = ["art-0182", "art-0046", "art-0121"]
-const covers = { movement: "art-0016", themes: "art-0138", colors: "art-0026" }
+const featuredIds = ["art-0182", "art-0133", "art-0121"]
+const featuredSentence = new Map([["art-0133", 1]])
+const covers = { museum: "art-0100", movement: "art-0016", themes: "art-0138", colors: "art-0026" }
 
 const questions = new Map([
   ["art-0016/art-0101", "Where do you first notice the people building each tower? How tall does that make it feel?"],
@@ -133,8 +134,9 @@ export function Explore({ data, stops, navigate, openWork }: Props) {
                   <strong>{work.title}</strong>
                   <span className={styles.byline}>{byline(work)}</span>
                   <span className={styles.quote}>
-                    {hasNotes ? <>“{work.personalNote}”</> : work.placard?.split(/(?<=\.)\s/)[0]}
+                    {hasNotes ? <>“{work.personalNote}”</> : work.placard?.split(/(?<=\.)\s/)[featuredSentence.get(work.id) ?? 0]}
                   </span>
+                  {!hasNotes && <span className={styles.source}>Museum label · {work.museum}</span>}
                 </button>
                 <div className={styles.actions}>
                   <button id={"note-" + work.id} aria-label={(hasNotes ? "Read note on " : "Read label for ") + work.title}
@@ -178,13 +180,12 @@ export function Explore({ data, stops, navigate, openWork }: Props) {
         <div className={styles.tiles}>
           {primaryFacets.map((key, i) => {
             const count = groups(data.artworks, key).length
-            const cover = key === "artist" || key === "museum" ? null :
+            const cover = key === "artist" ? null :
               data.byId.get(covers[key]) ?? data.artworks.filter(a => a.image)[i]
             return (
               <button key={key} id={"browse-" + key} onClick={() => navigate(browse(data.artworks, key))}>
                 <span className={styles.square}>
-                  {key === "artist" ? <img alt="" src="/images/vincent.webp" /> :
-                    key === "museum" ? <img alt="" src="/images/museum.webp" /> :
+                  {key === "artist" ? <img alt="Giovanni Paolo Panini" src="/images/panini.jpg" /> :
                     cover && <ArtImage work={cover} small />}
                 </span>
                 <strong>{labels[key]}</strong>
@@ -205,8 +206,7 @@ export function Explore({ data, stops, navigate, openWork }: Props) {
               <h2>Image credits</h2>
               <button aria-label="Close" onClick={() => setCredits(false)}><X /></button>
             </div>
-            <p><a href="https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_%28454045%29.jpg">Self-Portrait</a> by Vincent van Gogh, 1887. Art Institute of Chicago, 1954.326 · Google Art Project · Public domain</p>
-            <p><a href="https://commons.wikimedia.org/wiki/File:South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg">South facade of the Rijksmuseum Amsterdam</a> by Trougnouf (Benoit Brummer), 2019 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Resized, converted to WebP and cropped for display.</p>
+            <p><a href="https://commons.wikimedia.org/wiki/File:Portrait_of_the_painter_Giovanni_Paolo_Pannini_by_Louis-Gabriel_Blanchet.jpg">Portrait of Giovanni Paolo Panini</a> by Louis-Gabriel Blanchet, 1736 · Wikimedia Commons · Public domain</p>
             {data.artworks.map(work => work.image && (
               <p key={work.id}><a href={work.image.sourceUrl || work.image.src}>{work.title}</a> by {work.artist}. {work.image.caption && work.image.caption + " · "}{[work.image.credit, work.image.rights].filter(Boolean).join(" · ")}</p>
             ))}

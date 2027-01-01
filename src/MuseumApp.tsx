@@ -78,8 +78,8 @@ function Museum({ data }: { data: MuseumData }) {
       )}
 
       <main className={styles.galaxy} hidden={!galaxy} aria-label="Galaxy">
-        <div className={styles.grain} aria-hidden="true" />
         <FloatingGallery
+          visible={galaxy}
           active={galaxy && !selected}
           artworks={data.artworks}
           connections={data.connections}

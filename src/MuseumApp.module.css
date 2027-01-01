@@ -3,8 +3,7 @@
 .collection[data-split="true"] {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(380px, 1fr);
-  gap: var(--gutter);
-  margin-right: 0;
+  gap: clamp(20px, 4vw, 56px);
 }
 .sky { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
 .sky > header { flex: none; }
@@ -27,15 +26,4 @@
     radial-gradient(800px 600px at 60% 120%, rgba(255, 200, 120, 0.06), transparent 60%),
     #07070a;
   overflow: hidden;
-}
-
-.grain {
-  position: absolute;
-  inset: -60%;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
-  opacity: 0.055;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-  transform: rotate(7deg);
 }
