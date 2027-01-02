@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { ImageOff, TextQuote } from "lucide-react"
 import type { Artwork, Connection } from "../types"
 import {
-  fingerSpan, fitGalaxy, home, pinchAt, prepareGalaxy, projectGalaxy, zoomAt,
+  fingerSpan, fitGalaxy, home, orbit, pinchAt, prepareGalaxy, projectGalaxy, zoomAt,
   type Edge, type Point, type Position,
 } from "../lib/galaxy"
 import atlas from "../assets/galaxy.webp"
@@ -98,7 +98,9 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
       if (!pinch) return
       const [a, b] = pointers.values()
       const next = fingerSpan(a, b)
-      camera.current = pinchAt(camera.current, pinch, next)
+      // About half a turn across a phone. Keep tablet gestures within reach.
+      const sensitivity = Math.PI / Math.min(540, Math.max(320, fit.width))
+      camera.current = pinchAt(camera.current, pinch, next, sensitivity)
       pinch = next
     }
 
@@ -110,8 +112,7 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
         const view = camera.current
         points = projectGalaxy(fit, view)
         // A pan only moves the parent. Leave all thumbnail transforms alone.
-        const reposition = !previous || previous.yaw !== view.yaw || previous.pitch !== view.pitch ||
-          previous.zoom !== view.zoom || previous.roll !== view.roll
+        const reposition = !previous || previous.axes !== view.axes || previous.zoom !== view.zoom
         layer.style.transform = `translate(${view.x}px, ${view.y}px)`
         for (let i = 0; i < points.length; i++) {
           const { x, y, z, size } = points[i]
@@ -122,7 +123,7 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
           button.style.transform = `translate(${x - view.x - 48}px, ${y - view.y - 48}px) scale(${size / 96})`
           button.style.zIndex = String(Math.round(2000 + z))
         }
-        const showLabels = String(points[0]?.size >= 70)
+        const showLabels = String(fit.size * view.zoom >= 70)
         if (root.dataset.labels !== showLabels) root.dataset.labels = showLabels
         previous = view
         moved = false
@@ -220,7 +221,7 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
       }
       const v = drag.start
       camera.current = drag.orbit
-        ? { ...v, yaw: v.yaw + dx * .007, pitch: Math.max(-.65, Math.min(.65, v.pitch - dy * .004)) }
+        ? orbit(v, dx * .007, dy * .004)
         : { ...v, x: v.x + dx, y: v.y + dy }
       redraw()
     }
@@ -255,7 +256,7 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
       if (dx || dy) {
         const v = camera.current
         camera.current = e.shiftKey
-          ? { ...v, yaw: v.yaw + dx * .17, pitch: Math.max(-.65, Math.min(.65, v.pitch - dy * .07)) }
+          ? orbit(v, dx * .17, dy * .07)
           : { ...v, x: v.x + dx * 40, y: v.y + dy * 40 }
         redraw()
       } else if (e.key === "Home") adjust("reset")
@@ -313,10 +314,10 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
       <div ref={caption} className={styles.caption} aria-hidden="true" hidden />
       <div className={styles.hint} data-controls="">
         <span className={styles.mouseHint}>Drag to pan · Shift+drag to orbit · Scroll to zoom</span>
-        <span className={styles.touchHint}>Pinch to zoom<br />Twist to rotate</span>
+        <span className={styles.touchHint}>Drag 2 fingers to orbit<br />Pinch to zoom</span>
         <button data-action="out" aria-label="Zoom out">−</button>
         <button data-action="in" aria-label="Zoom in">+</button>
-        <button data-action="reset">Reset View</button>
+        <button data-action="reset">Reset<span className={styles.resetSuffix}> View</span></button>
       </div>
     </div>
   )

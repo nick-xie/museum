@@ -5,8 +5,28 @@ import { createRng } from "./seed.ts"
 export type Point = { x: number; y: number; z: number }
 export type Edge = { a: number; b: number }
 export type Position = { x: number; y: number }
-export type View = Position & { zoom: number; yaw: number; pitch: number; roll: number }
-export const home: View = { x: 0, y: 0, zoom: 1, yaw: 0, pitch: 0, roll: 0 }
+// The three local axes of the web, expressed in camera coordinates.
+export type View = Position & { zoom: number; axes: readonly [Point, Point, Point] }
+export const home: View = {
+  x: 0, y: 0, zoom: 1,
+  axes: [{ x: 1, y: 0, z: 0 }, { x: 0, y: 1, z: 0 }, { x: 0, y: 0, z: 1 }],
+}
+
+// Turn towards the drag along the screen plane and through depth. Composing
+// these turns keeps each new drag screen-relative, even after a full flip.
+export function orbit(view: View, right: number, down: number): View {
+  const angle = Math.hypot(right, down)
+  if (!angle) return view
+  const dx = right / angle, dy = down / angle
+  const c = Math.cos(angle), s = Math.sin(angle)
+  function turn({ x, y, z }: Point): Point {
+    const along = x * dx + y * dy
+    const delta = (c - 1) * along + s * z
+    return { x: x + dx * delta, y: y + dy * delta, z: c * z - s * along }
+  }
+  const [xAxis, yAxis, zAxis] = view.axes
+  return { ...view, axes: [turn(xAxis), turn(yAxis), turn(zAxis)] }
+}
 
 export function prepareGalaxy(works: Artwork[], connections: Connection[], seed: string) {
   const rng = createRng(seed)
@@ -45,26 +65,23 @@ export function fitGalaxy(nodes: Point[], width: number, height: number) {
     y: (p.y - (maxY + minY) / 2) * sy,
     z: p.z * Math.min(width, height) * .28,
   }))
-  return { points, size: Math.min(88, Math.max(15, 112 * scale)), width, height }
+  const radius = Math.max(1, ...points.map(p => Math.hypot(p.x, p.y, p.z)))
+  return { points, radius, size: Math.min(88, Math.max(15, 112 * scale)), width, height }
 }
 
 export function projectGalaxy(fit: ReturnType<typeof fitGalaxy>, view: View) {
-  const { width, height } = fit
-  const { zoom } = view
-  const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw)
-  const cx = Math.cos(view.pitch), sx = Math.sin(view.pitch)
-  const cr = Math.cos(view.roll), sr = Math.sin(view.roll)
-  const size = Math.min(132, fit.size * zoom)
+  const { width, height, radius } = fit
+  const { zoom, axes: [a, b, c] } = view
   return fit.points.map(p => {
-    const depth = cy * p.z - sy * p.x
-    // Rotate the projected centres so the artwork and labels stay upright.
-    const x = cy * p.x + sy * p.z
-    const y = cx * p.y - sx * depth
+    const x = a.x * p.x + b.x * p.y + c.x * p.z
+    const y = a.y * p.x + b.y * p.y + c.y * p.z
+    const z = a.z * p.x + b.z * p.y + c.z * p.z
     return {
-      x: width / 2 + view.x + (cr * x - sr * y) * zoom,
-      y: (height - 44) / 2 + view.y + (sr * x + cr * y) * zoom,
-      z: cx * depth + sx * p.y,
-      size,
+      x: width / 2 + view.x + x * zoom,
+      y: (height - 44) / 2 + view.y + y * zoom,
+      z,
+      // Keep previews upright and make nearer works a little larger.
+      size: Math.min(132, fit.size * zoom * (1 + .3 * z / radius)),
     }
   })
 }
@@ -87,16 +104,21 @@ export function fingerSpan(a: Position, b: Position) {
 
 type Span = ReturnType<typeof fingerSpan>
 
-export function pinchAt(view: View, from: Span, to: Span): View {
+export function pinchAt(view: View, from: Span, to: Span, radiansPerPixel: number): View {
   // A near-zero span has no reliable direction or scale.
   if (from.distance < 8 || to.distance < 8) return view
-  const next = zoomAt(view, to.distance / from.distance, from.x, from.y)
-  const angle = to.angle - from.angle
-  const c = Math.cos(angle), s = Math.sin(angle)
-  const dx = next.x - from.x, dy = next.y - from.y
-  return {
-    ...next, roll: view.roll + angle,
-    x: to.x + c * dx - s * dy,
-    y: to.y + s * dx + c * dy,
-  }
+  const dx = to.x - from.x, dy = to.y - from.y
+  const ux = Math.cos(from.angle), uy = Math.sin(from.angle)
+  // With one finger held still, the midpoint moves by half the change in
+  // separation. Use that part of the motion for zoom, leaving the rest for orbit.
+  const spread = to.distance - from.distance
+  const offset = spread ? Math.max(-.5, Math.min(.5, (dx * ux + dy * uy) / spread)) : 0
+  const next = zoomAt(view, to.distance / from.distance,
+    from.x - ux * offset * from.distance, from.y - uy * offset * from.distance)
+  // A twist spins the web around its vertical axis. Sliding both fingers
+  // orbits in any direction. Use the shorter turn across the ±π seam.
+  const delta = to.angle - from.angle
+  const twist = Math.atan2(Math.sin(delta), Math.cos(delta))
+  return orbit(next, twist + (dx - ux * offset * spread) * radiansPerPixel,
+    (dy - uy * offset * spread) * radiansPerPixel)
 }
