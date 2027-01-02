@@ -4,7 +4,12 @@ import type { Artwork } from "../types"
 import { hashFor } from "../lib/collection"
 import styles from "./Shared.module.css"
 
-export function ArtImage({ work, small = false, full = false }: { work: Artwork; small?: boolean; full?: boolean }) {
+export function ArtImage({ work, small = false, full = false, onLoad }: {
+  work: Artwork
+  small?: boolean
+  full?: boolean
+  onLoad?: (image: HTMLImageElement) => void
+}) {
   const [failed, setFailed] = useState<string>()
   const [loaded, setLoaded] = useState<string>()
   const preview = work.image?.thumb
@@ -39,6 +44,7 @@ export function ArtImage({ work, small = false, full = false }: { work: Artwork;
       loading={small ? "lazy" : "eager"}
       decoding="async"
       referrerPolicy="no-referrer"
+      onLoad={onLoad && (event => onLoad(event.currentTarget))}
       onError={() => setFailed(source)}
     />
   )
@@ -87,7 +93,7 @@ export function Modal({ children, onClose, label, className }: {
 
   return (
     <dialog ref={ref} className={className} aria-label={label}
-      onCancel={event => { event.preventDefault(); onClose() }}
+      onCancel={event => { event.preventDefault(); event.stopPropagation(); onClose() }}
       onClick={event => { if (event.target === event.currentTarget) onClose() }}>
       {children}
     </dialog>

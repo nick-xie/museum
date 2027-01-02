@@ -28,9 +28,17 @@ function Museum({ data }: { data: MuseumData }) {
   const modal = galaxy || mobile
 
   useEffect(() => {
-    const resize = () => setMobile(narrow.matches)
-    narrow.addEventListener("change", resize)
-    return () => narrow.removeEventListener("change", resize)
+    const events = new AbortController()
+    const { signal } = events
+    function resize() {
+      // Rotating a phone can cross the drawer breakpoint. Wait to remount
+      // the artwork details until the full-screen viewer has been dismissed.
+      const viewer = document.getElementById("close-image")?.closest("dialog[open]")
+      if (viewer) viewer.addEventListener("close", resize, { once: true, signal })
+      else setMobile(narrow.matches)
+    }
+    narrow.addEventListener("change", resize, { signal })
+    return () => events.abort()
   }, [])
 
   useEffect(() => {

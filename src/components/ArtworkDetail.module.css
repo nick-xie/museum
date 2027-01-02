@@ -33,7 +33,6 @@
 .step { gap: 10px; margin-right: -8px; font-size: 15px; white-space: nowrap; }
 .full { display: grid; place-items: center; border-radius: 8px; }
 .full img { max-height: 44dvh; object-fit: contain; width: auto; max-width: 100%; border-radius: 8px; }
-.full > span { min-height: 190px; }
 .panel figcaption a {
   justify-content: space-between;
   color: var(--muted);

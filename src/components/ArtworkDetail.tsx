@@ -4,6 +4,7 @@ import type { Artwork } from "../types"
 import type { MuseumData } from "../lib/useMuseumData"
 import { creationDate, labels, type Facet } from "../lib/collection"
 import { ArtImage, CopyLink } from "./Shared"
+import { ArtworkImage } from "./ArtworkImage"
 import styles from "./ArtworkDetail.module.css"
 
 type Props = {
@@ -77,7 +78,7 @@ export function ArtworkDetail({ artwork, data, list, label, galaxy, onClose, onS
         ) : <span>Nearby work</span>}
       </div>
       {image && <figure>
-        <div className={styles.full}><ArtImage key={artwork.id} work={artwork} full /></div>
+        <div className={styles.full}><ArtworkImage key={artwork.id} work={artwork} /></div>
         <figcaption>
           <a href={image.sourceUrl || image.src} target="_blank" rel="noreferrer">
             <span>{[image.caption || "Full image", image.credit, image.rights].filter(Boolean).join(" · ")}</span>
