@@ -12,20 +12,29 @@ const featuredSentence = new Map([["art-0133", 1]])
 const covers = { museum: "art-0100", movement: "art-0016", themes: "art-0138", colors: "art-0026" }
 
 const questions = new Map([
-  ["art-0016/art-0101", "Where do you first notice the people building each tower? How tall does that make it feel?"],
-  ["art-0003/art-0111", "Two painters stood before the falls at Tivoli. Where would you be standing in each view?"],
-  ["art-0006/art-0057", "Which of these floating shapes starts to look like a living thing?"],
+  ["art-0016/art-0101", "Which tower would you trust enough to climb?"],
+  ["art-0003/art-0111", "Could you get from one painter’s spot to the other without crossing the river?"],
+  ["art-0006/art-0057", "Kandinsky visited Miró in 1940. What do you think rubbed off on him?"],
   ["art-0100/art-0107", "If you could step into these galleries, which picture would you walk up to first?"],
   ["art-0065/art-0173", "Where has each painter seated you in the audience?"],
   ["art-0123/art-0124", "Compare the edges of the two compositions. Which figures have more room to move?"],
   ["art-0157/art-0158", "Where does the route map sit in each poster, and where do you imagine the journey ending?"],
-  ["art-0049/art-0182", "Follow the line of the pavement. Where does it take you in each street?"],
+  ["art-0049/art-0182", "If you were taking a photo here, would you leave the lamppost in?"],
 ])
+
+function shuffleFeaturedPairs() {
+  const keys = [...questions.keys()]
+  for (let i = keys.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[keys[i], keys[j]] = [keys[j], keys[i]]
+  }
+  return keys
+}
 
 function Pairs({ data, openWork }: Pick<Props, "data" | "openWork">) {
   const [index, setIndex] = useState(0)
+  const [featured] = useState(shuffleFeaturedPairs)
   const pairs = useMemo(() => {
-    const featured = [...questions.keys()]
     return data.connections.flatMap(({ source, target, reasons, score }) => {
       const a = data.byId.get(source)
       const b = data.byId.get(target)
@@ -36,7 +45,7 @@ function Pairs({ data, openWork }: Pick<Props, "data" | "openWork">) {
       const works = a.year && b.year && b.year < a.year ? [b, a] : [a, b]
       return [{ works, gap, reasons, score, rank, question: questions.get(key) }]
     }).sort((a, b) => a.rank - b.rank || b.score - a.score)
-  }, [data])
+  }, [data, featured])
   const pair = pairs[index]
   if (!pair) return null
   return (
