@@ -113,9 +113,18 @@
   font-size: 19px;
 }
 .hint button:hover { background: #c393ff26; }
+.touchHint { display: none; }
+@media (max-width: 700px), (pointer: coarse) {
+  .mouseHint { display: none; }
+}
 @media (max-width: 700px) {
   .hint { left: 50%; transform: translateX(-50%); bottom: 12px; }
-  .hint span { display: none; }
   .hint button { height: 38px; }
   .hint button[aria-label] { width: 38px; font-size: 22px; }
+}
+@media (pointer: coarse) {
+  .hint { padding: 8px 10px; gap: 7px; }
+  .touchHint { display: block; white-space: nowrap; line-height: 1.45; }
+  .hint button { height: 44px; }
+  .hint button[aria-label] { width: 44px; font-size: 22px; }
 }

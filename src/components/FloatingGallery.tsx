@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
 import { ImageOff, TextQuote } from "lucide-react"
 import type { Artwork, Connection } from "../types"
-import { fitGalaxy, home, prepareGalaxy, projectGalaxy, zoomAt, type Edge, type Point } from "../lib/galaxy"
+import {
+  fingerSpan, fitGalaxy, home, pinchAt, prepareGalaxy, projectGalaxy, zoomAt,
+  type Edge, type Point, type Position,
+} from "../lib/galaxy"
 import atlas from "../assets/galaxy.webp"
 import { columns, images } from "../assets/galaxy.json"
 import styles from "./FloatingGallery.module.css"
@@ -84,17 +87,31 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
     let moved = true
     let previous: typeof home | undefined
     let hovered = -1
-    let drag: { id: number; x: number; y: number; orbit: boolean; start: typeof home } | undefined
+    const pointers = new Map<number, Position>()
+    let center: Position
+    let drag: { origin: Position; orbit: boolean; start: typeof home } | undefined
+    let pinch: ReturnType<typeof fingerSpan> | undefined
     let dragged = false
+
+    // Sample both fingers together once per frame, even when their events interleave.
+    function applyPinch() {
+      if (!pinch) return
+      const [a, b] = pointers.values()
+      const next = fingerSpan(a, b)
+      camera.current = pinchAt(camera.current, pinch, next)
+      pinch = next
+    }
 
     function paint() {
       frame = 0
       if (!fit || !ctx || !label || !root || !layer) return
       if (moved) {
+        applyPinch()
         const view = camera.current
         points = projectGalaxy(fit, view)
         // A pan only moves the parent. Leave all thumbnail transforms alone.
-        const reposition = !previous || previous.yaw !== view.yaw || previous.pitch !== view.pitch || previous.zoom !== view.zoom
+        const reposition = !previous || previous.yaw !== view.yaw || previous.pitch !== view.pitch ||
+          previous.zoom !== view.zoom || previous.roll !== view.roll
         layer.style.transform = `translate(${view.x}px, ${view.y}px)`
         for (let i = 0; i < points.length; i++) {
           const { x, y, z, size } = points[i]
@@ -148,35 +165,58 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
       redraw(false)
     }
     function hover(e: PointerEvent | FocusEvent) {
-      if (!drag) highlight(e.target)
+      if (!pointers.size) highlight(e.target)
     }
     function clear() { highlight(null) }
+    function stageCenter() {
+      const rect = root!.getBoundingClientRect()
+      return { x: rect.left + fit.width / 2, y: rect.top + (fit.height - 44) / 2 }
+    }
     function wheel(e: WheelEvent) {
       if (!fit) return
       e.preventDefault()
-      const rect = root!.getBoundingClientRect()
+      const anchor = stageCenter()
       const amount = e.deltaY * (e.deltaMode ? 16 : 1)
       camera.current = zoomAt(camera.current, Math.exp(-Math.max(-200, Math.min(200, amount)) * .002),
-        e.clientX - rect.left - fit.width / 2, e.clientY - rect.top - (fit.height - 44) / 2)
+        e.clientX - anchor.x, e.clientY - anchor.y)
       redraw()
     }
+    function position(e: PointerEvent) {
+      return { x: e.clientX - center.x, y: e.clientY - center.y }
+    }
+    function captureDrag() {
+      // Capture on the stage so finishing a gesture cannot open a thumbnail.
+      for (const id of pointers.keys()) root!.setPointerCapture(id)
+      clear()
+      dragged = true
+    }
     function down(e: PointerEvent) {
-      if (e.button !== 0 || !e.isPrimary || !(e.target instanceof Element)) return
-      dragged = false
-      if (e.target.closest("[data-controls]")) return
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, start: camera.current, orbit: e.shiftKey }
-      const target = e.target.closest("[data-node]") || root!
-      target.setPointerCapture(e.pointerId)
+      if (!fit || e.button !== 0 || !(e.target instanceof Element) || e.target.closest("[data-controls]")) return
+      if (pointers.size >= 2 || (pointers.size && (e.isPrimary || e.pointerType !== "touch"))) return
+      if (!pointers.size) center = stageCenter()
+      const origin = position(e)
+      pointers.set(e.pointerId, origin)
+      if (pointers.size === 2) {
+        const [a, b] = pointers.values()
+        pinch = fingerSpan(a, b)
+        drag = undefined
+        captureDrag()
+      } else {
+        dragged = false
+        drag = { origin, start: camera.current, orbit: e.shiftKey }
+        const target = e.target.closest("[data-node]") || root!
+        target.setPointerCapture(e.pointerId)
+      }
     }
     function move(e: PointerEvent) {
-      if (!drag || e.pointerId !== drag.id) return
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y
-      if (!dragged && Math.hypot(dx, dy) < 6) return
+      if (!pointers.has(e.pointerId)) return
+      const point = position(e)
+      pointers.set(e.pointerId, point)
+      if (!drag) return redraw()
+      const dx = point.x - drag.origin.x, dy = point.y - drag.origin.y
       if (!dragged) {
-        // Keep receiving events even if the original thumbnail moves offscreen.
-        root!.setPointerCapture(e.pointerId)
-        clear()
-        dragged = true
+        if (Math.hypot(dx, dy) < 6) return
+        captureDrag()
       }
       const v = drag.start
       camera.current = drag.orbit
@@ -185,7 +225,15 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
       redraw()
     }
     function up(e: PointerEvent) {
-      if (drag?.id === e.pointerId) drag = undefined
+      if (!pointers.has(e.pointerId)) return
+      // Moving capture from a thumbnail to the stage also sends a loss event.
+      if (e.type === "lostpointercapture" && root!.hasPointerCapture(e.pointerId)) return
+      applyPinch()
+      pinch = undefined
+      pointers.delete(e.pointerId)
+      // Either finger can lift first. Start a fresh pan at the remaining finger.
+      const [origin] = pointers.values()
+      drag = origin ? { origin, start: camera.current, orbit: false } : undefined
     }
     function click(e: MouseEvent) {
       if (dragged && e.detail > 0 && e.target instanceof Element && e.target.closest("[data-node]")) {
@@ -225,6 +273,7 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
     root.addEventListener("pointermove", move, options)
     root.addEventListener("pointerup", up, options)
     root.addEventListener("pointercancel", up, options)
+    root.addEventListener("lostpointercapture", up, options)
     root.addEventListener("pointerover", hover, options)
     root.addEventListener("pointerleave", clear, options)
     root.addEventListener("click", click, options)
@@ -263,7 +312,8 @@ export function FloatingGallery({ active, visible, artworks, connections, seed, 
       </div>
       <div ref={caption} className={styles.caption} aria-hidden="true" hidden />
       <div className={styles.hint} data-controls="">
-        <span>Drag to pan · Shift+drag to orbit · Scroll to zoom</span>
+        <span className={styles.mouseHint}>Drag to pan · Shift+drag to orbit · Scroll to zoom</span>
+        <span className={styles.touchHint}>Pinch to zoom<br />Twist to rotate</span>
         <button data-action="out" aria-label="Zoom out">−</button>
         <button data-action="in" aria-label="Zoom in">+</button>
         <button data-action="reset">Reset View</button>

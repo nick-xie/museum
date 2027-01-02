@@ -4,8 +4,9 @@ import { createRng } from "./seed.ts"
 
 export type Point = { x: number; y: number; z: number }
 export type Edge = { a: number; b: number }
-export type View = { x: number; y: number; zoom: number; yaw: number; pitch: number }
-export const home: View = { x: 0, y: 0, zoom: 1, yaw: 0, pitch: 0 }
+export type Position = { x: number; y: number }
+export type View = Position & { zoom: number; yaw: number; pitch: number; roll: number }
+export const home: View = { x: 0, y: 0, zoom: 1, yaw: 0, pitch: 0, roll: 0 }
 
 export function prepareGalaxy(works: Artwork[], connections: Connection[], seed: string) {
   const rng = createRng(seed)
@@ -52,12 +53,16 @@ export function projectGalaxy(fit: ReturnType<typeof fitGalaxy>, view: View) {
   const { zoom } = view
   const cy = Math.cos(view.yaw), sy = Math.sin(view.yaw)
   const cx = Math.cos(view.pitch), sx = Math.sin(view.pitch)
+  const cr = Math.cos(view.roll), sr = Math.sin(view.roll)
   const size = Math.min(132, fit.size * zoom)
   return fit.points.map(p => {
     const depth = cy * p.z - sy * p.x
+    // Rotate the projected centres so the artwork and labels stay upright.
+    const x = cy * p.x + sy * p.z
+    const y = cx * p.y - sx * depth
     return {
-      x: width / 2 + view.x + (cy * p.x + sy * p.z) * zoom,
-      y: (height - 44) / 2 + view.y + (cx * p.y - sx * depth) * zoom,
+      x: width / 2 + view.x + (cr * x - sr * y) * zoom,
+      y: (height - 44) / 2 + view.y + (sr * x + cr * y) * zoom,
       z: cx * depth + sx * p.y,
       size,
     }
@@ -69,4 +74,29 @@ export function zoomAt(view: View, factor: number, x = 0, y = 0): View {
   const zoom = Math.min(10, Math.max(.35, view.zoom * factor))
   const ratio = zoom / view.zoom
   return { ...view, x: x + (view.x - x) * ratio, y: y + (view.y - y) * ratio, zoom }
+}
+
+// Both fingers use the same centre-relative coordinates as the wheel anchor.
+export function fingerSpan(a: Position, b: Position) {
+  const dx = b.x - a.x, dy = b.y - a.y
+  return {
+    x: (a.x + b.x) / 2, y: (a.y + b.y) / 2,
+    distance: Math.hypot(dx, dy), angle: Math.atan2(dy, dx),
+  }
+}
+
+type Span = ReturnType<typeof fingerSpan>
+
+export function pinchAt(view: View, from: Span, to: Span): View {
+  // A near-zero span has no reliable direction or scale.
+  if (from.distance < 8 || to.distance < 8) return view
+  const next = zoomAt(view, to.distance / from.distance, from.x, from.y)
+  const angle = to.angle - from.angle
+  const c = Math.cos(angle), s = Math.sin(angle)
+  const dx = next.x - from.x, dy = next.y - from.y
+  return {
+    ...next, roll: view.roll + angle,
+    x: to.x + c * dx - s * dy,
+    y: to.y + s * dx + c * dy,
+  }
 }
